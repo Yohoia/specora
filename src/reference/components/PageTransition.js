@@ -2,6 +2,7 @@
 // App Router adapter for original module 3106 exit-timeline contract.
 import { createContext, useContext, useRef, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePreviousPath } from '@/reference/lib/store';
 const TransitionContext = createContext({ createPageTransition: () => {}, navigate: () => {} });
 export const usePageTransition = () => useContext(TransitionContext);
@@ -42,6 +43,10 @@ export function SitePageTransition({ children }) {
         exit.play();
         await exit.then();
       }
+      // The completed, fixed transition covers this reset. New detail ScrollTriggers
+      // must measure at the top, before their layout effects create scrub tweens.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      ScrollTrigger.clearScrollMemory('manual');
       router.push(url.pathname + url.search, { scroll: false });
     },
     [pathname, router],

@@ -209,7 +209,6 @@ function Description({ poster: t }) {
 function NextPoster({ poster: t }) {
   const s = useRef(null);
   const onNext = useRef(null);
-  const n = useRef(gsap.timeline()).current;
   const i = useLenis();
   const r = useRouter();
   const { setCursor: o } = useCursor();
@@ -223,7 +222,7 @@ function NextPoster({ poster: t }) {
         },
         (e) => {
           let d = null;
-          n.fromTo(
+          gsap.fromTo(
             '.gsap\\:cover',
             { y: 400 },
             {
@@ -239,39 +238,44 @@ function NextPoster({ poster: t }) {
               ease: 'none',
             },
           );
-          n.add(() => {
-            gsap.utils.toArray('.gsap\\:name', s.current).forEach((t) => {
-              const a = new SplitText(t, { type: 'chars' });
-              const i = a.chars.length;
-              gsap.fromTo(
-                a.chars,
-                {
-                  'will-change': 'transform',
-                  y: (e) =>
-                    (i / 2 -
-                      (e < Math.ceil(i / 2)
-                        ? e
-                        : Math.ceil(i / 2) - Math.abs(Math.floor(i / 2) - e) - 1) +
-                      6) *
-                    (e.conditions?.isDesktop ? 60 : 20),
+          // The preview scrolls into view; the fixed Flip destination belongs
+          // exclusively to the click transition and must never inherit its scrub.
+          gsap.utils.toArray('.gsap\\:name.gsap\\:title\\/source', s.current).forEach((t) => {
+            const a = new SplitText(t, { type: 'chars' });
+            const i = a.chars.length;
+            gsap.fromTo(
+              a.chars,
+              {
+                'will-change': 'transform',
+                y: (e) =>
+                  (i / 2 -
+                    (e < Math.ceil(i / 2)
+                      ? e
+                      : Math.ceil(i / 2) - Math.abs(Math.floor(i / 2) - e) - 1) +
+                    6) *
+                  (e.conditions?.isDesktop ? 60 : 20),
+              },
+              {
+                scrollTrigger: {
+                  id: 'next-poster-name',
+                  trigger: s.current,
+                  start: 'top bottom',
+                  end: 'top center',
+                  scrub: 1,
                 },
-                {
-                  scrollTrigger: {
-                    id: 'next-poster-name',
-                    trigger: s.current,
-                    start: 'top bottom',
-                    end: 'top center',
-                    scrub: 1,
-                  },
-                  ease: 'none',
-                  y: 0,
-                  autoAlpha: 1,
-                  stagger: { amount: 0.06, from: 'center' },
-                },
-              );
-            });
+                ease: 'none',
+                y: 0,
+                autoAlpha: 1,
+                stagger: { amount: 0.06, from: 'center' },
+              },
+            );
           });
           d = function onCtaClick() {
+            // Preserve the visible preview while Flip measures it, including
+            // clicks made before the scroll scrub has finished catching up.
+            ScrollTrigger.getAll().forEach((trigger) => {
+              if (trigger.trigger && s.current.contains(trigger.trigger)) trigger.disable(false);
+            });
             const a = document.querySelector('meta[name="theme-color"]');
             gsap.set(document.body, { overflow: 'clip' });
             const i = gsap.timeline({
@@ -282,102 +286,76 @@ function NextPoster({ poster: t }) {
               },
             });
             i.add(() => {
+              const types = ['poster', 'title', 'frame', 'stamp', 'shadow'];
+              const states = types.map((type) =>
+                Flip.getState(
+                  gsap.utils.toArray(
+                    `.gsap\\:${type}\\/source, .gsap\\:${type}\\/destination`,
+                    s.current,
+                  ),
+                ),
+              );
               gsap.utils
                 .toArray(
                   '.gsap\\:poster\\/source, \n           .gsap\\:title\\/source,\n           .gsap\\:frame\\/source,\n           .gsap\\:stamp\\/source,\n           .gsap\\:shadow\\/source',
                   s.current,
                 )
-                .forEach((e) => e.classList.toggle('active'));
+                .forEach((e) => e.classList.add('active'));
               gsap.utils
                 .toArray(
                   '.gsap\\:poster\\/destination, \n           .gsap\\:title\\/destination, \n           .gsap\\:frame\\/destination,\n           .gsap\\:stamp\\/destination,\n           .gsap\\:shadow\\/destination',
                   s.current,
                 )
-                .forEach((e) => e.classList.toggle('active'));
+                .forEach((e) => e.classList.add('active'));
               window.scrollTo(0, document.body.scrollHeight);
               i.add(
-                Flip.from(
-                  Flip.getState(
-                    gsap.utils.toArray(
-                      '.gsap\\:poster\\/source, \n           .gsap\\:poster\\/destination',
-                      s.current,
-                    ),
-                  ),
-                  {
-                    scale: false,
-                    simple: false,
-                    duration: 2,
-                    toggleClass: 'flipping',
-                    ease: 'expo.inOut',
-                  },
-                ),
+                Flip.from(states[0], {
+                  scale: false,
+                  simple: false,
+                  duration: 2,
+                  toggleClass: 'flipping',
+                  ease: 'expo.inOut',
+                }),
                 'start',
               );
               i.add(
-                Flip.from(
-                  Flip.getState(
-                    gsap.utils.toArray(
-                      '.gsap\\:title\\/source, \n           .gsap\\:title\\/destination',
-                      s.current,
-                    ),
-                  ),
-                  {
-                    scale: true,
-                    fade: true,
-                    duration: 2,
-                    toggleClass: 'flipping',
-                    ease: 'expo.inOut',
-                  },
-                ),
+                Flip.from(states[1], {
+                  scale: true,
+                  fade: true,
+                  duration: 2,
+                  toggleClass: 'flipping',
+                  ease: 'expo.inOut',
+                }),
                 'start',
               );
               i.add(
-                Flip.from(
-                  Flip.getState(
-                    gsap.utils.toArray(
-                      '.gsap\\:frame\\/source, \n           .gsap\\:frame\\/destination',
-                      s.current,
-                    ),
-                  ),
-                  {
-                    scale: true,
-                    simple: false,
-                    nested: true,
-                    duration: 2,
-                    toggleClass: 'flipping',
-                    ease: 'expo.inOut',
-                  },
-                ),
+                Flip.from(states[2], {
+                  scale: true,
+                  simple: false,
+                  nested: true,
+                  duration: 2,
+                  toggleClass: 'flipping',
+                  ease: 'expo.inOut',
+                }),
                 'start',
               );
               i.add(
-                Flip.from(
-                  Flip.getState(
-                    gsap.utils.toArray(
-                      '.gsap\\:stamp\\/source, \n           .gsap\\:stamp\\/destination',
-                      s.current,
-                    ),
-                  ),
-                  { scale: true, duration: 2, toggleClass: 'flipping', ease: 'expo.inOut' },
-                ),
+                Flip.from(states[3], {
+                  scale: true,
+                  duration: 2,
+                  toggleClass: 'flipping',
+                  ease: 'expo.inOut',
+                }),
                 'start',
               );
               i.add(
-                Flip.from(
-                  Flip.getState(
-                    gsap.utils.toArray(
-                      '.gsap\\:shadow\\/source, \n           .gsap\\:shadow\\/destination',
-                      s.current,
-                    ),
-                  ),
-                  {
-                    scale: true,
-                    simple: false,
-                    duration: 2,
-                    toggleClass: 'flipping',
-                    ease: 'expo.inOut',
-                  },
-                ),
+                Flip.from(states[4], {
+                  scale: true,
+                  simple: false,
+                  duration: 2,
+                  toggleClass: 'flipping',
+                  ease: 'expo.inOut',
+                }),
                 'start',
               );
             }, 'start');
@@ -400,9 +378,15 @@ function NextPoster({ poster: t }) {
             );
             i.to(
               '.gsap\\:stamp\\/destination g',
-              { y: (e) => (e % 2 == 0 ? -1 : 1) * 180, duration: 0.48, ease: 'power4.out' },
-              'start+=0.87',
+              {
+                y: (e) => (e % 2 == 0 ? -1 : 1) * 180,
+                autoAlpha: 0,
+                duration: 1.86,
+                ease: 'expo.inOut',
+              },
+              'start',
             );
+            i.set(document.body, { overflow: 'auto' }, 'start+=2.1');
             u(i);
           };
           onNext.current = d;
@@ -415,7 +399,10 @@ function NextPoster({ poster: t }) {
     <section id="next-poster" ref={s} className="overflow-hidden">
       <Link
         href={`/systems/${t.slug}`}
-        onClick={() => onNext.current?.()}
+        onClick={() => {
+          i?.stop();
+          onNext.current?.();
+        }}
         className="flex flex-col items-end relative h-svh gsap:mountain"
       >
         <div

@@ -1,55 +1,103 @@
-# specora
+<p align="center">
+  <img src="./assets/readme/hero.png" width="100%" alt="Specora：把品牌设计规范变成可搜索、可追溯、可复制与下载的静态知识库">
+</p>
 
-品牌设计规范网站。现在使用用户提供的 Francobolli 源代码中的山景邮票、纸张纹理、字体与动画：首页切换品牌邮票，发现页拖拽和搜索品牌，详情页通过山景动画进入规范正文，再预览、复制和下载对应文件。
+<h1 align="center">Specora</h1>
 
-项目使用 Next.js App Router + React + TypeScript；参考站视觉使用原始 CSS、GSAP、Lenis 和本地 Rive 动画。构建时读取项目内容目录，导出静态成品；线上不需要 Node 服务、数据库或文件存储服务。参考代码的来源、对应位置及适配说明见 [视觉接入说明](docs/reference/integration.md)。
+<p align="center">
+  <strong>Good design, made reusable.</strong><br>
+  面向设计与开发团队的品牌规范静态知识库。
+</p>
 
-## 本地运行
+<p align="center">
+  Next.js 16 · React 19 · TypeScript · Static Export
+</p>
 
-环境：Node.js 24、pnpm 11.25.0。依赖版本由 `pnpm-lock.yaml` 锁定。
+## Specora 是什么
+
+设计规范不应该散落在提取结果、聊天记录和临时文件夹里。Specora 读取本地整理好的规范包，把每个品牌的色彩、字体、间距、组件与源文件发布成一个可搜索、可追溯版本、可直接下载的静态网站。
+
+它不在浏览器里运行提取任务，也不依赖线上数据库。内容在构建时完成校验和整理，最终只部署静态文件。
+
+## 你可以用它做什么
+
+- **发现规范**：通过可拖拽的邮票图谱浏览品牌，并按品牌、分类、风格或字体搜索。
+- **阅读与复用**：连续阅读规范正文，预览色彩与排版，复制色值、间距和完整源文件。
+- **下载交付物**：分别下载 Markdown、Tokens、CSS，或取得当前版本的公开文件 ZIP。
+- **保留版本历史**：每次导入都创建新版本；当前版本和已发布历史版本拥有独立地址。
+- **守住公开边界**：只有白名单中的版本和标记为公开的文件会进入网站、搜索索引和下载包。
+
+> [!NOTE]
+> 仓库内的 Linear、Notion、Stripe、Aesop、Vercel 与 Spotify 内容是用于验证产品流程的演示规范，不代表品牌官方资料或真实提取结果。
+
+## 从规范包到静态网站
+
+```text
+本地提取结果
+     ↓
+manifest + SHA-256 完整性校验
+     ↓
+版本目录 + 公开白名单
+     ↓
+文章 / 文件预览 / 搜索索引 / ZIP
+     ↓
+Next.js 静态导出 → Nginx
+```
+
+每次页面阅读、复制和下载都绑定同一个版本 ID。草稿和私有证据保留在内容源中，但不会进入部署成品。
+
+## 快速开始
+
+需要 Node.js 24 和 pnpm 11.25.0。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-开发地址：`http://127.0.0.1:3000/`。新增或修改规范文件后重启开发服务，让生成的下载文件同步。
+打开 `http://127.0.0.1:3000/`。新增或修改规范文件后，请重启开发服务以同步生成下载文件。
+
+构建并检查静态成品：
 
 ```sh
 pnpm build
 pnpm start
 ```
 
-成品预览：`http://127.0.0.1:4173/`。`start` 只提供 `out/` 的静态文件；重新构建后可直接刷新预览。
+成品预览位于 `http://127.0.0.1:4173/`。`start` 只提供 `out/` 中的静态文件。
 
-## 内容如何保存
+## 导入一份规范
+
+规范包至少包含 `manifest.json` 和一个公开的 Markdown 主文档。默认导入为未发布草稿：
+
+```sh
+pnpm content:import /绝对路径/规范包 --category=效率工具
+```
+
+确认内容后，将版本加入对应 `system.json` 的 `published_versions`，并更新 `current_version`；也可以在导入时直接公开：
+
+```sh
+pnpm content:import /绝对路径/规范包 --category=效率工具 --publish
+```
+
+完整的清单约定、公开流程与回滚方式见 [内容维护](docs/content-workflow.md)。
+
+## 内容模型
 
 ```text
 content/systems/<集合 slug>/
-  system.json                        分类、当前版本和公开白名单
-  versions/<唯一提取 ID>/
-    manifest.json                    来源、摘要、文件属性、SHA-256
-    DESIGN.md                        规范正文
-    theme.css                        可选样式文件
-    tokens.json                      可选设计变量
-    evidence/                        可选私有证据
+├── system.json                    # 分类、当前版本、公开白名单
+└── versions/<唯一提取 ID>/
+    ├── manifest.json              # 来源、摘要、文件属性、SHA-256
+    ├── DESIGN.md                  # 公开规范正文
+    ├── tokens.json                # 可选设计变量
+    ├── theme.css                  # 可选样式文件
+    └── evidence/                  # 可选私有证据
 ```
 
-每次提取新建版本，不覆盖旧目录。构建只发布 `published_versions` 中的版本，主文档必须公开；私有文件和未发布草稿不进入网站、下载或 ZIP。线上更新需要重新构建并部署 `out/`。
+新版本不会覆盖旧目录。构建只发布白名单中的版本；主文档必须公开，私有文件和未发布草稿不会进入网站、下载目录或 ZIP。
 
-操作步骤、导入命令与回滚见 [内容维护](docs/content-workflow.md)。当前六个品牌是从原型迁移的演示规范，并非品牌官方规范或真实 skill 提取结果。包含多个演示版本，用于验证历史页。Circular 字形暂用 Helvetica；使用该字体前需补充有授权的字体文件。
-
-## 已实现的页面与交互
-
-- 首页：恢复 Good design, made reusable. 与原品牌口号，展示 Specora 的用途及规范库入口；保留参考站的入场、邮票轮播和五层页面转场，支持方向键切换。
-- 发现页：可拖拽、带惯性和循环的邮票网格；搜索品牌、分类、风格与字体，键盘 `/` 聚焦搜索，空结果恢复。
-- 独立详情：连续 HTML 文章、色值与间距复制、按钮样式示例、章节定位。
-- 右侧文件：构建时 Shiki 高亮、键盘标签切换、完整原文复制、原文件下载、公开整包 ZIP。
-- 历史版本：当前与历史页面都可直接访问；通过顶部 All brands 回到发现页时保留搜索条件。
-- 导航：左侧为用户提供的 Logo 和 Specora 英文标识，右侧为 All brands；参考站创作者署名保存在 `docs/reference/source-assets.md`。
-- 桌面／手机适配与减少动态效果偏好。复制权限未开放时提供手动复制区域。
-
-## 检查与部署
+## 质量检查
 
 ```sh
 pnpm content:check
@@ -60,24 +108,37 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-浏览器测试针对静态成品，先执行 `pnpm build`，测试会自动启动预览；已运行的 4173 服务应为本项目成品。
+浏览器测试以静态成品为目标。先执行 `pnpm build`；测试会自动启动预览服务。
 
-上线前将真实网站地址填入 `.env.local` 的 `SITE_URL`。未设置时页面使用 `noindex`，不生成虚假的生产站点链接。国内服务器部署方案见 [部署说明](docs/deployment.md)。
+## 部署
 
-## 项目入口
+在 `.env.local` 中设置生产地址：
 
-| 目录 | 内容 |
+```sh
+SITE_URL=https://你的域名
+```
+
+未设置时，页面保持 `noindex`，也不会生成虚假的生产链接。生产环境只需让 Nginx 托管完整的 `out/`；不需要 Node.js 服务、数据库或文件存储服务。具体缓存与回滚方案见 [部署说明](docs/deployment.md)。
+
+## 项目地图
+
+| 路径 | 职责 |
 | --- | --- |
 | `src/app/` | 页面、路由、SEO 与全局样式 |
-| `src/components/` | 图谱、文档呈现、文件和交互组件 |
-| `src/reference/` | 参考站的布局、原始样式、动画与路由适配 |
-| `src/lib/` | 内容边界、清单验证、Markdown 分章 |
-| `scripts/` | 规范整理、导入与静态预览 |
-| `content/` | 原始规范与版本信息 |
-| `public/brand/` | 用户提供的正式 Logo、字标、图形与 favicon |
+| `src/components/` | 图谱、规范正文、文件预览与交互组件 |
+| `src/reference/` | 参考站布局、原始样式、动画与路由适配 |
+| `src/lib/` | 内容边界、清单校验与 Markdown 分章 |
+| `scripts/` | 内容整理、导入、校验与静态预览 |
+| `content/` | 原始规范、版本信息与公开白名单 |
+| `public/brand/` | Specora Logo、字标与 favicon |
 | `public/reference/` | 原始插画、字体、纹理、Rive 与 WASM |
-| `out/` | 构建生成的部署成品，不是内容源 |
-| `design/round-03/` | 保留的旧 Alpine 原型 |
-| `design/implementation/` | 正式页面验证与视觉证据 |
+| `out/` | 可重新生成的部署成品，不是内容源 |
 
-技术决策见 [技术栈与存储](docs/architecture/tech-stack-and-storage.md)，文件格式见 [规范包示例](docs/architecture/examples/spec-bundle/manifest.json)。
+## 进一步阅读
+
+- [技术栈与存储决策](docs/architecture/tech-stack-and-storage.md)
+- [规范包示例](docs/architecture/examples/spec-bundle/manifest.json)
+- [视觉接入说明](docs/reference/integration.md)
+- [品牌资产约定](docs/brand-assets.md)
+
+Circular 字形目前以 Helvetica 代替；正式使用前需要补充具备授权的字体文件。

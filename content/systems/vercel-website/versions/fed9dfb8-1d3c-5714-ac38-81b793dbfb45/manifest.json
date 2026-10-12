@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "vercel-website",
+    "brand_slug": "vercel",
+    "name": "Vercel",
+    "source_url": "https://vercel.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "fed9dfb8-1d3c-5714-ac38-81b793dbfb45",
+    "extracted_at": "2026-10-10T01:00:00Z",
+    "skill": {
+      "name": "prototype-sample",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "以单色、网格和明确的对比建立秩序。",
+    "palette": [
+      "#000000",
+      "#666666",
+      "#EAEAEA",
+      "#FFFFFF"
+    ],
+    "font_families": [
+      "Geist"
+    ],
+    "tags": [
+      "单色",
+      "几何",
+      "高对比"
+    ],
+    "tone": "单色 · 几何 · 高对比",
+    "preview": {
+      "background": "#FAFAFA",
+      "foreground": "#000000",
+      "accent": "#000000"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 860,
+      "sha256": "1a06212f134a7d02cbfb4072add431d4221efb46bdedd0219e458ecf4343e315"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 371,
+      "sha256": "735ed4f591dd82be44fbe4dd2773012c8ec66c2ae522d194915973a65560e889"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 386,
+      "sha256": "908d0443c166908a7f2c4998b8f78b78494af8fb6e1d3dd040b30c24c54c612a"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 72,
+      "sha256": "a03a627dd40476f21850b1f58ede6912a78665f3bd69fec660225eec99e928a5"
+    }
+  ]
+}

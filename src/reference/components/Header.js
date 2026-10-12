@@ -1,0 +1,148 @@
+'use client';
+// 源行号: mirror/_pretty/_app-bf3e08aca0650d4a.js:5052-5195 (module 3937 内嵌 v+b)
+import { useRef } from 'react';
+import Link from '@/reference/components/TransitionLink';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import SplitText from 'gsap/SplitText';
+import clsx from 'clsx';
+import { usePathname } from 'next/navigation';
+import { useCursor } from '@/reference/components/CursorProvider';
+import { useEvent } from '@/reference/lib/hooks';
+
+gsap.registerPlugin(SplitText, useGSAP);
+
+function NavLink({ children, className, ...a }) {
+  const l = useRef(null);
+  const c = usePathname();
+  const { setCursor: f } = useCursor();
+  const active = (c?.replace(/\/$/, '') || '/') === (a.href.replace(/\/$/, '') || '/');
+  const { contextSafe: d } = useGSAP(
+    () => {
+      const t = gsap.utils.toArray('span').map(
+        (t, e) =>
+          new SplitText(t, {
+            type: 'chars',
+            charsClass: 'gsap:char(' + e + ')',
+          }),
+      );
+      gsap.set('.gsap\\:char\\(1\\)', {
+        autoAlpha: 0,
+        yPercent: 100,
+        rotationX: 90,
+      });
+      return () => {
+        t.forEach((t) => t.revert());
+      };
+    },
+    { scope: l },
+  );
+  const p = d(() => {
+    const t = gsap.timeline();
+    t.to(
+      '.gsap\\:char\\(0\\)',
+      { autoAlpha: 0, yPercent: -100, rotationX: 90, stagger: 0.028, ease: 'power2.out' },
+      'start',
+    );
+    t.to(
+      '.gsap\\:char\\(1\\)',
+      { autoAlpha: 1, yPercent: 0, rotationX: 0, stagger: 0.028, ease: 'power2.out' },
+      'start',
+    );
+    const { top: e, right: n, height: r } = l.current.getBoundingClientRect();
+    f({ x: n, y: e + r / 2, indications: [] });
+  });
+  return (
+    <Link
+      aria-label={typeof children === 'string' ? children : undefined}
+      onMouseEnter={p}
+      onMouseLeave={() => {
+        const t = gsap.timeline();
+        t.to(
+          '.gsap\\:char\\(1\\)',
+          { autoAlpha: 0, yPercent: 100, rotationX: 90, stagger: 0.028, ease: 'power2.out' },
+          'start',
+        );
+        t.to(
+          '.gsap\\:char\\(0\\)',
+          { autoAlpha: 1, yPercent: 0, rotationX: 0, stagger: 0.028, ease: 'power2.out' },
+          'start',
+        );
+        f({ x: null, y: null });
+      }}
+      ref={l}
+      {...a}
+      className={clsx(
+        'relative inline-block cursor-pointer',
+        'ml-body leading-none',
+        'p-4',
+        "after:content-[''] after:absolute after:-top-0.5 after:bottom-0 after:left-[calc(100%-(0.875rem/2))] after:w-3.5 after:h-3.5 after:rounded-full after:bg-current after:m-auto",
+        active ? 'after:opacity-100' : 'after:opacity-0',
+        'after:transition-opacity after:duration-500 hover:after:opacity-0',
+        className,
+      )}
+    >
+      <div className="relative inline-block">
+        <span className="inline-block overflow-hidden">{children}</span>
+        <span
+          aria-hidden="true"
+          className={clsx('inline-block overflow-hidden', 'absolute inset-0')}
+        >
+          {children}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const isDetail = pathname?.startsWith('/systems/');
+  const t = useRef(null);
+  const e = useRef(gsap.timeline({ paused: true })).current;
+  useGSAP(
+    () => {
+      gsap.set('.gsap\\:menu', { autoAlpha: 1 });
+      e.from('.gsap\\:menu a', {
+        y: 100,
+        duration: 1.4,
+        ease: 'expo.out',
+        stagger: { amount: 0.085, from: 'center' },
+      });
+    },
+    { scope: t },
+  );
+  useEvent('menu-enter', () => e.play());
+  return (
+    <header
+      ref={t}
+      className={clsx(
+        'reference-header top-0 left-0 right-0 z-10',
+        isDetail ? 'absolute' : 'fixed',
+        'm-4 lg:mx-6 lg:my-6',
+      )}
+    >
+      <nav>
+        <ul className="reference-header-nav gsap:hidden gsap:menu">
+          <li className="overflow-hidden">
+            <Link href="/" className="reference-brand" aria-label="specora 规范库">
+              <img
+                src="/brand/full.png"
+                className="reference-logo"
+                width="210"
+                height="70"
+                alt="Specora"
+                fetchPriority="high"
+              />
+            </Link>
+          </li>
+          <li className="text-right overflow-hidden pr-2">
+            <NavLink scroll={false} href="/discover">
+              All brands
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}

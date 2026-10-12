@@ -1,0 +1,14 @@
+{
+  "slug": "vercel-website",
+  "brand_slug": "vercel",
+  "name": "Vercel",
+  "source_url": "https://vercel.com/",
+  "scope": "website",
+  "category": "开发工具",
+  "order": 4,
+  "current_version": "fed9dfb8-1d3c-5714-ac38-81b793dbfb45",
+  "published_versions": [
+    "0ae442b2-192e-57fb-8361-4100d820ab4e",
+    "fed9dfb8-1d3c-5714-ac38-81b793dbfb45"
+  ]
+}

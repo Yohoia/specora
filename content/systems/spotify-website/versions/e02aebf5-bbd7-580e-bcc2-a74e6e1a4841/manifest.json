@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "spotify-website",
+    "brand_slug": "spotify",
+    "name": "Spotify",
+    "source_url": "https://spotify.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "e02aebf5-bbd7-580e-bcc2-a74e6e1a4841",
+    "extracted_at": "2026-10-10T01:00:00Z",
+    "skill": {
+      "name": "prototype-sample",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "让鲜明色块和内容尺度共同决定画面节奏。",
+    "palette": [
+      "#1DB954",
+      "#121212",
+      "#C5F36B",
+      "#FFFFFF"
+    ],
+    "font_families": [
+      "Circular"
+    ],
+    "tags": [
+      "高饱和",
+      "节奏",
+      "内容驱动"
+    ],
+    "tone": "高饱和 · 节奏 · 内容驱动",
+    "preview": {
+      "background": "#C5F36B",
+      "foreground": "#16372B",
+      "accent": "#1DB954"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 871,
+      "sha256": "eb9dfe6bb6e60e4833d0cf878ca2864bf9fc71e632641b15b97fb8721d8764c4"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 375,
+      "sha256": "28307aa5f9cf47ba7a3cbc42a29606b4734475f79e8bb94edef94d861b187f7d"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 391,
+      "sha256": "4ee19563be19c65286c7770d51bb0cc1dd74ebf3a6565269d719c71c06073a6b"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 72,
+      "sha256": "a03a627dd40476f21850b1f58ede6912a78665f3bd69fec660225eec99e928a5"
+    }
+  ]
+}

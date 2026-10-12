@@ -1,0 +1,7 @@
+:root {
+  --color-background: #FFFFFF;
+  --color-foreground: #191A1D;
+  --color-accent: #5E6AD2;
+  --font-family: "Manrope", sans-serif;
+  --space-unit: 8px;
+}

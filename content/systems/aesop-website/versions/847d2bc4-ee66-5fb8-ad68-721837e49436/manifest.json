@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "aesop-website",
+    "brand_slug": "aesop",
+    "name": "Aesop",
+    "source_url": "https://aesop.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "847d2bc4-ee66-5fb8-ad68-721837e49436",
+    "extracted_at": "2026-10-10T01:00:00Z",
+    "skill": {
+      "name": "prototype-sample",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "以日常材料的色调，建立安静的阅读节奏。",
+    "palette": [
+      "#E7E2D6",
+      "#FFFEF2",
+      "#333333",
+      "#A89D8E"
+    ],
+    "font_families": [
+      "Helvetica"
+    ],
+    "tags": [
+      "纸感",
+      "编辑式",
+      "克制"
+    ],
+    "tone": "纸感 · 编辑式 · 克制",
+    "preview": {
+      "background": "#E7E2D6",
+      "foreground": "#333333",
+      "accent": "#333333"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 869,
+      "sha256": "2eb3fec5d0a7176ac91ccbd20813289e8fcc19c3025ad98578b1953132131f46"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 375,
+      "sha256": "a05936ee8167f7082b7104cf77ece1cdab540961bfe3282577962932c381ecb2"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 389,
+      "sha256": "3c24aa1231e646bd0920287eed65dbb55b32a589aa8801ff594ae52492156f29"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 72,
+      "sha256": "a03a627dd40476f21850b1f58ede6912a78665f3bd69fec660225eec99e928a5"
+    }
+  ]
+}

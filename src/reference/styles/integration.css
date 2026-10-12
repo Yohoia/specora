@@ -1,0 +1,419 @@
+/* Application content adaptation. Source layout/motion rules live in compiled.css. */
+html:has(.lessinia-site) {
+  scroll-behavior: auto;
+}
+.lessinia-site {
+  --font-ppneue-montreal: '__PPNeueMontreal_2ef068', '__PPNeueMontreal_Fallback_2ef068';
+  --font-cenzo-flare: '__CenzoFlare_67c7a4', '__CenzoFlare_Fallback_67c7a4';
+  min-height: 100svh;
+  background: #51b37c;
+  font-family: var(--font-ppneue-montreal), 'PingFang SC', sans-serif;
+}
+.reference-paper {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.reference-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reference-home-stage {
+  position: absolute;
+  inset: 0;
+  transform: translateX(17vw) scale(0.8);
+}
+.reference-home-entry-stage {
+  position: fixed;
+}
+.reference-home-entry-stage .gsap\:poster\/destination {
+  /* Flip fits the fullscreen image inside an 80% stage; its layout bounds would
+     clamp that fit to 80% of the visible source before the animation starts. */
+  max-width: none !important;
+  max-height: none !important;
+}
+.reference-home-titles {
+  overflow: hidden;
+}
+.reference-source-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 48px);
+  padding: 4px;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.35;
+  text-transform: none;
+  transition: opacity 0.2s;
+}
+.reference-source-site span {
+  overflow-wrap: anywhere;
+}
+.reference-source-site svg {
+  flex: none;
+}
+a.reference-source-site:hover {
+  opacity: 0.75;
+}
+a.reference-source-site:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.reference-home-flip .gsap\:poster\/destination {
+  /* Flip's inline bounds use the unscaled source size; the home stage is scaled to 80%. */
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+@media (min-width: 1024px) {
+  .reference-home-stage .gsap\:slide {
+    padding-inline: max(112px, calc((40vw - 280px) / 2));
+  }
+}
+.reference-home-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(9 32 21 / 28%), transparent 55%);
+}
+.reference-home-intro {
+  position: absolute;
+  left: 5.5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 31vw;
+  max-width: 450px;
+  z-index: 2;
+  color: #f2eede;
+  cursor: auto;
+}
+.lessinia-site .reference-home-intro h1 {
+  font-family: var(--font-cenzo-flare), sans-serif;
+  font-size: clamp(48px, 4.4vw, 76px);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+.reference-home-intro h1 span {
+  display: block;
+}
+.lessinia-site .reference-home-tagline {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.lessinia-site .reference-home-description {
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-wrap: pretty;
+  margin-bottom: 30px;
+}
+.reference-home-description span {
+  display: block;
+}
+.lessinia-site .reference-home-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 35px;
+  padding: 9px 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 17px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+.reference-home-action span {
+  display: inline-block;
+  transition: transform 0.4s;
+}
+.reference-home-action:hover span {
+  transform: translate(3px, -3px);
+}
+.reference-home-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+@media (max-width: 1023px) {
+  .reference-home-shade {
+    background: linear-gradient(180deg, rgb(9 32 21 / 18%), transparent 42%);
+  }
+  .reference-home-stage {
+    transform: translateY(14svh) scale(0.8);
+  }
+  .reference-home-stage .gsap\:slide {
+    /* Keep the original slide pitch; size the artwork to the space between titles. */
+    --home-poster-width: clamp(190px, calc(90svh - 396px), 260px);
+    padding-inline: max(0px, calc((53.333333vw - var(--home-poster-width)) / 2));
+  }
+  .reference-home-stage .reference-home-posters {
+    top: 16px;
+  }
+  .reference-home-stage .reference-home-titles {
+    padding-top: 155px;
+    padding-bottom: 84px;
+  }
+  .reference-home-intro {
+    left: 24px;
+    right: 24px;
+    top: 80px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    text-align: center;
+  }
+  .lessinia-site .reference-home-intro h1 {
+    font-size: clamp(34px, 8.6vw, 40px);
+    margin-bottom: 14px;
+  }
+  .lessinia-site .reference-home-tagline {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .lessinia-site .reference-home-description {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 100%;
+    margin: 0 auto 12px;
+  }
+  .lessinia-site .reference-home-action {
+    font-size: 14px;
+    gap: 20px;
+    padding: 5px 0;
+  }
+}
+@media (max-width: 1023px) and (max-height: 740px) {
+  .reference-home-intro {
+    top: 74px;
+  }
+  .lessinia-site .reference-home-intro h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .lessinia-site .reference-home-tagline {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .lessinia-site .reference-home-description {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-home-action span {
+    transition: none;
+  }
+}
+.reference-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+}
+.lessinia-site .reference-brand .reference-logo {
+  width: 210px;
+  height: 70px;
+  object-fit: contain;
+}
+@media (max-width: 1023px) {
+  .reference-brand {
+    padding: 0 6px;
+  }
+  .lessinia-site .reference-brand .reference-logo {
+    width: 168px;
+    height: 56px;
+  }
+}
+.reference-paper img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: left top;
+}
+.reference-paper .reference-shadows {
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+.reference-search {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(500px, calc(100% - 40px));
+  padding: 13px 20px;
+  border: 1px solid #f2eede80;
+  border-radius: 2px;
+  color: #f2eede;
+  background: #216744d9;
+  backdrop-filter: blur(16px);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+}
+.reference-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.reference-search input::placeholder {
+  color: #f2eedeb3;
+}
+.reference-search output {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.reference-search button {
+  padding: 0 6px;
+  font-size: 22px;
+}
+.reference-brand-caption {
+  position: absolute;
+  bottom: -30px;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  color: #f2eede;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+.reference-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.reference-empty {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #51b37c;
+  color: #f2eede;
+  font-size: 18px;
+}
+.reference-empty button {
+  border-bottom: 1px solid;
+  padding-bottom: 5px;
+}
+.lessinia-site .specora-content {
+  --paper: #f2eede;
+  --ink: #294b3a;
+  --muted: #607567;
+  --line: #294b3a30;
+  --soft: #e6e4d5;
+  --accent: #294b3a;
+  position: relative;
+  z-index: 2;
+  padding: 70px 0 110px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.6 var(--font-manrope),
+    'PingFang SC',
+    sans-serif;
+  text-transform: none;
+}
+.lessinia-site .specora-content .spec-layout {
+  padding-top: 0;
+}
+.lessinia-site .specora-content .detail-back {
+  display: none;
+}
+.lessinia-site .specora-content .resource {
+  background: #e6e4d5;
+  border-color: var(--line);
+}
+.lessinia-site .specora-content .file-tabs {
+  background: #f2eede;
+}
+.lessinia-site .specora-content .doc-intro h1 {
+  font-family: var(--font-cenzo-flare), sans-serif;
+  text-transform: uppercase;
+}
+.lessinia-site .specora-content .source-row {
+  font-weight: 400;
+}
+.lessinia-site .specora-content .doc-section h2 {
+  font-size: 24px;
+}
+.lessinia-site .specora-content .contents {
+  background: #f2eede;
+}
+.lessinia-site .specora-content .file-preview {
+  background: #f9f6ec;
+}
+.lessinia-site .specora-content .download-bundle {
+  background: #294b3a;
+  color: #f2eede;
+}
+.reference-detail-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 64px auto 0;
+  padding-inline: 24px;
+}
+.reference-detail-navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s;
+}
+.reference-detail-navigation a:hover {
+  opacity: 0.7;
+}
+.reference-detail-navigation a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+@media (max-width: 1023px) {
+  .reference-paper {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .reference-search {
+    bottom: 18px;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .reference-search output {
+    font-size: 10px;
+  }
+  .lessinia-site .specora-content {
+    padding: 46px 0 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lessinia-site *,
+  .lessinia-site *::before,
+  .lessinia-site *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

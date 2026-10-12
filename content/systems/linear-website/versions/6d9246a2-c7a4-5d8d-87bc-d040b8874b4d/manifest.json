@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "linear-website",
+    "brand_slug": "linear",
+    "name": "Linear",
+    "source_url": "https://linear.app/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "6d9246a2-c7a4-5d8d-87bc-d040b8874b4d",
+    "extracted_at": "2026-10-09T00:00:00Z",
+    "skill": {
+      "name": "prototype-sample",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "用低对比的界面层次，让工作成为视觉中心。",
+    "palette": [
+      "#14151A",
+      "#23252D",
+      "#6B72D9",
+      "#F5F5F5"
+    ],
+    "font_families": [
+      "Inter"
+    ],
+    "tags": [
+      "暗色",
+      "精密",
+      "产品导向"
+    ],
+    "tone": "暗色 · 精密 · 产品导向",
+    "preview": {
+      "background": "#14151A",
+      "foreground": "#F5F5F5",
+      "accent": "#6B72D9"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 694,
+      "sha256": "c947febbf2390b9e5891c7ea3994cdcf94e0a1ab8b3ddab8d0ef39c70c60407d"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 371,
+      "sha256": "d17c266e3cb7a93d4203899ba94cb6b46c661dfcad4c5c8c69dda498a8931d4e"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 386,
+      "sha256": "1eafce0708b3b5eb115968179bbd6639a3f1ae6f637efba74f223a8a5e9f13eb"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 72,
+      "sha256": "a03a627dd40476f21850b1f58ede6912a78665f3bd69fec660225eec99e928a5"
+    }
+  ]
+}

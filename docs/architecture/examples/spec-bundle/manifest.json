@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "example-studio-website",
+    "brand_slug": "example-studio",
+    "name": "Example Studio",
+    "source_url": "https://example.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "9a9939a0-858a-4a7c-9d90-5942070d467e",
+    "extracted_at": "2026-10-10T00:00:00Z",
+    "skill": {
+      "name": "your-extraction-skill",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "演示规范包，用于实现导入与版本存储协议。",
+    "palette": [
+      "#FFFFFF",
+      "#191A1D",
+      "#5E6AD2"
+    ],
+    "font_families": [
+      "Manrope"
+    ],
+    "tags": [
+      "简约"
+    ]
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "设计规范",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 341,
+      "sha256": "524cb65d00690ee21f66d6a3a34ce569d470a38b8f5009159920832e35a21b7d"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 269,
+      "sha256": "f7dbb4c7df8231efeec6d3a75896fecaa1edfb00cf160f833f32d149301e0fcc"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 160,
+      "sha256": "2560650ddcf6fedecb4114984705f2928c70f0011272043ed42acc28b5f8b622"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 82,
+      "sha256": "b8023079aa42bf346912e80b5f396a6b79827ccbe6b74b6073dbed47bb8ce354"
+    }
+  ]
+}

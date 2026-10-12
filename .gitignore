@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js output and generated TypeScript files
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Generated content (recreated by the dev/build commands)
+public/downloads/
+public/.downloads-*/
+public/search-index.json
+
+# Test reports and caches
+coverage/
+playwright-report/
+blob-report/
+test-results/
+.eslintcache
+.cache/
+
+# Raw extractions and local configuration
+raw-extractions/
+.env*
+!.env.example
+*.pem
+*.key
+
+# Logs and local system files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

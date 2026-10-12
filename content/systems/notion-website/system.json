@@ -1,0 +1,14 @@
+{
+  "slug": "notion-website",
+  "brand_slug": "notion",
+  "name": "Notion",
+  "source_url": "https://notion.so/",
+  "scope": "website",
+  "category": "效率工具",
+  "order": 1,
+  "current_version": "5fdf6671-8170-5dec-96f0-5c993cf5184d",
+  "published_versions": [
+    "8ea4feda-7d87-5fc1-aa8c-e567fa8021f3",
+    "5fdf6671-8170-5dec-96f0-5c993cf5184d"
+  ]
+}

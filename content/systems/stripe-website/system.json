@@ -1,0 +1,14 @@
+{
+  "slug": "stripe-website",
+  "brand_slug": "stripe",
+  "name": "Stripe",
+  "source_url": "https://stripe.com/",
+  "scope": "website",
+  "category": "商业服务",
+  "order": 2,
+  "current_version": "ec105a70-a6d2-5ef9-8fa6-2d1ddea35126",
+  "published_versions": [
+    "5003a905-a86a-5c13-88f0-32305d09e931",
+    "ec105a70-a6d2-5ef9-8fa6-2d1ddea35126"
+  ]
+}

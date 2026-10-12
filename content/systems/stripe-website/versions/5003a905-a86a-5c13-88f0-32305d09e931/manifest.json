@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "stripe-website",
+    "brand_slug": "stripe",
+    "name": "Stripe",
+    "source_url": "https://stripe.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "5003a905-a86a-5c13-88f0-32305d09e931",
+    "extracted_at": "2026-10-10T00:00:00Z",
+    "skill": {
+      "name": "prototype-sample",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "以清晰的排版和鲜明的色彩组织复杂信息。",
+    "palette": [
+      "#F6F9FC",
+      "#0A2540",
+      "#635BFF",
+      "#FFFFFF"
+    ],
+    "font_families": [
+      "Inter"
+    ],
+    "tags": [
+      "多彩",
+      "清晰",
+      "大尺度"
+    ],
+    "tone": "多彩 · 清晰 · 大尺度",
+    "preview": {
+      "background": "#EDE9FC",
+      "foreground": "#35246E",
+      "accent": "#635BFF"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 691,
+      "sha256": "d578c696e1f5fb0d13d2f01831ab1e31072364c878c18980628f60833f5f2970"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 371,
+      "sha256": "80d6f9db9e6aa6ac94037ba1293b72d48c3b97113d6998a3620a3532976d6170"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 386,
+      "sha256": "155a2376891c7fe1425c3886a67ef6c1c1ac588601e83cca378192104a211c7a"
+    },
+    {
+      "path": "evidence/notes.txt",
+      "kind": "evidence",
+      "title": "提取说明",
+      "visibility": "private",
+      "media_type": "text/plain",
+      "byte_size": 72,
+      "sha256": "a03a627dd40476f21850b1f58ede6912a78665f3bd69fec660225eec99e928a5"
+    }
+  ]
+}

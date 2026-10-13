@@ -1,4 +1,4 @@
-import BrandHome from '@/reference/components/BrandHome';
+import BrandHome from '@/components/atlas/BrandHome';
 export default function Home() {
   return <BrandHome />;
 }

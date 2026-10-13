@@ -31,7 +31,7 @@
     <path d="M555 0C593 61 593 559 555 620" fill="none" stroke="#f0eadc" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"/>
 
     <g id="title-block" transform="translate(58 52)">
-      <image x="0" y="0" width="235" height="56" xlink:href="wordmark.png" preserveAspectRatio="xMinYMid meet"/>
+      <image x="0" y="0" width="235" height="56" xlink:href="../../../public/brand/wordmark.png" preserveAspectRatio="xMinYMid meet"/>
       <text x="0" y="113" fill="#426f61" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" letter-spacing="1.4">DESIGN SPECIFICATION LIBRARY</text>
 
       <text x="0" y="191" fill="#123f32" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="58" font-weight="760">Good design,</text>
@@ -55,10 +55,10 @@
 
     <g id="project-proof" filter="url(#card-shadow)">
       <rect x="580" y="18" width="588" height="420" rx="18" fill="#f7f2e8" stroke="#f7f2e8" stroke-width="10"/>
-      <image x="600" y="38" width="548" height="380" xlink:href="home-desktop.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#home-clip)"/>
+      <image x="600" y="38" width="548" height="380" xlink:href="../../../docs/reference/previews/complete-stamps-desktop.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#home-clip)"/>
 
       <rect x="678" y="305" width="490" height="297" rx="18" fill="#f7f2e8" stroke="#f7f2e8" stroke-width="10"/>
-      <image x="698" y="325" width="450" height="257" xlink:href="detail-desktop.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#detail-clip)"/>
+      <image x="698" y="325" width="450" height="257" xlink:href="../../../docs/reference/previews/document-desktop.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#detail-clip)"/>
 
       <g transform="translate(586 474)">
         <rect width="128" height="38" rx="6" fill="#123f32"/>

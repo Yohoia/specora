@@ -7,20 +7,20 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "node scripts/prepare-reference-css.mjs && tsx scripts/prepare-content.ts && next dev --hostname 127.0.0.1",
-    "build": "node scripts/prepare-reference-css.mjs && tsx scripts/prepare-content.ts && next build",
+    "dev": "node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next dev --hostname 127.0.0.1",
+    "build": "node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next build",
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src scripts tests",
+    "lint": "eslint src scripts tests --max-warnings=0",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:hydration": "node tests/hydration/detail.mjs",
     "content:check": "tsx scripts/prepare-content.ts --check",
     "content:import": "tsx scripts/import-content.ts",
     "format": "prettier --write src scripts tests *.ts *.mjs *.json",
-    "reference:css": "node scripts/prepare-reference-css.mjs"
+    "atlas:css": "node scripts/prepare-atlas-css.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
     "@fontsource/noto-serif-sc": "5.3.0",
     "@gsap/react": "2.1.1",
     "@rive-app/canvas-lite": "2.18.0",

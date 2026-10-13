@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { InteractionProvider } from '@/components/interaction-provider';
-import { ReferenceRuntime } from '@/reference/components/ReferenceRuntime';
+import { AtlasProvider } from '@/components/atlas/AtlasProvider';
 import { listSystems } from '@/lib/content';
 import '@fontsource/noto-serif-sc/400.css';
 import './globals.css';
-import '@/reference/styles/compiled.css';
-import '@/reference/styles/integration.css';
+import '@/styles/atlas/generated.css';
+import '@/styles/atlas/overrides.css';
 const manrope = localFont({
   src: [
     { path: '../fonts/manrope-400.ttf', weight: '400' },
@@ -31,12 +31,13 @@ export const metadata: Metadata = {
   description: '探索品牌的设计语言。阅读规范，复制色彩与样式，下载 Markdown、CSS 和 Tokens。',
   robots: process.env.SITE_URL ? { index: true, follow: true } : { index: false, follow: false },
 };
+export const viewport: Viewport = { themeColor: '#51B37C' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" className={`${manrope.variable} ${inter.variable} ${geist.variable}`}>
       <body>
         <InteractionProvider>
-          <ReferenceRuntime systems={listSystems()}>{children}</ReferenceRuntime>
+          <AtlasProvider systems={listSystems()}>{children}</AtlasProvider>
         </InteractionProvider>
       </body>
     </html>

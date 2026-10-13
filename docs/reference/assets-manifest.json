@@ -1,222 +1,330 @@
 [
   {
-    "path": "/reference/animations/BusonidiSegadiAla.riv",
+    "path": "docs/reference/archive/animations/BusonidiSegadiAla.riv",
     "bytes": 3288870,
-    "sha256": "05751e0bcea54c1b652f92e9c2fe51caf89ad75c4a4643ff96da25c3f2fd0a24"
+    "sha256": "05751e0bcea54c1b652f92e9c2fe51caf89ad75c4a4643ff96da25c3f2fd0a24",
+    "previous_public_path": "/reference/animations/BusonidiSegadiAla.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/BusonidiSegadiAla.riv"
   },
   {
-    "path": "/reference/animations/CascatediMolina.riv",
+    "path": "docs/reference/archive/animations/CascatediMolina.riv",
     "bytes": 2875394,
-    "sha256": "a8f3acdccfbd44774b3152be5a1915156b8e1fa9d92090f0c470626e50412930"
+    "sha256": "a8f3acdccfbd44774b3152be5a1915156b8e1fa9d92090f0c470626e50412930",
+    "previous_public_path": "/reference/animations/CascatediMolina.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/CascatediMolina.riv"
   },
   {
-    "path": "/reference/animations/CasettadelleFadedelvajodellaPissarota.riv",
+    "path": "docs/reference/archive/animations/CasettadelleFadedelvajodellaPissarota.riv",
     "bytes": 4293820,
-    "sha256": "7cd35240d64b8938ae847b8e35fb706700c6b022707c6690f57c428b53ddf654"
+    "sha256": "7cd35240d64b8938ae847b8e35fb706700c6b022707c6690f57c428b53ddf654",
+    "previous_public_path": "/reference/animations/CasettadelleFadedelvajodellaPissarota.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/CasettadelleFadedelvajodellaPissarota.riv"
   },
   {
-    "path": "/reference/animations/Corno-DAquilio.riv",
+    "path": "docs/reference/archive/animations/Corno-DAquilio.riv",
     "bytes": 148609,
-    "sha256": "d95ad40bc0603658cae1a5f27b05f6af9c7d165c926d62d8b4e913c602a22f41"
+    "sha256": "d95ad40bc0603658cae1a5f27b05f6af9c7d165c926d62d8b4e913c602a22f41",
+    "previous_public_path": "/reference/animations/Corno-DAquilio.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/Corno-DAquilio.riv"
   },
   {
-    "path": "/reference/animations/EremodiSMoro.riv",
+    "path": "/atlas/animations/EremodiSMoro.riv",
     "bytes": 1137606,
-    "sha256": "555a20c91d615bdf49304504bc00c99dbbd3149742b78b9ac487b245435a0715"
+    "sha256": "555a20c91d615bdf49304504bc00c99dbbd3149742b78b9ac487b245435a0715",
+    "previous_public_path": "/reference/animations/EremodiSMoro.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/Giazza.riv",
+    "path": "docs/reference/archive/animations/Giazza.riv",
     "bytes": 2448417,
-    "sha256": "3f6a0382ad714bf18df2243340d766209edef5ee03ecebd29c56493cc1a19a32"
+    "sha256": "3f6a0382ad714bf18df2243340d766209edef5ee03ecebd29c56493cc1a19a32",
+    "previous_public_path": "/reference/animations/Giazza.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/Giazza.riv"
   },
   {
-    "path": "/reference/animations/GrottadelCiabattino.riv",
+    "path": "docs/reference/archive/animations/GrottadelCiabattino.riv",
     "bytes": 2476394,
-    "sha256": "23e6bd1c240db87e0850df813a9ed74680e8ee93b2a87f12e3f7767def673945"
+    "sha256": "23e6bd1c240db87e0850df813a9ed74680e8ee93b2a87f12e3f7767def673945",
+    "previous_public_path": "/reference/animations/GrottadelCiabattino.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/GrottadelCiabattino.riv"
   },
   {
-    "path": "/reference/animations/MalgaBrusa.riv",
+    "path": "docs/reference/archive/animations/MalgaBrusa.riv",
     "bytes": 2819200,
-    "sha256": "979e72952f5ead30038fd3b2b8a5e507e3dfb55d7b575dd64ac61b0aab403da0"
+    "sha256": "979e72952f5ead30038fd3b2b8a5e507e3dfb55d7b575dd64ac61b0aab403da0",
+    "previous_public_path": "/reference/animations/MalgaBrusa.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/MalgaBrusa.riv"
   },
   {
-    "path": "/reference/animations/MalgaBuse.riv",
+    "path": "docs/reference/archive/animations/MalgaBuse.riv",
     "bytes": 1721483,
-    "sha256": "489fc1ea3e3a4d26a4e1ba2772475e69b8cc2fa5cc4d56c489c23c08664284fc"
+    "sha256": "489fc1ea3e3a4d26a4e1ba2772475e69b8cc2fa5cc4d56c489c23c08664284fc",
+    "previous_public_path": "/reference/animations/MalgaBuse.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/MalgaBuse.riv"
   },
   {
-    "path": "/reference/animations/MalgaPidocchio.riv",
+    "path": "/atlas/animations/MalgaPidocchio.riv",
     "bytes": 2191148,
-    "sha256": "3a9e49066f500c538b16167c609f0baaf70f071aabe2563dec20f1aa25291683"
+    "sha256": "3a9e49066f500c538b16167c609f0baaf70f071aabe2563dec20f1aa25291683",
+    "previous_public_path": "/reference/animations/MalgaPidocchio.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/MonteCornetto.riv",
+    "path": "/atlas/animations/MonteCornetto.riv",
     "bytes": 3591493,
-    "sha256": "c225ec56edf02c0c3d35f8faaa68fe72f443e68c619b51f28c10068df69fa07b"
+    "sha256": "c225ec56edf02c0c3d35f8faaa68fe72f443e68c619b51f28c10068df69fa07b",
+    "previous_public_path": "/reference/animations/MonteCornetto.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/MonteTomba.riv",
+    "path": "/atlas/animations/MonteTomba.riv",
     "bytes": 3856228,
-    "sha256": "3c0bf97014aabeceb2707cd8a03de0be8f4ec4bc1755c83a6895615aeb39ada8"
+    "sha256": "3c0bf97014aabeceb2707cd8a03de0be8f4ec4bc1755c83a6895615aeb39ada8",
+    "previous_public_path": "/reference/animations/MonteTomba.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/PassoMalera.riv",
+    "path": "/atlas/animations/PassoMalera.riv",
     "bytes": 3572583,
-    "sha256": "efcc40b3ea068010612459df9fb50e927ef3882b9a742884fcdac4329e1a379c"
+    "sha256": "efcc40b3ea068010612459df9fb50e927ef3882b9a742884fcdac4329e1a379c",
+    "previous_public_path": "/reference/animations/PassoMalera.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/PontediVeja.riv",
+    "path": "docs/reference/archive/animations/PontediVeja.riv",
     "bytes": 4202784,
-    "sha256": "673a754524995cf25d37ad1aa881e01a36969b27a169b79c7217f73fe7cf9b18"
+    "sha256": "673a754524995cf25d37ad1aa881e01a36969b27a169b79c7217f73fe7cf9b18",
+    "previous_public_path": "/reference/animations/PontediVeja.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/PontediVeja.riv"
   },
   {
-    "path": "/reference/animations/RifugioGaibana.riv",
+    "path": "docs/reference/archive/animations/RifugioGaibana.riv",
     "bytes": 2212358,
-    "sha256": "0d74d165609c1018f2f654e9026aa109c4b8276d0d39cdf1bb4b8c1fdd0499ad"
+    "sha256": "0d74d165609c1018f2f654e9026aa109c4b8276d0d39cdf1bb4b8c1fdd0499ad",
+    "previous_public_path": "/reference/animations/RifugioGaibana.riv",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/animations/RifugioGaibana.riv"
   },
   {
-    "path": "/reference/animations/ValledelleSfingi.riv",
+    "path": "/atlas/animations/ValledelleSfingi.riv",
     "bytes": 1624919,
-    "sha256": "4449059f5f012e3d845fc3df6759b883de17fc717ee87966488c0ac8ed56518f"
+    "sha256": "4449059f5f012e3d845fc3df6759b883de17fc717ee87966488c0ac8ed56518f",
+    "previous_public_path": "/reference/animations/ValledelleSfingi.riv",
+    "storage": "public"
   },
   {
-    "path": "/reference/animations/barbagianni.riv",
+    "path": "docs/reference/archive/animations/barbagianni.riv",
     "bytes": 373919,
-    "sha256": "6464bd166207126ddffee709472e9d75ab0341df52a9285dbf7b584b4528336e"
+    "sha256": "6464bd166207126ddffee709472e9d75ab0341df52a9285dbf7b584b4528336e",
+    "previous_public_path": "/reference/animations/barbagianni.riv",
+    "storage": "archive"
   },
   {
-    "path": "/reference/animations/falco.riv",
+    "path": "docs/reference/archive/animations/falco.riv",
     "bytes": 484132,
-    "sha256": "223b13b280dae20c5453cdf73af6ad5a4a296861f5940a088b704867c2db36ae"
+    "sha256": "223b13b280dae20c5453cdf73af6ad5a4a296861f5940a088b704867c2db36ae",
+    "previous_public_path": "/reference/animations/falco.riv",
+    "storage": "archive"
   },
   {
-    "path": "/reference/animations/fringuello.riv",
+    "path": "docs/reference/archive/animations/fringuello.riv",
     "bytes": 349291,
-    "sha256": "fef593349df1bfeb84dec5a6ccc2dcaa77421c5245292d77889cbb4194f9007a"
+    "sha256": "fef593349df1bfeb84dec5a6ccc2dcaa77421c5245292d77889cbb4194f9007a",
+    "previous_public_path": "/reference/animations/fringuello.riv",
+    "storage": "archive"
   },
   {
-    "path": "/reference/fonts/2e1e1644b1f0644d-s.p.woff2",
+    "path": "/atlas/fonts/2e1e1644b1f0644d-s.p.woff2",
     "bytes": 25444,
-    "sha256": "ab47a50bc47cfda16e3c0ba492f467777ac0a64ddf42fc23ebb912e5832893b7"
+    "sha256": "ab47a50bc47cfda16e3c0ba492f467777ac0a64ddf42fc23ebb912e5832893b7",
+    "previous_public_path": "/reference/fonts/2e1e1644b1f0644d-s.p.woff2",
+    "storage": "public"
   },
   {
-    "path": "/reference/fonts/580a34bc5af67998-s.p.woff2",
+    "path": "/atlas/fonts/580a34bc5af67998-s.p.woff2",
     "bytes": 24092,
-    "sha256": "4c75c777518151d849923683b81d62f8b2bf9a000108042560b4ebbc88ec4c98"
+    "sha256": "4c75c777518151d849923683b81d62f8b2bf9a000108042560b4ebbc88ec4c98",
+    "previous_public_path": "/reference/fonts/580a34bc5af67998-s.p.woff2",
+    "storage": "public"
   },
   {
-    "path": "/reference/images/cloud-left.png",
+    "path": "docs/reference/archive/images/cloud-left.png",
     "bytes": 131512,
-    "sha256": "608aa464595fd14176d2e93e6394827c94c090614a9359b58bf2faa0f26ac25c"
+    "sha256": "608aa464595fd14176d2e93e6394827c94c090614a9359b58bf2faa0f26ac25c",
+    "previous_public_path": "/reference/images/cloud-left.png",
+    "storage": "archive"
   },
   {
-    "path": "/reference/images/cloud-right.png",
+    "path": "docs/reference/archive/images/cloud-right.png",
     "bytes": 214432,
-    "sha256": "d4b05ca4483c28125a4a507f8637d9f0c0dd955fb6a437d03413dfd2abf60ef1"
+    "sha256": "d4b05ca4483c28125a4a507f8637d9f0c0dd955fb6a437d03413dfd2abf60ef1",
+    "previous_public_path": "/reference/images/cloud-right.png",
+    "storage": "archive"
   },
   {
-    "path": "/reference/images/paper.jpg",
+    "path": "/atlas/images/paper.jpg",
     "bytes": 462741,
-    "sha256": "b7207afc6b617b60e1fb5ec10cce4eeed3eef3a1779c9e0ca0d5e840d176fa4f"
+    "sha256": "b7207afc6b617b60e1fb5ec10cce4eeed3eef3a1779c9e0ca0d5e840d176fa4f",
+    "previous_public_path": "/reference/images/paper.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/images/peak.png",
+    "path": "docs/reference/archive/images/peak.png",
     "bytes": 593244,
-    "sha256": "dbd155d8c9217ab53cfbbf40fb28224f71c0cda1586c79f079fe058bf48a6292"
+    "sha256": "dbd155d8c9217ab53cfbbf40fb28224f71c0cda1586c79f079fe058bf48a6292",
+    "previous_public_path": "/reference/images/peak.png",
+    "storage": "archive"
   },
   {
-    "path": "/reference/images/shadows.jpg",
+    "path": "/atlas/images/shadows.jpg",
     "bytes": 109134,
-    "sha256": "15af5cf55e99f56797b8a8e5e11f89e0c7b5bceb1367a24643ef0fd90c5cf8bf"
+    "sha256": "15af5cf55e99f56797b8a8e5e11f89e0c7b5bceb1367a24643ef0fd90c5cf8bf",
+    "previous_public_path": "/reference/images/shadows.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/images/share.jpg",
+    "path": "docs/reference/archive/images/share.jpg",
     "bytes": 139595,
-    "sha256": "e06b30ea98b6d057a09f181c1f61498c35cad6084ba7f8b1ecfcf92938ea68e5"
+    "sha256": "e06b30ea98b6d057a09f181c1f61498c35cad6084ba7f8b1ecfcf92938ea68e5",
+    "previous_public_path": "/reference/images/share.jpg",
+    "storage": "archive"
   },
   {
-    "path": "/reference/posters/BusonidiSegadiAla.jpg",
+    "path": "docs/reference/archive/posters/BusonidiSegadiAla.jpg",
     "bytes": 3593798,
-    "sha256": "ceca7b552097de8f45f387fe49a9fadc1164cde344fe667ef2e03cbcb47f1ec4"
+    "sha256": "ceca7b552097de8f45f387fe49a9fadc1164cde344fe667ef2e03cbcb47f1ec4",
+    "previous_public_path": "/reference/posters/BusonidiSegadiAla.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/BusonidiSegadiAla.jpg"
   },
   {
-    "path": "/reference/posters/CascatediMolina.jpg",
+    "path": "docs/reference/archive/posters/CascatediMolina.jpg",
     "bytes": 3603744,
-    "sha256": "a0b56461c77d15f7e7b65771bf3cfdcb58f9f30d758843295fa2024a3e4b2df0"
+    "sha256": "a0b56461c77d15f7e7b65771bf3cfdcb58f9f30d758843295fa2024a3e4b2df0",
+    "previous_public_path": "/reference/posters/CascatediMolina.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/CascatediMolina.jpg"
   },
   {
-    "path": "/reference/posters/CasettadelleFadedelvajodellaPissarota.jpg",
+    "path": "docs/reference/archive/posters/CasettadelleFadedelvajodellaPissarota.jpg",
     "bytes": 345525,
-    "sha256": "645496501428c84f4ca358ab69d7cd086c51366c0fd5bd871204c43e53964e0a"
+    "sha256": "645496501428c84f4ca358ab69d7cd086c51366c0fd5bd871204c43e53964e0a",
+    "previous_public_path": "/reference/posters/CasettadelleFadedelvajodellaPissarota.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/CasettadelleFadedelvajodellaPissarota.jpg"
   },
   {
-    "path": "/reference/posters/Corno-DAquilio.jpg",
+    "path": "docs/reference/archive/posters/Corno-DAquilio.jpg",
     "bytes": 164039,
-    "sha256": "28d5e77c3fced9915716cdac9058e29951e468e8b1108e66fcd3db0b310c6c74"
+    "sha256": "28d5e77c3fced9915716cdac9058e29951e468e8b1108e66fcd3db0b310c6c74",
+    "previous_public_path": "/reference/posters/Corno-DAquilio.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/Corno-DAquilio.jpg"
   },
   {
-    "path": "/reference/posters/EremodiSMoro.jpg",
+    "path": "/atlas/posters/EremodiSMoro.jpg",
     "bytes": 186686,
-    "sha256": "469338b4c006dfaea4396bead4868ee19bfe0014f083e1e168cf55138bc4d464"
+    "sha256": "469338b4c006dfaea4396bead4868ee19bfe0014f083e1e168cf55138bc4d464",
+    "previous_public_path": "/reference/posters/EremodiSMoro.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/posters/Giazza.jpg",
+    "path": "docs/reference/archive/posters/Giazza.jpg",
     "bytes": 1542516,
-    "sha256": "1a8fcc5e96cfe707f0603828f2197af6dbc3daa3afcadd64308211e6c8559374"
+    "sha256": "1a8fcc5e96cfe707f0603828f2197af6dbc3daa3afcadd64308211e6c8559374",
+    "previous_public_path": "/reference/posters/Giazza.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/Giazza.jpg"
   },
   {
-    "path": "/reference/posters/GrottadelCiabattino.jpg",
+    "path": "docs/reference/archive/posters/GrottadelCiabattino.jpg",
     "bytes": 5097997,
-    "sha256": "f7c125f592f77e4ee3d39eda9e0ad454a9f7e4fb2ee5ae6c7c807243f17ad5e2"
+    "sha256": "f7c125f592f77e4ee3d39eda9e0ad454a9f7e4fb2ee5ae6c7c807243f17ad5e2",
+    "previous_public_path": "/reference/posters/GrottadelCiabattino.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/GrottadelCiabattino.jpg"
   },
   {
-    "path": "/reference/posters/MalgaBrusa.jpg",
+    "path": "docs/reference/archive/posters/MalgaBrusa.jpg",
     "bytes": 3343946,
-    "sha256": "6b67b3c08d1833f6a0f64580d15945714eea2d4bd74b44c56f69faf8aa42dd6f"
+    "sha256": "6b67b3c08d1833f6a0f64580d15945714eea2d4bd74b44c56f69faf8aa42dd6f",
+    "previous_public_path": "/reference/posters/MalgaBrusa.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/MalgaBrusa.jpg"
   },
   {
-    "path": "/reference/posters/MalgaBuse.jpg",
+    "path": "docs/reference/archive/posters/MalgaBuse.jpg",
     "bytes": 937012,
-    "sha256": "a91acae721703a3d16c661b7b003661f2045addd892bb7404d67ba0ba1ea0485"
+    "sha256": "a91acae721703a3d16c661b7b003661f2045addd892bb7404d67ba0ba1ea0485",
+    "previous_public_path": "/reference/posters/MalgaBuse.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/MalgaBuse.jpg"
   },
   {
-    "path": "/reference/posters/MalgaPidocchio.jpg",
+    "path": "/atlas/posters/MalgaPidocchio.jpg",
     "bytes": 337383,
-    "sha256": "c75ba0459883300951c39bd87fe2e2fe7cc8dcf3f24c24e9ac1e56549140e21e"
+    "sha256": "c75ba0459883300951c39bd87fe2e2fe7cc8dcf3f24c24e9ac1e56549140e21e",
+    "previous_public_path": "/reference/posters/MalgaPidocchio.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/posters/MonteCornetto.jpg",
+    "path": "/atlas/posters/MonteCornetto.jpg",
     "bytes": 2977463,
-    "sha256": "c4c42fc8119cf5d3685ab3e4543d99d300548faaabf762dd013ecff13ffe6483"
+    "sha256": "c4c42fc8119cf5d3685ab3e4543d99d300548faaabf762dd013ecff13ffe6483",
+    "previous_public_path": "/reference/posters/MonteCornetto.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/posters/MonteTomba.jpg",
+    "path": "/atlas/posters/MonteTomba.jpg",
     "bytes": 616877,
-    "sha256": "135792fcd46458a0362de8462532db0a7eb016edd0ffaf8cb7ff97f84d325a7f"
+    "sha256": "135792fcd46458a0362de8462532db0a7eb016edd0ffaf8cb7ff97f84d325a7f",
+    "previous_public_path": "/reference/posters/MonteTomba.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/posters/PassoMalera.jpg",
+    "path": "/atlas/posters/PassoMalera.jpg",
     "bytes": 621192,
-    "sha256": "fe7e4ea7a5bfc22e4f43b16be6623b27b48d27fefe90d51deafc142e6c43d033"
+    "sha256": "fe7e4ea7a5bfc22e4f43b16be6623b27b48d27fefe90d51deafc142e6c43d033",
+    "previous_public_path": "/reference/posters/PassoMalera.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/posters/PontediVeja.jpg",
+    "path": "docs/reference/archive/posters/PontediVeja.jpg",
     "bytes": 412852,
-    "sha256": "2e616ea98ca6618ee00c30a8edbb256a6cdb608a71d57c1fe3aed3b95420486f"
+    "sha256": "2e616ea98ca6618ee00c30a8edbb256a6cdb608a71d57c1fe3aed3b95420486f",
+    "previous_public_path": "/reference/posters/PontediVeja.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/PontediVeja.jpg"
   },
   {
-    "path": "/reference/posters/RifugioGaibana.jpg",
+    "path": "docs/reference/archive/posters/RifugioGaibana.jpg",
     "bytes": 301270,
-    "sha256": "128be99c02355c7a4e927ee5628d2adce7c7f4799067abb869bbfb5107b860e8"
+    "sha256": "128be99c02355c7a4e927ee5628d2adce7c7f4799067abb869bbfb5107b860e8",
+    "previous_public_path": "/reference/posters/RifugioGaibana.jpg",
+    "storage": "archive",
+    "previous_atlas_path": "/atlas/posters/RifugioGaibana.jpg"
   },
   {
-    "path": "/reference/posters/ValledelleSfingi.jpg",
+    "path": "/atlas/posters/ValledelleSfingi.jpg",
     "bytes": 323735,
-    "sha256": "ae2eb754b39078c691fc5bfc090a89a85948b91775dfe09034b43ff0689d5202"
+    "sha256": "ae2eb754b39078c691fc5bfc090a89a85948b91775dfe09034b43ff0689d5202",
+    "previous_public_path": "/reference/posters/ValledelleSfingi.jpg",
+    "storage": "public"
   },
   {
-    "path": "/reference/runtime/rive.wasm",
+    "path": "/atlas/runtime/rive.wasm",
     "bytes": 394761,
-    "sha256": "a525d0ef14666d50b4939dfe9cec0b569db68bd1d6d6cdfbcd547065df773824"
+    "sha256": "a525d0ef14666d50b4939dfe9cec0b569db68bd1d6d6cdfbcd547065df773824",
+    "previous_public_path": "/reference/runtime/rive.wasm",
+    "storage": "public"
   }
 ]

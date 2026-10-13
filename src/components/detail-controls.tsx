@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useCopy } from './interaction-provider';
-import { useLocationSearch } from './location-search';
+import { useLocationSearch } from '@/hooks/use-location-search';
 import Link from 'next/link';
 import { CornerUpLeft } from 'lucide-react';
 import { Icon } from './icon';
@@ -92,7 +92,7 @@ export function ComponentExamples({
   accent: string;
   text: string;
   radius: number;
-  primaryCss: string;
+  primaryCss: string | null;
 }) {
   const copy = useCopy();
   const reduced = useReducedMotion();
@@ -103,7 +103,9 @@ export function ComponentExamples({
         whileTap={{ scale: reduced ? 1 : 0.98 }}
         className="sample-button"
         style={{ background: accent, color: text, borderRadius: radius }}
-        onClick={() => copy(primaryCss, '主按钮样式')}
+        disabled={!primaryCss}
+        title={primaryCss ? '复制完整 CSS，包含样式变量' : '未提供可复制的主按钮 CSS'}
+        onClick={() => primaryCss && copy(primaryCss, '完整 CSS')}
       >
         主按钮
       </motion.button>
@@ -121,7 +123,11 @@ export function ComponentExamples({
       >
         次按钮
       </motion.button>
-      <span>点击示例复制样式</span>
+      <span>
+        {primaryCss
+          ? '主按钮复制完整 CSS；次按钮复制示例样式'
+          : '未提供可复制的主按钮 CSS；次按钮可复制示例样式'}
+      </span>
     </div>
   );
 }
@@ -299,7 +305,9 @@ export function EntryDocument({ children }: { children: React.ReactNode }) {
   return (
     <motion.main
       className="document"
-      initial={{ opacity: 0, y: reduced ? 0 : 8 }}
+      // Keep server and first client render identical. MotionConfig suppresses
+      // transform animations for reduced motion; the duration also becomes zero.
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.32 }}
     >

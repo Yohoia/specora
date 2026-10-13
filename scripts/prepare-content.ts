@@ -22,7 +22,7 @@ export function prepareContent(check = false) {
     for (const v of versions) {
       const target = path.join(stage, v.system.slug, v.id);
       fs.mkdirSync(target, { recursive: true });
-      const zip: Record<string, Uint8Array> = {};
+      const zip: Record<string, Uint8Array> = Object.create(null);
       for (const f of v.artifacts) {
         const bytes = fs.readFileSync(safeFile(v.directory, f.path));
         fs.mkdirSync(path.dirname(path.join(target, f.path)), { recursive: true });
@@ -36,7 +36,9 @@ export function prepareContent(check = false) {
     }
     fs.rmSync('public/downloads', { recursive: true, force: true });
     fs.renameSync(stage, 'public/downloads');
-    fs.writeFileSync('public/search-index.json', JSON.stringify(index) + '\n');
+    // Remove the obsolete standalone index left by earlier local builds.
+    // Discovery uses the same published summaries passed by the root layout.
+    fs.rmSync('public/search-index.json', { force: true });
     console.log(`Prepared ${index.length} systems / ${versions.length} published versions`);
   } finally {
     fs.rmSync(stage, { recursive: true, force: true });

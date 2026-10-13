@@ -108,7 +108,9 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-浏览器测试以静态成品为目标。先执行 `pnpm build`；测试会自动启动预览服务。
+单元和内容测试自行生成隔离的临时成品，不依赖已有的 `public/downloads/` 或 `out/`。浏览器测试以静态成品为目标，执行前先运行 `pnpm build`；测试会自动启动预览服务。
+
+`pnpm test:hydration` 使用独立临时工作区与空闲端口，检查只有一个品牌时的详情滚动，以及正常 / 减少动态效果设置下的开发模式页面初始化。它不依赖生产构建，不会修改当前内容或停止正在运行的开发服务；运行后自动删除临时预览。
 
 ## 部署
 
@@ -122,23 +124,32 @@ SITE_URL=https://你的域名
 
 ## 项目地图
 
-| 路径 | 职责 |
-| --- | --- |
-| `src/app/` | 页面、路由、SEO 与全局样式 |
-| `src/components/` | 图谱、规范正文、文件预览与交互组件 |
-| `src/reference/` | 参考站布局、原始样式、动画与路由适配 |
-| `src/lib/` | 内容边界、清单校验与 Markdown 分章 |
-| `scripts/` | 内容整理、导入、校验与静态预览 |
-| `content/` | 原始规范、版本信息与公开白名单 |
-| `public/brand/` | Specora Logo、字标与 favicon |
-| `public/reference/` | 原始插画、字体、纹理、Rive 与 WASM |
-| `out/` | 可重新生成的部署成品，不是内容源 |
+| 路径                      | 职责                                           |
+| ------------------------- | ---------------------------------------------- |
+| `src/app/`                | 页面、路由、SEO 与全局样式                     |
+| `src/components/`         | TSX 规范正文、文件预览、复制与下载交互组件     |
+| `src/components/atlas/`   | TSX 首页、发现图谱、详情动效与 App Router 转场 |
+| `src/lib/`                | TS 内容边界、清单校验与 Markdown 分章          |
+| `src/lib/atlas/`          | TS 品牌映射、动画工具、状态与共享类型          |
+| `src/hooks/`              | 多个界面共享的浏览器状态 Hook                  |
+| `src/types/`              | 自定义浏览器事件与第三方模块的类型声明         |
+| `src/styles/atlas/`       | 原始视觉 CSS、作用域生成样式与项目覆盖样式     |
+| `scripts/`                | 内容整理、导入、校验与静态预览                 |
+| `content/`                | 原始规范、版本信息与公开白名单                 |
+| `public/brand/`           | Specora Logo、字标与 favicon                   |
+| `docs/reference/archive/` | 闲置参考资源归档，不进入部署成品               |
+| `public/atlas/`           | 原始插画、字体、纹理、Rive 与 WASM             |
+| `out/`                    | 可重新生成的部署成品，不是内容源               |
+
+应用源码统一使用严格 TypeScript：React 界面使用 `.tsx`，数据与工具使用 `.ts`。GSAP 负责邮票、标题、图谱与页面转场；Motion 负责规范交互反馈。原生 Node 脚本和工具配置保留 `.mjs`，参考 CSS 继续通过现有作用域编译流程生成。
 
 ## 进一步阅读
 
+- [目录结构与维护约定](docs/architecture/project-structure.md)
 - [技术栈与存储决策](docs/architecture/tech-stack-and-storage.md)
 - [规范包示例](docs/architecture/examples/spec-bundle/manifest.json)
 - [视觉接入说明](docs/reference/integration.md)
+- [前端清理与 TSX 迁移记录](docs/reference/tsx-migration.md)
 - [品牌资产约定](docs/brand-assets.md)
 
 Circular 字形目前以 Helvetica 代替；正式使用前需要补充具备授权的字体文件。

@@ -38,7 +38,12 @@ export function validateBundle(directory: string): Manifest {
   );
   const seen = new Set<string>();
   for (const file of manifest.files) {
-    if (seen.has(file.path) || ['manifest.json', 'bundle.zip'].includes(file.path))
+    // These top-level names belong to generated metadata/ZIPs or conflict with
+    // the ZIP library's object dictionaries, including when used as directories.
+    if (
+      seen.has(file.path) ||
+      ['manifest.json', 'bundle.zip', '__proto__'].includes(file.path.split('/')[0].toLowerCase())
+    )
       throw new Error(`Duplicate/reserved file: ${file.path}`);
     seen.add(file.path);
     const bytes = fs.readFileSync(safeFile(directory, file.path));
@@ -101,8 +106,6 @@ export function getVersion(slug: string, version?: string, root = CONTENT_ROOT) 
   const markdown = artifacts.find((a) => a.path === manifest.primary_document)!.content!;
   return { system, id, manifest, artifacts, markdown, directory };
 }
-export const getPublicArtifacts = (slug: string, version?: string) =>
-  getVersion(slug, version).artifacts;
 export function listSystems(root = CONTENT_ROOT): Summary[] {
   return listMetadata(root).map((s) => {
     const v = getVersion(s.slug, undefined, root);

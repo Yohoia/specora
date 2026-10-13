@@ -1,6 +1,6 @@
 import { listMetadata, getVersion } from '@/lib/content';
 import { SpecPage } from '@/components/spec-page';
-import BrandDetail from '@/reference/components/BrandDetail';
+import BrandDetail from '@/components/atlas/BrandDetail';
 export const dynamicParams = false;
 export function generateStaticParams() {
   return listMetadata().map((s) => ({ slug: s.slug }));

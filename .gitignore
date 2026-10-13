@@ -10,6 +10,13 @@ dist/
 next-env.d.ts
 *.tsbuildinfo
 
+# Framework and bundler caches
+.turbo/
+.vercel/
+.swc/
+.vite/
+.vitest/
+
 # Generated content (recreated by the dev/build commands)
 public/downloads/
 public/.downloads-*/
@@ -17,11 +24,18 @@ public/search-index.json
 
 # Test reports and caches
 coverage/
+.nyc_output/
 playwright-report/
 blob-report/
 test-results/
+.playwright/
 .eslintcache
 .cache/
+
+# Temporary working directories
+.tmp/
+tmp/
+temp/
 
 # Raw extractions and local configuration
 raw-extractions/

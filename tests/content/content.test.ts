@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, afterAll } from 'vitest';
+import { spawnSync } from 'node:child_process';
 import { unzipSync } from 'fflate';
 import {
   getVersion,
@@ -12,6 +13,25 @@ import {
   safeFile,
 } from '../../src/lib/content';
 const temp: string[] = [];
+let exported: string;
+beforeAll(() => {
+  exported = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-exports-'));
+  fs.cpSync(
+    'content/systems/linear-website',
+    path.join(exported, 'content/systems/linear-website'),
+    {
+      recursive: true,
+    },
+  );
+  fs.mkdirSync(path.join(exported, 'public'));
+  const result = spawnSync(
+    process.execPath,
+    [path.resolve('node_modules/tsx/dist/cli.mjs'), path.resolve('scripts/prepare-content.ts')],
+    { cwd: exported, encoding: 'utf8' },
+  );
+  expect(result.status, result.stderr).toBe(0);
+});
+afterAll(() => fs.rmSync(exported, { recursive: true, force: true }));
 function fixture() {
   const p = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-test-'));
   temp.push(p);
@@ -60,15 +80,21 @@ describe('published content boundary', () => {
   it('exports downloads without draft or private evidence and preserves hashes', () => {
     const v = getVersion('linear-website');
     for (const f of v.artifacts)
-      expect(fs.readFileSync(path.join('public', f.url))).toEqual(
+      expect(fs.readFileSync(path.join(exported, 'public', f.url))).toEqual(
         fs.readFileSync(path.join(v.directory, f.path)),
       );
-    expect(fs.existsSync(`public/downloads/${v.system.slug}/draft-not-published`)).toBe(false);
-    expect(fs.existsSync(`public/downloads/${v.system.slug}/${v.id}/evidence`)).toBe(false);
+    expect(fs.existsSync(`${exported}/public/downloads/${v.system.slug}/draft-not-published`)).toBe(
+      false,
+    );
+    expect(fs.existsSync(`${exported}/public/downloads/${v.system.slug}/${v.id}/evidence`)).toBe(
+      false,
+    );
   });
   it('ZIP contains only public files and a filtered manifest', () => {
     const v = getVersion('linear-website');
-    const zip = unzipSync(fs.readFileSync(`public/downloads/${v.system.slug}/${v.id}/bundle.zip`));
+    const zip = unzipSync(
+      fs.readFileSync(`${exported}/public/downloads/${v.system.slug}/${v.id}/bundle.zip`),
+    );
     expect(Object.keys(zip).sort()).toEqual(
       [...v.artifacts.map((f) => f.path), 'manifest.json'].sort(),
     );

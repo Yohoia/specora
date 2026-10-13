@@ -14,6 +14,8 @@ pnpm content:import /绝对路径/规范包 --category=效率工具
 
 只复制清单列出的文件，校验复制后的内容，然后保存新版本。已有版本 ID 会拒绝导入，不能覆盖。新集合的分类由参数指定；已有集合沿用 `system.json` 中的分类。
 
+文件路径的首段不能是 `manifest.json`、`bundle.zip` 或 `__proto__`（忽略大小写），也不能把这些名称作为目录使用。前两者是生成文件，后者与 ZIP 工具的对象字典冲突；导入、校验和生成均执行同一规则。
+
 4. 决定公开时，编辑 `content/systems/<slug>/system.json`，把新 ID 加入 `published_versions` 并更新 `current_version`。新集合可复制示例 `architecture/examples/system.json`，身份字段必须与 manifest 一致。
 5. 校验、本地预览、再部署：
 
@@ -41,6 +43,7 @@ pnpm content:import /绝对路径/新规范包 --category=效率工具 --publish
 - 不大于 1 MB 的 Markdown、CSS、JSON 和其他文本可预览／复制；大附件只下载。主 Markdown 不大于 1 MB。
 - 图谱摘要使用 `summary.description/palette/font_families/tags`。可选 `tone` 与 `preview.background/foreground/accent` 用于还原卡片。摘要不是第二份规范正文。
 - 组件 CSS 只显示与复制，不注入主站。Markdown 不启用原始 HTML，使用清理后的语法节点渲染。
+- 主按钮示例复制完整源 CSS，保留变量定义；没有 `.button-primary` 样式时禁用复制。次按钮明确复制为界面提供的示例样式。文件面板仍逐字复制原文。
 - 引用公开附件时使用该版本 `/downloads/<slug>/<id>/<path>` 地址；本地相对图片路径不会自动转换。主站不展示网站截图。
 
 ## 公开与私有
@@ -57,6 +60,6 @@ pnpm content:import /绝对路径/新规范包 --category=效率工具 --publish
 
 ## 备份
 
-将源代码与文本规范保存在私有 Git 仓库；当前项目尚未初始化 Git，也未配置远端。原始提取包另行备份在 `raw-extractions/` 或独立备份位置，该目录默认忽略。自动生成的 `public/downloads/` 与 `out/` 可以重建，不作为唯一备份。
+将源代码与文本规范保存在 Git 仓库，并通过私有远端备份。当前项目已初始化 Git，配置了 `origin`；实际同步状态需要在备份时检查。原始提取包另行备份在 `raw-extractions/` 或独立备份位置，该目录默认忽略。自动生成的 `public/downloads/` 与 `out/` 可以重建，不作为唯一备份。
 
 当前样例清单中的 `skill.name` 为 `prototype-sample`，便于识别演示内容；接入实际规范时替换来源、提取器版本和原文件，不冒充品牌官方资料。

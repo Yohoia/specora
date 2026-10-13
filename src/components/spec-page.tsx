@@ -26,7 +26,7 @@ function Markdown({ text }: { text: string }) {
           return (
             <h1>
               {parts[0]}
-              {parts[1] && <span>{parts[1]}</span>}
+              {parts[1] && <span>{parts.slice(1).join(' — ')}</span>}
             </h1>
           );
         },
@@ -82,7 +82,6 @@ export async function SpecPage({ slug, version }: { slug: string; version?: stri
     hour: '2-digit',
     minute: '2-digit',
   }).format(new Date(extractedAt));
-  const title = intro.split('\n').find((line) => /^#\s/.test(line)) ?? `# ${system.name}`;
   return (
     <>
       <DetailBack slug={slug} />
@@ -90,7 +89,7 @@ export async function SpecPage({ slug, version }: { slug: string; version?: stri
         <EntryDocument>
           <div className="doc-intro">
             <div className="intro-markdown">
-              <Markdown text={title} />
+              <Markdown text={intro.trim() || `# ${system.name}`} />
             </div>
             <div className="source-row">
               <a className="source mono" href={system.source_url} target="_blank" rel="noreferrer">
@@ -167,7 +166,7 @@ export async function SpecPage({ slug, version }: { slug: string; version?: stri
                         accent={primary[1]}
                         text={primary[2]}
                         radius={Number(primary[3])}
-                        primaryCss={css.match(/\.button-primary\s*\{[^}]+\}/)?.[0] ?? css}
+                        primaryCss={/\.button-primary\s*\{/.test(css) ? css : null}
                       />
                       <div className="component-rules">
                         <Markdown text={s.text} />

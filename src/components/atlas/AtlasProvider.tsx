@@ -4,14 +4,12 @@ import type { Summary } from '@/lib/content-schema';
 import type { BrandPoster } from '@/lib/atlas/types';
 import { createContext, useContext, useEffect, useMemo } from 'react';
 import { usePathname } from 'next/navigation';
-import { RuntimeLoader } from '@rive-app/canvas-lite';
 import gsap from 'gsap';
 import { CursorProvider } from './CursorProvider';
 import { SitePageTransition } from './PageTransition';
 import { Header } from './Header';
 import { filterBrandPosters, makeBrandPosters } from '@/lib/atlas/data/brands';
 import { useLocationSearch } from '@/hooks/use-location-search';
-RuntimeLoader.setWasmUrl('/atlas/runtime/rive.wasm');
 const ItemsContext = createContext<BrandPoster[]>([]);
 export const useAtlasItems = () => useContext(ItemsContext);
 export function AtlasProvider({ systems, children }: PropsWithChildren<{ systems: Summary[] }>) {

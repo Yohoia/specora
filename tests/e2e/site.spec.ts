@@ -206,7 +206,7 @@ test('clipboard content and file wrapping', async ({ page, context }) => {
   await expect(page.locator('.file-body pre')).toHaveCSS('white-space', 'pre');
 });
 
-test('routes, local Rive assets and reduced motion have no browser errors or overflow', async ({
+test('routes, static posters and reduced motion have no browser errors or overflow', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -232,7 +232,7 @@ test('routes, local Rive assets and reduced motion have no browser errors or ove
       true,
     );
   }
-  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveCount(0);
   expect(errors).toEqual([]);
   expect(failed).toEqual([]);
 });

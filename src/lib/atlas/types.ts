@@ -4,7 +4,6 @@ import type gsap from 'gsap';
 /** Local illustration and motion data, kept separate from published content. */
 export interface PosterArtwork {
   image: string;
-  riv: string;
   bg: string;
   fg: string;
   path: string;

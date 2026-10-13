@@ -35,17 +35,17 @@ Atlas 专用测量和 ticker hooks 与动画工具一起维护；供规范界面
 | 路径                       | 职责                                                   |
 | -------------------------- | ------------------------------------------------------ |
 | `content/systems/`         | 规范源文件、各版 manifest、当前发布指向与公开白名单    |
-| `public/atlas/`            | 插画、Rive、纹理、直接由 CSS 加载的字体和 Rive WASM    |
+| `public/atlas/`            | 静态海报、纹理与直接由 CSS 加载的字体                  |
 | `public/brand/`            | 当前 Logo 与品牌资源                                   |
 | `src/app/favicon.ico`      | App Router 图标入口，与用户提供的品牌 favicon 保持一致 |
 | `public/downloads/`        | 构建前生成的公开文件、脱敏 manifest 与 ZIP，已忽略     |
 | `assets/readme/`           | README 图片及其制作来源，网站不加载                    |
 | `docs/reference/previews/` | 历史视觉验证截图                                       |
-| `docs/reference/archive/`  | 27 个闲置参考资源与原始海报资料，网站不加载、不导出    |
+| `docs/reference/archive/`  | 14 个闲置海报参考资源，网站不加载、不导出              |
 
 `public/` 的文件会随静态网站导出，闲置证据应保存在文档或归档目录。不要把规范源目录、草稿和私有证据直接搬进 `public/`；公开文件由内容脚本按清单生成。
 
-两处字体目录对应不同加载方式，并非重复副本。活动插画配置只保留当前 6 组图片和动画，发布品牌按顺序循环映射；原始 16 组完整资料及备用 10 组资源归档在 `docs/reference/archive/`。需要启用备用视觉时，将对应配置和资源一起迁回活动目录，更新来源清单。
+两处字体目录对应不同加载方式，并非重复副本。活动插画配置只保留当前 6 组静态海报，发布品牌按顺序循环映射；原始海报资料与备用静态视觉归档在 `docs/reference/archive/`；Rive 动画与运行时已移除。需要启用备用视觉时，将对应配置和资源一起迁回活动目录，更新来源清单。
 
 发现页直接筛选根布局传入的已发布摘要，不再额外生成 `public/search-index.json`。内容准备脚本会删除旧构建留下的索引文件。
 
@@ -72,7 +72,7 @@ Atlas 专用测量和 ticker hooks 与动画工具一起维护；供规范界面
 
 样式与资源迁入 Atlas 目录，Hook 移到共享目录，两个旧 `reference` 目录已移除。删除两份字节完全一致且无引用的旧纹理，以及空的 About 路由目录。7 个闲置资源归档，约 2.18 MiB，不再进入网站；连同重复纹理，公开资源减少约 2.73 MiB。
 
-全部 44 个来源资源的字节数与 SHA-256 继续记录在 `docs/reference/assets-manifest.json`。公开资源使用 `/atlas/` 地址；归档条目记录仓库相对路径；整理前地址由 `previous_public_path` 保留。
+当前保留资源的字节数与 SHA-256 记录在 `docs/reference/assets-manifest.json`。公开资源使用 `/atlas/` 地址；归档条目记录仓库相对路径；整理前地址由 `previous_public_path` 保留。
 
 现有页面结构、样式选择器、动画参数、规范版本和下载内容保持原样。目录整理完成后核对资源哈希、引用、类型检查、lint、单元测试、生产构建与浏览器回归。
 

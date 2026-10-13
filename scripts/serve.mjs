@@ -12,7 +12,6 @@ const mime = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.wasm': 'application/wasm',
-  '.riv': 'application/octet-stream',
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
   '.woff2': 'font/woff2',

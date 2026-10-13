@@ -138,7 +138,7 @@ SITE_URL=https://你的域名
 | `content/`                | 原始规范、版本信息与公开白名单                 |
 | `public/brand/`           | Specora Logo、字标与 favicon                   |
 | `docs/reference/archive/` | 闲置参考资源归档，不进入部署成品               |
-| `public/atlas/`           | 原始插画、字体、纹理、Rive 与 WASM             |
+| `public/atlas/`           | 静态海报、字体与纹理                           |
 | `out/`                    | 可重新生成的部署成品，不是内容源               |
 
 应用源码统一使用严格 TypeScript：React 界面使用 `.tsx`，数据与工具使用 `.ts`。GSAP 负责邮票、标题、图谱与页面转场；Motion 负责规范交互反馈。原生 Node 脚本和工具配置保留 `.mjs`，参考 CSS 继续通过现有作用域编译流程生成。

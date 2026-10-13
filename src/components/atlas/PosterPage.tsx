@@ -1,13 +1,10 @@
 'use client';
 import type { ComponentRef, PropsWithChildren } from 'react';
 import type { BrandPoster, PosterProps } from '@/lib/atlas/types';
-interface HeroHandle {
-  playAnimation(): void;
-}
 type DetailProps = PropsWithChildren<PosterProps & { next?: BrandPoster }>;
 // 源行号: mirror/_pretty/slug-f0b9588e643ea5ae.js:205-1089 (module 4383)
-// 海报详情页: Lenis 平滑滚动 + Rive hero + 滚动叙事 + 回首页 Flip 转场
-import { forwardRef, useRef, useState, useEffect, useImperativeHandle } from 'react';
+// 海报详情页: Lenis 平滑滚动 + 静态海报 hero + 滚动叙事 + 回首页 Flip 转场
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from '@/components/atlas/TransitionLink';
 import dynamic from 'next/dynamic';
@@ -18,7 +15,6 @@ import SplitText from 'gsap/SplitText';
 import { Flip } from 'gsap/Flip';
 import clsx from 'clsx';
 import { ReactLenis, useLenis } from 'lenis/react';
-import { useRive } from '@rive-app/react-canvas-lite';
 import { PosterCard } from '@/components/atlas/PosterCard';
 import { usePreviousPath } from '@/lib/atlas/store';
 import { useCursor } from '@/components/atlas/CursorProvider';
@@ -41,10 +37,8 @@ const LeaveDiscover = dynamic(
 );
 
 /* ===== y: Hero（源 L247-370） ===== */
-const Hero = forwardRef<HeroHandle, PosterProps>(function Hero(e, t) {
-  const { poster: s } = e;
+function Hero({ poster: s }: PosterProps) {
   const n = useRef<HTMLElement>(null);
-  const { RiveComponent: RiveCanvas, rive: r } = useRive({ src: s.riv, autoplay: false });
   useGSAP(
     () => {
       gsap.matchMedia().add(
@@ -98,22 +92,8 @@ const Hero = forwardRef<HeroHandle, PosterProps>(function Hero(e, t) {
     },
     { scope: n },
   );
-  useImperativeHandle(
-    t,
-    () => ({
-      playAnimation() {
-        r?.play();
-      },
-    }),
-    [r],
-  );
   return (
     <figure ref={n} className={clsx('relative', 'max-lg:h-lvh', 'lg:aspect-square')}>
-      {s.riv && (
-        <RiveCanvas
-          className={clsx('gsap:rive', 'max-lg:hidden', 'absolute inset-0 w-full h-full z-1')}
-        />
-      )}
       <Image fill priority src={s.image} alt={s.name} className="object-cover" sizes="100vw" />
       <figcaption className="sticky top-20 text-center z-5">
         <h1 className="relative z-1 ml-title mb-2" style={{ color: s.fg }}>
@@ -136,9 +116,55 @@ const Hero = forwardRef<HeroHandle, PosterProps>(function Hero(e, t) {
       />
     </figure>
   );
-});
+}
 
 /* ===== N: Description（源 L371-460） ===== */
+function DiscoverHandoff({ poster: t }: PosterProps) {
+  const n = useRef<HTMLElement>(null);
+  const { previousPath: previous } = usePreviousPath();
+  const [active] = useState((previous ?? '').replace(/\/$/, '') === '/discover');
+  useGSAP(
+    () => {
+      if (!active || !n.current) return;
+      const layers = gsap.utils.toArray<HTMLElement>(
+        [
+          '.gsap\\:poster\\/destination',
+          '.gsap\\:title\\/destination',
+          '.gsap\\:frame\\/destination',
+          '.gsap\\:stamp\\/destination',
+          '.gsap\\:shadow\\/destination',
+        ].join(', '),
+        n.current,
+      );
+      layers.forEach((layer) => layer.classList.add('active'));
+      gsap.set(n.current.querySelectorAll('.gsap\\:stamp\\/destination g'), { autoAlpha: 0 });
+      const poster = n.current.querySelector<HTMLElement>('.gsap\\:poster\\/destination');
+      const tl = gsap.timeline();
+      if (poster) {
+        tl.fromTo(poster, { scale: 1.002 }, { scale: 1, duration: 0.58, ease: 'power2.out' }, 0);
+      }
+      tl.fromTo(
+        n.current,
+        { autoAlpha: 1 },
+        { autoAlpha: 0, duration: 0.62, ease: 'power2.inOut' },
+        0.1,
+      ).set(n.current, { display: 'none' });
+    },
+    { scope: n, dependencies: [active, t.slug] },
+  );
+  if (!active) return null;
+  return (
+    <aside
+      id="discover-handoff"
+      ref={n}
+      aria-hidden="true"
+      className="fixed inset-0 z-6 pointer-events-none"
+    >
+      <FlipHero poster={t} />
+    </aside>
+  );
+}
+
 function Description({ poster: t }: PosterProps) {
   const s = useRef<HTMLElement>(null);
   useGSAP(
@@ -202,7 +228,7 @@ function Description({ poster: t }: PosterProps) {
 }
 
 /* ===== P: EntryOverlay（源 L704-870） ===== */
-function EntryOverlay({ poster: t, onComplete: s }: PosterProps & { onComplete: () => void }) {
+function EntryOverlay({ poster: t }: PosterProps) {
   const n = useRef<HTMLElement>(null);
   const i = useLenis();
   const { previousPath: previous } = usePreviousPath();
@@ -212,7 +238,7 @@ function EntryOverlay({ poster: t, onComplete: s }: PosterProps & { onComplete: 
   useGSAP(
     () => {
       if (r) {
-        gsap.timeline({ onComplete: s }).add(() => {
+        gsap.timeline().add(() => {
           o({ indications: ['Scroll'] });
           window.dispatchEvent(new Event('menu-enter'));
         }, '+=0.36');
@@ -364,7 +390,6 @@ function EntryOverlay({ poster: t, onComplete: s }: PosterProps & { onComplete: 
             });
           });
           tl.add(() => o({ indications: ['Scroll'] }), '+=2');
-          tl.add(s);
           tl.add(() => i?.start());
         });
     },
@@ -422,7 +447,6 @@ function EntryOverlay({ poster: t, onComplete: s }: PosterProps & { onComplete: 
 /* ===== D: Page（源 L871-1060） ===== */
 export default function PosterPage({ poster: s, next: n, children }: DetailProps) {
   const i = useRef<ComponentRef<typeof ReactLenis>>(null);
-  const r = useRef<HeroHandle>(null);
   const [c, m] = useState(false);
   const { setCursor: h } = useCursor();
   useLenis(
@@ -449,7 +473,7 @@ export default function PosterPage({ poster: s, next: n, children }: DetailProps
     <ReactLenis root ref={i} options={{ smoothWheel: true }} autoRaf={false}>
       <article style={{ backgroundColor: s.bg }} className="relative overflow-hidden w-screen">
         <div id="page-content">
-          <Hero ref={r} poster={s} />
+          <Hero poster={s} />
           <Description poster={s} />
           <section className="specora-content" id="brand-specification">
             {children}
@@ -465,7 +489,8 @@ export default function PosterPage({ poster: s, next: n, children }: DetailProps
           {n && n.slug !== s.slug && <NextBrand poster={n} />}
         </div>
       </article>
-      <EntryOverlay poster={s} onComplete={() => r.current!.playAnimation()} />
+      <DiscoverHandoff poster={s} />
+      <EntryOverlay poster={s} />
       <LeavePoster poster={s} />
       <LeaveDiscover poster={s} />
     </ReactLenis>

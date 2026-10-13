@@ -1,6 +1,6 @@
 # specora：技术栈与规范存储决策
 
-更新：2026-10-13，第六版。阶段：单一 Next.js 应用已完成 TS / TSX 迁移；首页为品牌介绍与邮票轮播，发现页为可拖拽图谱，详情保留规范正文与文件功能。
+更新：2026-10-13，第七版。阶段：单一 Next.js 应用已完成 TS / TSX 迁移；首页为品牌介绍与邮票轮播，发现页为可拖拽图谱，详情保留规范正文与文件功能。
 
 已确认：网站名称为 **specora**，面向中国大陆用户；用户在本地运行提取 skill；视觉动效使用 **GSAP**，规范交互反馈使用 **Motion**；规范文件直接放在项目内容目录，构建时读取并生成静态网站。Logo 资源位于 `public/brand/`。
 
@@ -12,7 +12,7 @@
 | 样式         | Tailwind CSS + CSS 变量 + 作用域参考 CSS                                   | 规范界面与邮票视觉；原始 CSS 经构建脚本生成隔离样式 |
 | 视觉动效     | GSAP + @gsap/react                                                         | 邮票、标题、Flip 转场、ScrollTrigger 与拖拽图谱     |
 | 规范动效     | Motion for React：`motion/react`                                           | 文件切换、复制反馈与减少动态效果设置                |
-| 滚动与画布   | Lenis + Rive                                                               | 详情滚动与本地 Rive 动画                            |
+| 平滑滚动     | Lenis                                                                      | 详情滚动                                            |
 | 客户端状态   | Zustand + React Context                                                    | 路由历史、光标、转场与已发布品牌数据                |
 | 字体         | 本地 PP Neue Montreal、Cenzo Flare、Manrope、Inter、Geist 与 Noto Serif SC | 邮票视觉、规范界面与字体样本；Logo 字标使用原图     |
 | 图标         | Lucide React                                                               | 搜索、清除、提交与卡片入口的 SVG 图标               |
@@ -31,9 +31,9 @@
 
 应用源码统一为严格 TypeScript：界面组件使用 `.tsx`，工具、状态和数据使用 `.ts`，`allowJs: false`。邮票视觉组件位于 `src/components/atlas/`，对应工具与类型位于 `src/lib/atlas/`；规范组件与构建端内容模块保持现有职责。视觉样式位于 `src/styles/atlas/`，公开视觉资源位于 `public/atlas/`，跨界面 Hook 位于 `src/hooks/`。`reference` 名称仅保留在来源文档与闲置资源归档中。原生 Node 脚本及工具配置保留 `.mjs`。
 
-GSAP 负责原有复杂视觉动画，Motion 负责规范界面的交互反馈。两者通过包管理器安装并锁定版本；迁移不更换动画引擎。Motion 通过 `MotionConfig` / `useReducedMotion` 响应减少动态效果偏好；邮票运行环境沿用 GSAP 全局时间缩放策略。Lenis、Rive、Zustand 都有实际运行用途。
+GSAP 负责原有复杂视觉动画，Motion 负责规范界面的交互反馈。两者通过包管理器安装并锁定版本；迁移不更换动画引擎。Motion 通过 `MotionConfig` / `useReducedMotion` 响应减少动态效果偏好；邮票运行环境沿用 GSAP 全局时间缩放策略。Lenis、Zustand 都有实际运行用途。
 
-图标使用 Lucide React，搜索框和按钮使用原生元素。字体与 Rive/WASM 资源从本地提供；浏览器不请求 Google Fonts CDN。Circular 字体样本目前以 Helvetica 代替，正式使用前需补充有授权的字体资源。
+图标使用 Lucide React，搜索框和按钮使用原生元素。字体资源从本地提供；浏览器不请求 Google Fonts CDN。Circular 字体样本目前以 Helvetica 代替，正式使用前需补充有授权的字体资源。
 
 Next.js 使用 `output: 'export'`，构建时读取本地文件并生成页面。动态品牌与版本路由通过 `generateStaticParams` 枚举，使用 `trailingSlash: true` 生成目录式静态路由。成品可以由 Nginx 托管，同时保留 React 和 Motion 的客户端交互。更新内容需要重新构建发布。[Next.js 静态导出](https://nextjs.org/docs/app/guides/static-exports)
 
@@ -158,7 +158,7 @@ out/                               最终部署成品
 
 ## 8. 实施与验收
 
-详情页采用邮票与 Rive Hero，之后嵌入构建时生成的规范正文与文件面板。页头随详情滚动离开，正文末尾保留首页和 All brands 导航。来源网址显示完整地址并在新标签打开；规范区域显示提取时间（北京时间）。公开历史版本通过独立链接访问，宽屏正文与文件面板保持 1:1。
+详情页采用邮票与静态海报 Hero，之后嵌入构建时生成的规范正文与文件面板。页头随详情滚动离开，正文末尾保留首页和 All brands 导航。来源网址显示完整地址并在新标签打开；规范区域显示提取时间（北京时间）。公开历史版本通过独立链接访问，宽屏正文与文件面板保持 1:1。
 
 正式 Next.js 项目已接入首页、发现图谱、独立详情、历史版本、GSAP、Motion 和用户 Logo，内容整理与校验在 `scripts/` 中实现。当前仓库未保留旧 `design/` 原型目录；视觉验证截图位于 `docs/reference/previews/`。内容操作见 `../content-workflow.md`，运行与部署见项目 README 和 `../deployment.md`。
 
@@ -166,7 +166,7 @@ out/                               最终部署成品
 
 ## 9. 实现版本与边界
 
-包版本已锁定在 `package.json` / `pnpm-lock.yaml`：Next.js 16.4、React 19.3、Tailwind 4.3、GSAP 3.13、@gsap/react 2.1.1、Motion 14、Lenis 1.0.43、Rive React Canvas Lite 4.5.8、Zustand 4.5.2、Lucide React 1.55.0、Fontsource Noto Serif SC 5.3.0；构建与校验使用 TypeScript 6 和当前 Next.js ESLint 配置兼容的 ESLint 9。规范仍由本地 skill 提取，未自动接入提取过程。六个品牌为原型迁移的演示数据，保留各品牌的历史演示版本；公开与私有边界、下载原文一致性和历史刷新有自动化检查。仓库提供 Nginx 静态托管说明，未包含 Dockerfile 或独立 Nginx 配置模板；服务器接入与远端备份的实际状态应在部署时核实。
+包版本已锁定在 `package.json` / `pnpm-lock.yaml`：Next.js 16.4、React 19.3、Tailwind 4.3、GSAP 3.13、@gsap/react 2.1.1、Motion 14、Lenis 1.0.43、Zustand 4.5.2、Lucide React 1.55.0、Fontsource Noto Serif SC 5.3.0；构建与校验使用 TypeScript 6 和当前 Next.js ESLint 配置兼容的 ESLint 9。规范仍由本地 skill 提取，未自动接入提取过程。六个品牌为原型迁移的演示数据，保留各品牌的历史演示版本；公开与私有边界、下载原文一致性和历史刷新有自动化检查。仓库提供 Nginx 静态托管说明，未包含 Dockerfile 或独立 Nginx 配置模板；服务器接入与远端备份的实际状态应在部署时核实。
 
 TSX 迁移过程、保留的动画行为与验收结果见 `../reference/tsx-migration.md`。旧版视觉组件与无引用样式已移除，未使用的 Base UI 依赖已删除；所有当前应用组件均纳入类型检查与 lint。
 

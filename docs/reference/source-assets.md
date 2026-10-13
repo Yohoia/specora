@@ -5,7 +5,7 @@
 | 资产类别 | 具体内容 | 权利人（源站署名） | 再分发风险 |
 |---|---|---|---|
 | 海报插画 | 16 张 jpg（posters/*.jpg，3.6MB 级原图） | Andrea Rubele（andrearubele.com，@andrearubele） | 高——核心创作物 |
-| Rive 动画 | 19 个 .riv（16 海报 + falco/fringuello/barbagianni 小鸟） | 站方委托制作（未署名具体动画师） | 高 |
+| Rive 动画 | 已删除：当前站点使用静态海报，不再保留 `.riv` 或 WASM | 不适用 | 不适用 |
 | 字体 | PP Neue Montreal 700（Pangram Pangram 商用字体）、Cenzo Flare 900 | 字体厂授权给站方；授权不随文件转移 | 高——字体许可通常禁止再分发 |
 | 网站代码 | 本复刻的 src（从源站 bundle 逆向转写） | 衍生作品；原始实现 Lorenzo Girardi（@iosonorenso） | 高——未经授权的衍生 |
 | 设计/文案 | 版式、色彩系统、意大利语文案 | ET STUDIO（艺术指导）+ 站方 | 高 |

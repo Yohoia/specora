@@ -26,7 +26,8 @@ export function LeaveDiscover(_props: PosterProps) {
       p(
         gsap
           .timeline({ paused: true })
-          .set('.gsap\\:hidden', { autoAlpha: 1 })
+          // Scoped selectors only match descendants, not the hidden root itself.
+          .set(n.current, { autoAlpha: 1 })
           .set('.gsap\\:path', { attr: { d: pathSteps.step1.unfilled } })
           .to(
             '.gsap\\:path',
@@ -54,7 +55,7 @@ export function LeaveDiscover(_props: PosterProps) {
           ),
       );
     },
-    { scope: n, dependencies: [f] },
+    { scope: n, dependencies: [f], revertOnUpdate: true },
   );
 
   if (!f) return null;
@@ -62,7 +63,7 @@ export function LeaveDiscover(_props: PosterProps) {
     <aside
       ref={n}
       id="about-leave"
-      className={clsx('fixed inset-0 z-5 overflow-hidden pointer-events-none grid')}
+      className={clsx('fixed inset-0 z-5 overflow-hidden pointer-events-none grid', 'gsap:hidden')}
     >
       <div className={clsx('absolute inset-0 bg-black/40', 'opacity-0', 'gsap:backdrop')} />
       <PathShape

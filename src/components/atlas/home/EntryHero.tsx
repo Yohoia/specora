@@ -263,7 +263,8 @@ export function EntryHero({ poster: poster }: PosterProps) {
         )}
         data-flip-id={`${poster.slug}:stamp`}
       />
-      <FlipIndex poster={poster} />
+      {/* Keep the deck's brand lettering behind every card throughout the entrance. */}
+      <FlipIndex poster={poster} showTitles={false} />
       <div
         ref={intro}
         className={clsx(

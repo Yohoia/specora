@@ -651,7 +651,9 @@ function Deck(e: ItemsProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     s(e);
     return () => {
-      entrance.kill();
+      // React can replay this effect on mount. Restore the original card positions
+      // before rebuilding a from-tween, rather than keeping its offscreen start.
+      entrance.revert();
     };
     // Subsequent carousel selection must not replay this return entrance.
     // eslint-disable-next-line react-hooks/exhaustive-deps

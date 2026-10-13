@@ -10,13 +10,17 @@ import { PosterCard } from '@/components/atlas/PosterCard';
 
 gsap.registerPlugin(SplitText, useGSAP);
 
-export function FlipIndex({ poster: t }: PosterProps) {
+export function FlipIndex({
+  poster: t,
+  showTitles = true,
+}: PosterProps & { showTitles?: boolean }) {
   const n = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
+      if (!showTitles) return;
       new SplitText('.gsap\\:name', { type: 'words,chars' });
     },
-    { revertOnUpdate: true, scope: n },
+    { revertOnUpdate: true, scope: n, dependencies: [showTitles] },
   );
   return (
     <div
@@ -26,55 +30,57 @@ export function FlipIndex({ poster: t }: PosterProps) {
         'reference-home-stage reference-home-entry-stage',
       )}
     >
-      <div
-        className={clsx(
-          'absolute inset-0 reference-home-titles',
-          'flex flex-col justify-between text-center',
-          'pt-28 pb-14',
-          'lg:pt-20 lg:pb-8',
-          'pointer-events-none',
-        )}
-      >
-        <div className={clsx('flex flex-nowrap', 'gsap:line')}>
-          <div
-            className={clsx('ml-title whitespace-nowrap preview w-full flex-none')}
-            style={{ color: t.fg }}
-          >
-            <span
-              className={clsx('inline-block', 'gsap:name', 'gsap:title/destination')}
-              data-flip-id={`${t.slug}:name1`}
-            >
-              {t.name.split('\n')[0]}
-            </span>
-          </div>
-        </div>
-        <div>
-          <div className="flex flex-row-reverse flex-nowrap">
+      {showTitles && (
+        <div
+          className={clsx(
+            'absolute inset-0 reference-home-titles',
+            'flex flex-col justify-between text-center',
+            'pt-28 pb-14',
+            'lg:pt-20 lg:pb-8',
+            'pointer-events-none',
+          )}
+        >
+          <div className={clsx('flex flex-nowrap', 'gsap:line')}>
             <div
               className={clsx('ml-title whitespace-nowrap preview w-full flex-none')}
               style={{ color: t.fg }}
             >
               <span
                 className={clsx('inline-block', 'gsap:name', 'gsap:title/destination')}
-                data-flip-id={`${t.slug}:name2`}
+                data-flip-id={`${t.slug}:name1`}
               >
-                {t.name.split('\n')[1]}
+                {t.name.split('\n')[0]}
               </span>
             </div>
           </div>
-          <div className="flex">
-            <div className={clsx('ml-body leading-tight w-full flex-none', 'max-lg:mt-2')}>
-              <span
-                className={clsx('inline-flex flex-col', 'lg:flex-row', 'gsap:title/destination')}
-                data-flip-id={`${t.slug}:body`}
+          <div>
+            <div className="flex flex-row-reverse flex-nowrap">
+              <div
+                className={clsx('ml-title whitespace-nowrap preview w-full flex-none')}
+                style={{ color: t.fg }}
               >
-                <span>{t.location}</span> <span className="max-lg:hidden"> - </span>{' '}
-                <span>{t.caption}</span>
-              </span>
+                <span
+                  className={clsx('inline-block', 'gsap:name', 'gsap:title/destination')}
+                  data-flip-id={`${t.slug}:name2`}
+                >
+                  {t.name.split('\n')[1]}
+                </span>
+              </div>
+            </div>
+            <div className="flex">
+              <div className={clsx('ml-body leading-tight w-full flex-none', 'max-lg:mt-2')}>
+                <span
+                  className={clsx('inline-flex flex-col', 'lg:flex-row', 'gsap:title/destination')}
+                  data-flip-id={`${t.slug}:body`}
+                >
+                  <span>{t.location}</span> <span className="max-lg:hidden"> - </span>{' '}
+                  <span>{t.caption}</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
       <div
         className={clsx(
           'flex items-center justify-center',

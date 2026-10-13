@@ -29,7 +29,6 @@ import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import { useGSAP } from '@gsap/react';
 import { Flip } from 'gsap/Flip';
-import SplitText from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import clsx from 'clsx';
 import { useEvent } from '@/lib/atlas/hooks';
@@ -39,7 +38,7 @@ import { PosterCard } from '@/components/atlas/PosterCard';
 import { FlipHero } from '@/components/atlas/FlipHero';
 import { useCursor } from '@/components/atlas/CursorProvider';
 
-gsap.registerPlugin(Flip, DrawSVGPlugin, SplitText);
+gsap.registerPlugin(Flip, DrawSVGPlugin);
 
 const GridItem = forwardRef<PosterCardHandle, GridItemProps>(function GridItem(e, t) {
   const {
@@ -78,7 +77,6 @@ const GridItem = forwardRef<PosterCardHandle, GridItemProps>(function GridItem(e
             gsap.set(document.body, { overflow: 'clip' });
             const l = gsap.utils.selector(e.currentTarget);
             s.add(() => {
-              new SplitText('.gsap\\:name', { type: 'chars' });
               const e = Flip.getState([
                 ...l('.gsap\\:poster\\/source'),
                 '.gsap\\:poster\\/destination',
@@ -144,28 +142,37 @@ const GridItem = forwardRef<PosterCardHandle, GridItemProps>(function GridItem(e
                 }),
                 'start',
               );
+              // The clicked brand replaces FlipHero's keyed DOM after this click.
+              // Resolve its live nodes when the exit starts, after React commits.
+              const destination = document.querySelector('.gsap\\:poster\\/destination')!;
+              const hero = gsap.utils.selector(destination.closest('aside')!);
+              s.to(
+                hero('.gsap\\:stamp\\/destination g'),
+                {
+                  y: (e) => (e % 2 == 0 ? -1 : 1) * 180,
+                  autoAlpha: 0,
+                  duration: 1.86,
+                  ease: 'expo.inOut',
+                },
+                'start',
+              );
+              // Original chunk 413 lines 185–194: both title lines enter with the stamp.
+              s.from(
+                hero('.gsap\\:name'),
+                {
+                  y: (e) => (e === 0 ? -1 : 1) * window.innerHeight,
+                  duration: 1.86,
+                  stagger: 0.1,
+                  ease: 'expo.inOut',
+                },
+                'start',
+              );
+              s.from(
+                hero('.gsap\\:location'),
+                { y: 80, duration: 1.4, autoAlpha: 0, ease: 'expo.inOut' },
+                'start+=0.67',
+              );
             });
-            s.to(
-              '.gsap\\:stamp\\/destination g',
-              { y: (e) => (e % 2 == 0 ? -1 : 1) * 180, duration: 1.86, ease: 'expo.inOut' },
-              'start',
-            );
-            // Original chunk 413 lines 185–194: both title lines enter with the stamp.
-            s.from(
-              '.gsap\\:name',
-              {
-                y: (e) => (e === 0 ? -1 : 1) * window.innerHeight,
-                duration: 1.86,
-                stagger: 0.1,
-                ease: 'expo.inOut',
-              },
-              'start',
-            );
-            s.from(
-              '.gsap\\:location',
-              { y: 80, duration: 1.4, autoAlpha: 0, ease: 'expo.inOut' },
-              'start+=0.67',
-            );
             s.to(
               { color: o!.getAttribute('content') },
               {

@@ -19,6 +19,9 @@ html:has(.lessinia-site) {
 .reference-entry-intro {
   transform: scale(0.96);
 }
+#home-enter .gsap\:img {
+  transform: scale(1.18);
+}
 @media (min-width: 1024px) {
   .reference-entry-intro {
     transform: scale(0.72);
@@ -243,8 +246,13 @@ a.reference-source-site:focus-visible {
   inset: 0;
   object-fit: cover;
   object-position: left top;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
-.reference-paper .reference-shadows {
+.reference-paper img[data-loaded='true'] {
+  opacity: 1;
+}
+.reference-paper .reference-shadows[data-loaded='true'] {
   opacity: 0.35;
   mix-blend-mode: multiply;
 }

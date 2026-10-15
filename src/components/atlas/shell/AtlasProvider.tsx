@@ -12,6 +12,12 @@ import { filterBrandPosters, makeBrandPosters } from '@/lib/atlas/data/brands';
 import { useLocationSearch } from '@/hooks/use-location-search';
 const ItemsContext = createContext<BrandPoster[]>([]);
 export const useAtlasItems = () => useContext(ItemsContext);
+
+function revealTexture(image: HTMLImageElement | null) {
+  // The ref also covers cached images that finished before hydration attached onLoad.
+  if (image?.complete && image.naturalWidth > 0) image.dataset.loaded = 'true';
+}
+
 export function AtlasProvider({ systems, children }: PropsWithChildren<{ systems: Summary[] }>) {
   const items = useMemo(() => makeBrandPosters(systems), [systems]);
   const pathname = usePathname();
@@ -47,8 +53,17 @@ export function AtlasProvider({ systems, children }: PropsWithChildren<{ systems
             {children}
           </SitePageTransition>
           <aside className="reference-paper" aria-hidden="true">
-            <img src="/atlas/images/paper.webp" alt="" loading="lazy" fetchPriority="low" />
             <img
+              ref={revealTexture}
+              onLoad={(event) => revealTexture(event.currentTarget)}
+              src="/atlas/images/paper.webp"
+              alt=""
+              loading="lazy"
+              fetchPriority="low"
+            />
+            <img
+              ref={revealTexture}
+              onLoad={(event) => revealTexture(event.currentTarget)}
               className="reference-shadows"
               src="/atlas/images/shadows.webp"
               alt=""

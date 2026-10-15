@@ -29,7 +29,7 @@ export function EntryHero({ poster: poster }: PosterProps) {
   useGSAP(
     () => {
       if (hidden || previousPath) return;
-      const e = gsap.timeline({ delay: 1 });
+      const e = gsap.timeline({ delay: 0.25 });
       gsap.context(() => {
         const e = gsap.timeline();
         gsap.to('.gsap\\:backdrop', {
@@ -38,7 +38,8 @@ export function EntryHero({ poster: poster }: PosterProps) {
           duration: 1.46,
           ease: 'none',
         });
-        gsap.from('.gsap\\:img', { scale: 1.18, duration: 10, ease: 'expo' });
+        // CSS supplies the initial zoom before hydration, so GSAP continues it.
+        gsap.to('.gsap\\:img', { scale: 1, duration: 10, ease: 'expo' });
         const t = new SplitText('.gsap\\:description', {
           type: 'lines',
           linesClass: 'overflow-hidden',
@@ -66,48 +67,37 @@ export function EntryHero({ poster: poster }: PosterProps) {
             const a = t.conditions?.isDesktop;
             e.set(intro.current, { autoAlpha: 1, scale: a ? 0.72 : 0.96 });
             e.set('.gsap\\:moutains', { autoAlpha: 1 });
-            new SplitText('.gsap\\:footer', { type: 'chars' });
             const r = gsap.utils.toArray<HTMLElement>('.gsap\\:name', intro.current);
-            e.from(
-              '.gsap\\:moutains path',
-              { yPercent: 100, ease: 'expo.out', duration: 1, stagger: 0.089 },
+            // The server already painted the title. Keep it visible rather than
+            // splitting and moving its characters offscreen a second time.
+            e.to(
+              intro.current,
+              {
+                scale: a ? 0.74 : 1,
+                duration: 2.4,
+                ease: 'power2.out',
+              },
               0,
             );
-            e.to(
+            e.set(
               '.gsap\\:moutains',
               {
                 scale: 0.8,
                 yPercent: () => -r?.[0]?.offsetHeight - (a ? 125 : 250),
-                ease: 'expo.out',
-                duration: 1.89,
               },
-              'start-=0.42',
+              0,
             );
-            r.forEach((t, n) => {
-              const a = new SplitText(t, { type: 'chars', charsClass: 'gsap:chars' });
-              e.from(
-                a.chars,
-                {
-                  'will-change': 'transform',
-                  ease: 'expo.out',
-                  duration: 1.6,
-                  yPercent: 100,
-                  stagger: { amount: 0.076, from: 'center' },
-                },
-                `start-=${0.42 - 0.16 * (n + 1)}`,
-              );
-            });
             e.from(
-              '.gsap\\:text',
-              { yPercent: 100, ease: 'expo.out', duration: 1.4, stagger: 0.08 },
-              'start+=0.24',
+              '.gsap\\:moutains path',
+              { yPercent: 100, ease: 'expo.out', duration: 1, stagger: 0.089 },
+              0,
             );
           },
         );
       }, intro);
       e.add(() => {
         gsap.context(() => {
-          gsap.to('.gsap\\:moutains, .gsap\\:text, .gsap\\:chars, .gsap\\:description', {
+          gsap.to('.gsap\\:moutains, .gsap\\:text, .gsap\\:name, .gsap\\:description', {
             autoAlpha: 0,
             duration: 0.68,
           });

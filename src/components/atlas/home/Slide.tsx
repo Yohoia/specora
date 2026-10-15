@@ -69,162 +69,153 @@ export const Slide = forwardRef<SlideHandle, SlideProps>(function Slide(e, t) {
         // Lock the selected brand before the desktop delay, not only when
         // playback starts: wheel/key input must not remount the Flip destination.
         i?.();
-        gsap.matchMedia().add(
-          {
-            isDesktop: '(min-width: 1024px)',
-            isMobile: '(max-width: 1023px)',
-          },
-          (t) => {
-            const a = t.conditions?.isDesktop;
-            const l = gsap.timeline({
-              paused: true,
-              delay: a ? 0.4 : 0,
-              onComplete: o,
-            });
-            gsap.set(document.body, { overflow: 'clip' });
-            gsap.set(e.currentTarget, { pointerEvents: 'none' });
-            const c = Number(e.currentTarget.dataset.current);
-            l.add(() => {
-              const e = gsap.utils.toArray<HTMLMetaElement>('meta[name="theme-color"]')[0];
-              e?.setAttribute('content', n.bg);
-              // The source track and destination already split their own titles on mount.
-              const t = Flip.getState(
-                `[data-current="${c}"] .gsap\\:poster\\/source, .gsap\\:poster\\/destination`,
-              );
-              const a = Flip.getState(
-                `[data-current="${c}"] .gsap\\:title\\/source, .gsap\\:title\\/destination`,
-              );
-              const r = Flip.getState(
-                `[data-current="${c}"] .gsap\\:frame\\/source, .gsap\\:frame\\/destination`,
-              );
-              const i = Flip.getState(
-                `[data-current="${c}"] .gsap\\:stamp\\/source, .gsap\\:stamp\\/destination`,
-              );
-              const o = Flip.getState(
-                `[data-current="${c}"] .gsap\\:shadow\\/source, .gsap\\:shadow\\/destination`,
-              );
-              gsap.utils
-                .toArray<Element>(
-                  `[data-current="${c}"] .gsap\\:poster\\/source, \n           [data-current="${c}"] .gsap\\:title\\/source,\n           [data-current="${c}"] .gsap\\:frame\\/source,\n           [data-current="${c}"] .gsap\\:stamp\\/source,\n           [data-current="${c}"] .gsap\\:shadow\\/source`,
-                )
-                .forEach((e) => e.classList.add('active'));
-              gsap.utils
-                .toArray<Element>(
-                  '.gsap\\:poster\\/destination, \n           .gsap\\:title\\/destination, \n           .gsap\\:frame\\/destination,\n           .gsap\\:stamp\\/destination,\n           .gsap\\:shadow\\/destination',
-                )
-                .forEach((e) => e.classList.add('active'));
-              l.to('.gsap\\:track', { autoAlpha: 0, duration: 0.76 }, 'start');
-              l.to('.reference-home-intro', { autoAlpha: 0, duration: 0.32 }, 'start');
-              l.to(
-                '.gsap\\:cover',
-                {
-                  y: function (e) {
-                    return e === c
-                      ? 0
-                      : e <= Math.abs(s)
-                        ? -1 * window.innerHeight
-                        : window.innerHeight;
-                  },
-                  duration: 1.86,
-                  ease: 'expo.inOut',
-                },
-                'start',
-              );
-              l.add(
-                Flip.from(t, {
-                  absolute: true,
-                  scale: false,
-                  duration: 2.02,
-                  stagger: 0.064,
-                  toggleClass: 'flipping',
-                  ease: 'expo.inOut',
-                }),
-                'start',
-              );
-              l.add(
-                Flip.from(a, {
-                  scale: true,
-                  fade: true,
-                  duration: 2.164,
-                  stagger: 0.032,
-                  toggleClass: 'flipping',
-                  ease: 'expo.inOut',
-                }),
-                'start',
-              );
-              l.add(
-                Flip.from(r, {
-                  scale: true,
-                  simple: false,
-                  duration: 2,
-                  toggleClass: 'flipping',
-                  ease: 'expo.inOut',
-                }),
-                'start',
-              );
-              l.add(
-                Flip.from(i, {
-                  scale: true,
-                  duration: 2,
-                  toggleClass: 'flipping',
-                  ease: 'expo.inOut',
-                }),
-                'start',
-              );
-              l.add(
-                Flip.from(o, {
-                  scale: true,
-                  duration: 2.064,
-                  toggleClass: 'flipping',
-                  ease: 'expo.inOut',
-                }),
-                'start',
-              );
-              l.to(
-                '[data-current="' + c + '"] .gsap\\:shadow\\/source',
-                { y: -window.innerHeight * 0.42, duration: 2.064, ease: 'expo.inOut' },
-                'start',
-              );
-              l.to(
-                '[data-current="' + (c + 2) + '"] .gsap\\:mask',
-                { drawSVG: '0%', duration: 0.56, ease: 'power4.in' },
-                'start',
-              );
-              l.to(
-                {
-                  color: document
-                    .querySelector('meta[name="theme-color"]')
-                    ?.getAttribute('content'),
-                },
-                {
-                  color: n.bg,
-                  duration: 0.4,
-                  ease: 'none',
-                  onUpdate() {
-                    document
-                      .querySelector('meta[name="theme-color"]')
-                      ?.setAttribute('content', this.targets()[0].color);
-                  },
-                },
-                'start+=1',
-              );
-            }, 'start');
-            l.to(
-              '.reference-home-flip .gsap\\:stamp\\/destination g',
-              {
-                y: (index) => (index % 2 === 0 ? -1 : 1) * 180,
-                autoAlpha: 0,
-                duration: 1.86,
-                ease: 'expo.inOut',
+        // Exit layout is chosen once at click time; resizing must not replay an old event.
+        const a = window.matchMedia('(min-width: 1024px)').matches;
+        const l = gsap.timeline({
+          paused: true,
+          delay: a ? 0.4 : 0,
+          onComplete: o,
+        });
+        gsap.set(document.body, { overflow: 'clip' });
+        gsap.set(e.currentTarget, { pointerEvents: 'none' });
+        const c = Number(e.currentTarget.dataset.current);
+        l.add(() => {
+          const e = gsap.utils.toArray<HTMLMetaElement>('meta[name="theme-color"]')[0];
+          e?.setAttribute('content', n.bg);
+          // The source track and destination already split their own titles on mount.
+          const t = Flip.getState(
+            `[data-current="${c}"] .gsap\\:poster\\/source, .gsap\\:poster\\/destination`,
+          );
+          const a = Flip.getState(
+            `[data-current="${c}"] .gsap\\:title\\/source, .gsap\\:title\\/destination`,
+          );
+          const r = Flip.getState(
+            `[data-current="${c}"] .gsap\\:frame\\/source, .gsap\\:frame\\/destination`,
+          );
+          const i = Flip.getState(
+            `[data-current="${c}"] .gsap\\:stamp\\/source, .gsap\\:stamp\\/destination`,
+          );
+          const o = Flip.getState(
+            `[data-current="${c}"] .gsap\\:shadow\\/source, .gsap\\:shadow\\/destination`,
+          );
+          gsap.utils
+            .toArray<Element>(
+              `[data-current="${c}"] .gsap\\:poster\\/source, \n           [data-current="${c}"] .gsap\\:title\\/source,\n           [data-current="${c}"] .gsap\\:frame\\/source,\n           [data-current="${c}"] .gsap\\:stamp\\/source,\n           [data-current="${c}"] .gsap\\:shadow\\/source`,
+            )
+            .forEach((e) => e.classList.add('active'));
+          gsap.utils
+            .toArray<Element>(
+              '.gsap\\:poster\\/destination, \n           .gsap\\:title\\/destination, \n           .gsap\\:frame\\/destination,\n           .gsap\\:stamp\\/destination,\n           .gsap\\:shadow\\/destination',
+            )
+            .forEach((e) => e.classList.add('active'));
+          l.to('.gsap\\:track', { autoAlpha: 0, duration: 0.76 }, 'start');
+          l.to('.reference-home-intro', { autoAlpha: 0, duration: 0.32 }, 'start');
+          l.to(
+            '.gsap\\:cover',
+            {
+              y: function (e) {
+                return e === c
+                  ? 0
+                  : e <= Math.abs(s)
+                    ? -1 * window.innerHeight
+                    : window.innerHeight;
               },
-              'start',
-            );
-            // This endpoint exists before play; dynamically added Flip children must
-            // finish before scrolling resumes or the router can replace this layer.
-            l.set(document.body, { overflow: 'auto' }, 'start+=2.26');
-            m(l);
+              duration: 1.86,
+              ease: 'expo.inOut',
+            },
+            'start',
+          );
+          l.add(
+            Flip.from(t, {
+              absolute: true,
+              scale: false,
+              duration: 2.02,
+              stagger: 0.064,
+              toggleClass: 'flipping',
+              ease: 'expo.inOut',
+            }),
+            'start',
+          );
+          l.add(
+            Flip.from(a, {
+              scale: true,
+              fade: true,
+              duration: 2.164,
+              stagger: 0.032,
+              toggleClass: 'flipping',
+              ease: 'expo.inOut',
+            }),
+            'start',
+          );
+          l.add(
+            Flip.from(r, {
+              scale: true,
+              simple: false,
+              duration: 2,
+              toggleClass: 'flipping',
+              ease: 'expo.inOut',
+            }),
+            'start',
+          );
+          l.add(
+            Flip.from(i, {
+              scale: true,
+              duration: 2,
+              toggleClass: 'flipping',
+              ease: 'expo.inOut',
+            }),
+            'start',
+          );
+          l.add(
+            Flip.from(o, {
+              scale: true,
+              duration: 2.064,
+              toggleClass: 'flipping',
+              ease: 'expo.inOut',
+            }),
+            'start',
+          );
+          l.to(
+            '[data-current="' + c + '"] .gsap\\:shadow\\/source',
+            { y: -window.innerHeight * 0.42, duration: 2.064, ease: 'expo.inOut' },
+            'start',
+          );
+          l.to(
+            '[data-current="' + (c + 2) + '"] .gsap\\:mask',
+            { drawSVG: '0%', duration: 0.56, ease: 'power4.in' },
+            'start',
+          );
+          l.to(
+            {
+              color: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+            },
+            {
+              color: n.bg,
+              duration: 0.4,
+              ease: 'none',
+              onUpdate() {
+                document
+                  .querySelector('meta[name="theme-color"]')
+                  ?.setAttribute('content', this.targets()[0].color);
+              },
+            },
+            'start+=1',
+          );
+        }, 'start');
+        l.to(
+          '.reference-home-flip .gsap\\:stamp\\/destination g',
+          {
+            y: (index) => (index % 2 === 0 ? -1 : 1) * 180,
+            autoAlpha: 0,
+            duration: 1.86,
+            ease: 'expo.inOut',
           },
+          'start',
         );
+        // This endpoint exists before play; dynamically added Flip children must
+        // finish before scrolling resumes or the router can replace this layer.
+        l.set(document.body, { overflow: 'auto' }, 'start+=2.26');
+        m(l);
       }}
       className={clsx(
         { 'pointer-events-none': !r },

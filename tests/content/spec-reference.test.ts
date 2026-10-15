@@ -23,10 +23,10 @@ it('builds the reference sections from published tokens and Markdown tables', ()
     { group: '强调', items: [{ name: '强调', hex: '#5E6AD2' }] },
   ]);
   expect(preview.typeScale).toEqual([
-    { name: '标题', size: 32, weight: 500 },
-    { name: '小标题', size: 24, weight: 500 },
-    { name: '正文', size: 16, weight: 400 },
-    { name: '辅助', size: 14, weight: 400 },
+    { name: '标题', family: 'Inter', size: 32, weight: 500 },
+    { name: '小标题', family: 'Inter', size: 24, weight: 500 },
+    { name: '正文', family: 'Inter', size: 16, weight: 400 },
+    { name: '辅助', family: 'Inter', size: 14, weight: 400 },
   ]);
   expect(preview.fonts).toEqual([{ family: 'Inter', weights: [400, 500] }]);
   expect(preview.spacing).toEqual([8, 16, 24, 32, 48]);
@@ -54,7 +54,7 @@ it('reads actual Markdown tables and rules without treating fenced samples as se
     '- Do not use tiny type.',
   ].join('\n');
   const preview = buildSpecPreview(source, tokens, 'Example');
-  expect(preview.typeScale).toEqual([{ name: 'Body', size: 17, weight: 450 }]);
+  expect(preview.typeScale).toEqual([{ name: 'Body', family: 'Inter', size: 17, weight: 450 }]);
   expect(preview.doRules).toEqual(['Keep the copy legible.']);
   expect(preview.dontRules).toEqual(['Do not use tiny type.']);
 });

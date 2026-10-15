@@ -28,7 +28,7 @@ src/
       node.ts                  # Node 文件读取、路径检查、内容完整性与下载数据
       server.ts                # 带 server-only 防护的 Next 服务端入口
       schema.ts                # 运行环境无关的清单 schema 和共享类型
-    spec/                      # 规范解析、Tokens 适配、导出格式构建
+    spec/                      # 规范解析、共享 Tokens 校验与适配、导出格式构建
     atlas/                     # 品牌映射、共享类型、路由状态和数学工具
   styles/atlas/                # 原始样式、生成样式和项目覆盖样式
   fonts/                       # next/font/local 字体与来源说明
@@ -48,10 +48,10 @@ assets/readme/                 # README 素材
 - Next 特殊文件保留框架要求的小写名称，如 `page.tsx`、`layout.tsx`、`not-found.tsx`、`robots.ts`、`sitemap.ts`。动态路由保持 `[slug]`。
 - Hook 函数以 `use` 开头，Hook 文件使用 `use-*.ts`；纯工具、数据与脚本采用小写连字符，声明文件采用 `.d.ts`。
 - CSS Module 与对应组件相邻、同名，例如 `SpecReferencePanel.module.css`。跨页面视觉样式集中在 `styles/atlas`。
-- 同目录模块使用相对导入；跨源码目录使用 `@/`。脚本与测试可使用相对路径进入源码，纯类型使用 `import type`。
+- 同目录模块使用相对导入；跨源码目录使用 `@/`。脚本与测试可使用相对路径进入源码；共享 Node 入口及其纯解析依赖使用相对路径，确保在项目外暂存目录执行内容脚本时也能解析。纯类型使用 `import type`。
 - 内容包的 `DESIGN.md`、`DESIGN.compact.md`、`system.json` 等名称属于文件协议，不按 React 组件约定改名。
 
-这些是项目内部的统一约定；Next.js 允许其他业务目录组织方式。
+这些是项目内部的统一约定；Next.js 允许其他业务目录组织方式。本地字体的 `next/font/local` 路径按调用文件解析，使用相对路径，不按模块别名规则替换。
 
 ## 服务端与客户端边界
 
@@ -71,7 +71,7 @@ assets/readme/                 # README 素材
 
 ## 内容与资源
 
-活动内容为 Figma、Linear、Duolingo 和 Notion，目录分别为 `figma`、`linear`、`duolingo`、`notion`。每个 `content/systems/<slug>/` 保存 `system.json`、`manifest.json`、`DESIGN.md`、`DESIGN.compact.md`、`tokens.json`、`theme.css`、`tailwind.css`。维护流程见 [内容目录与维护](../content-workflow.md)。
+活动内容为 Figma、Linear、Duolingo 和 Notion，目录分别为 `figma`、`linear`、`duolingo`、`notion`。当前每个 `content/systems/<slug>/` 保存 `system.json`、`manifest.json`、`DESIGN.md`、`DESIGN.compact.md`、`tokens.json`、`theme.css`、`tailwind.css`。Compact Markdown 和 Tailwind 原文件可选，存在时优先读取，缺失时由页面生成；当前四个品牌均提供。维护流程见 [内容目录与维护](../content-workflow.md)。
 
 品牌 Poster 保存在 `public/atlas/posters/<slug>.<扩展名>`，由 `system.json.artwork.image` 引用；不进入规范 ZIP。共享备用插画仍用于默认映射和测试。`public/atlas/images` 保存纹理，`public/atlas/fonts` 保存 CSS 字体；`src/fonts` 服务于 `next/font/local`，两处目录对应不同加载方式。
 
@@ -89,4 +89,4 @@ assets/readme/                 # README 素材
 
 结构调整后运行类型检查、零警告 lint、内容校验、单元测试、静态构建与浏览器回归；涉及组件动画拆分时同时验证 hydration 和转场连续性。
 
-`docs/architecture/*review-<日期>.md` 与 `project-structure-audit-<日期>.md` 是对应时间点的审查快照，旧路径和验收数量不表示当前状态。当前目录以本文件和实际源码为准；参考站的接入来源记录保存在 `docs/reference/`。
+`docs/architecture/*review-<日期>.md` 与 `project-structure-audit-<日期>.md` 是对应时间点的审查快照，旧路径和验收数量不表示当前状态。当前目录以本文件和实际源码为准；参考站的接入来源记录保存在 `docs/reference/`。构建产物与 SEO 见 [部署说明](../deployment.md)，所有维护入口见 [文档导航](../README.md)。

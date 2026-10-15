@@ -61,3 +61,28 @@ test('maxWait delivers the latest value during a continuous input burst', () => 
   vi.advanceTimersByTime(10);
   expect(callback).toHaveBeenCalledExactlyOnceWith(3);
 });
+
+test('flush immediately delivers pending work and clears its timer', () => {
+  const callback = vi.fn((value: number) => value * 2);
+  const delayed = debounce(callback, 100);
+  delayed(4);
+  expect(delayed.flush()).toBe(8);
+  expect(callback).toHaveBeenCalledExactlyOnceWith(4);
+  expect(delayed.isPending()).toBe(false);
+  expect(vi.getTimerCount()).toBe(0);
+  vi.advanceTimersByTime(200);
+  expect(callback).toHaveBeenCalledTimes(1);
+});
+
+test('options without maxWait still wait for the complete quiet interval', () => {
+  const callback = vi.fn();
+  const delayed = debounce(callback, 100, { trailing: true });
+  delayed('first');
+  vi.advanceTimersByTime(50);
+  delayed('last');
+  expect(callback).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(99);
+  expect(callback).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(1);
+  expect(callback).toHaveBeenCalledExactlyOnceWith('last');
+});

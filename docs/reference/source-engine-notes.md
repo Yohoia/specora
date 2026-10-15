@@ -1,5 +1,8 @@
 # Engine Notes — francobollimontilessini.com 复刻逆向笔记
 
+> 参考站原始实现快照。状态说明更新于 2026-10-15：本文的 Next 14 / React 18、Rive、路由、模块编号、故障和“照抄”处置均记录参考站当时实现，不构成当前项目要求。`mirror/_pretty`、modmap 等属于原外部取证工作区，不随本仓库提供。当前实现见 [项目结构](../architecture/project-structure.md)；参考资源保留范围见 [素材来源](source-assets.md)。
+
+
 > 坐标系：`mirror/_pretty/`（js-beautify@1.15.1 展开）。
 > 模块图：`docs/modmap-*.json`（module-map.mjs，webpack 容器正签名）。
 > 本笔记只写事实（带行号）、怪癖（照抄不修）、复刻直接结论三段。

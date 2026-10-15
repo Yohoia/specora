@@ -43,7 +43,9 @@ it('reads extractor tokens without losing alpha, variable weights, negative spac
     { family: 'Figma Sans', weights: [320] },
     { family: 'Figma Mono', weights: [400] },
   ]);
-  expect(preview.typeScale).toEqual([{ name: 'Body', size: 16, weight: 320 }]);
+  expect(preview.typeScale).toEqual([
+    { name: 'Body', family: 'Figma Sans', size: 16, weight: 320 },
+  ]);
   expect(preview.spacing).toEqual([-16, 4]);
   expect(preview.radius).toContainEqual({ name: 'circle', value: '50%' });
   expect(preview.shadows).toEqual([{ name: 'hairline', value: '#00000029 0px 0px 0px 1px inset' }]);

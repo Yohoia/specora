@@ -30,6 +30,12 @@ try {
   for (const file of ['package.json', 'tsconfig.json', 'next.config.ts', 'postcss.config.mjs'])
     fs.copyFileSync(path.join(project, file), path.join(workspace, file));
   fs.cpSync(path.join(project, 'src'), path.join(workspace, 'src'), { recursive: true });
+  const probeRoute = path.join(workspace, 'src/app/review-probe');
+  fs.mkdirSync(probeRoute, { recursive: true });
+  fs.copyFileSync(
+    path.join(project, 'tests/fixtures/ReviewProbe.tsx'),
+    path.join(probeRoute, 'page.tsx'),
+  );
   fs.cpSync(path.join(project, 'public'), path.join(workspace, 'public'), { recursive: true });
   fs.cpSync(path.join(project, 'tests/fixtures/systems'), path.join(workspace, 'content/systems'), {
     recursive: true,

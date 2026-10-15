@@ -1,10 +1,10 @@
 # 前端清理与 TSX 迁移记录
 
-> 历史记录：文中描述的是当时的实现。未使用的资源归档、验证截图和旧详情组件已于 2026-10-15 清理；现行结构以项目目录文档和当前源码为准。
+> 历史快照（状态说明更新于 2026-10-15）：正文中的“当前”“保留”、文件位置、故障与测试数量均指记录时点。旧截图和闲置资源归档已清理；现行结构与操作见 [项目结构](../architecture/project-structure.md) 和 [文档导航](../README.md)。
 
 初次评估：2026-10-12。迁移完成：2026-10-13。目录收尾：2026-10-13。
 
-## 当前结论
+## 2026-10-13 迁移结论
 
 项目只有一套生效的 Next.js App Router 路由。原复刻 JSX 已纳入现有 TypeScript 技术栈，首页、发现页、详情动画与规范功能使用同一套 React 应用。所有 `src/` 应用源码均为 TS / TSX，`allowJs: false`，保持严格类型检查。
 
@@ -19,17 +19,17 @@
 - 删除未使用的 `@base-ui/react`，同步移除锁文件中失去引用的依赖。
 - 保留仍由转场动态导入的 `LeaveAbout`、`LeaveDiscover`、`TrackPath` 等模块，以及原始参考 CSS、图像、字体、Rive、规范内容和来源文档。
 
-## 统一后的结构
+## 迁移完成时的结构
 
-| 位置                       | 职责                                                    |
-| -------------------------- | ------------------------------------------------------- |
-| `src/app/`                 | 唯一路由入口、服务端内容组合与 metadata                 |
-| `src/components/atlas/`    | 邮票视觉、首页、发现页、详情动效与转场，全部 TSX        |
-| `src/components/` 其他模块 | 规范正文、预览、文件切换、复制与下载                    |
-| `src/lib/atlas/`           | debounce、状态、品牌映射及共享类型，全部 TS |
-| `src/types/`               | 自定义 DOM 事件与 normalize-wheel 的准确类型声明        |
-| `src/styles/atlas/`        | 原始 CSS、作用域编译结果和接入样式                      |
-| `public/atlas/`            | 本地图像、字体、Rive 和 WASM                            |
+| 位置                       | 职责                                             |
+| -------------------------- | ------------------------------------------------ |
+| `src/app/`                 | 唯一路由入口、服务端内容组合与 metadata          |
+| `src/components/atlas/`    | 邮票视觉、首页、发现页、详情动效与转场，全部 TSX |
+| `src/components/` 其他模块 | 规范正文、预览、文件切换、复制与下载             |
+| `src/lib/atlas/`           | debounce、状态、品牌映射及共享类型，全部 TS      |
+| `src/types/`               | 自定义 DOM 事件与 normalize-wheel 的准确类型声明 |
+| `src/styles/atlas/`        | 原始 CSS、作用域编译结果和接入样式               |
+| `public/atlas/`            | 本地图像、字体、Rive 和 WASM                     |
 
 `ReferenceRuntime` 更名为 `AtlasProvider`，消费者通过 `useAtlasItems` 读取已发布品牌。所有普通 import、re-export 和动态 import 均指向新路径，不保留另一套旧 JS 组件副本。
 

@@ -1,17 +1,19 @@
 # Figma 文件整理
 
-来源：本机桌面 `figma/`，提取时间取自原始 `design.json` 的 `generatedAt`。网站使用的文件均逐字节保留，桌面原件未修改；非运行资料不再保存在项目中。仅调整文件名和目录位置，并补充项目必需的品牌元数据与文件清单。
+更新：2026-10-15。本文记录导入时的文件映射和当前仓库路径；项目外的桌面原件不由仓库管理。日常编辑、校验和可选文件回退规则以 [内容维护](../content-workflow.md) 为准。
 
-| 桌面原文件           | 项目位置                                 | 用途                                                             |
-| -------------------- | ---------------------------------------- | ---------------------------------------------------------------- |
-| `DESIGN.md`          | `DESIGN.md`                              | 完整规范与 Markdown Extended                                     |
-| `DESIGN.compact.md`  | `DESIGN.compact.md`                      | 直接用于 Markdown Compact，不重新生成                            |
-| `design-tokens.json` | `tokens.json`                            | 保留完整 `$value` 格式、扩展字段与提取依据，作为 Tokens 原始导出 |
-| `tokens.css`         | `theme.css`                              | CSS Variables 原始文件                                           |
-| `tailwind.css`       | `tailwind.css`                           | 直接用于 Tailwind v4 原始导出                                    |
+来源：本机桌面 `figma/`，提取时间取自原始 `design.json` 的 `generatedAt`。网站使用的文件均逐字节保留，导入时未修改桌面原件；非运行资料不再保存在项目中。仅调整文件名和目录位置，并补充项目必需的品牌元数据与文件清单。
+
+| 桌面原文件           | 项目位置                         | 用途                                                             |
+| -------------------- | -------------------------------- | ---------------------------------------------------------------- |
+| `DESIGN.md`          | `DESIGN.md`                      | 完整规范与 Markdown Extended                                     |
+| `DESIGN.compact.md`  | `DESIGN.compact.md`              | 直接用于 Markdown Compact，不重新生成                            |
+| `design-tokens.json` | `tokens.json`                    | 保留完整 `$value` 格式、扩展字段与提取依据，作为 Tokens 原始导出 |
+| `tokens.css`         | `theme.css`                      | CSS Variables 原始文件                                           |
+| `tailwind.css`       | `tailwind.css`                   | 直接用于 Tailwind v4 原始导出                                    |
 | `figma.png`          | `public/atlas/posters/figma.png` | 首页卡片、图谱及详情 Poster                                      |
-| `design.json`        | 不导入项目，桌面原件保留                 | 结构化原始提取记录，不参与渲染                                   |
-| `preview.html`       | 不导入项目，桌面原件保留                 | 独立 HTML 预览，不参与渲染                                       |
+| `design.json`        | 不导入项目，原件在项目外管理     | 结构化原始提取记录，不参与渲染                                   |
+| `preview.html`       | 不导入项目，原件在项目外管理     | 独立 HTML 预览，不参与渲染                                       |
 
 新增的 `system.json` 保存品牌、来源、分类、排序与配图配置；`manifest.json` 保存来源摘要、主文档路径、文件属性与校验值。提取 ID 只用于记录本次资料来源，不参与路由。
 

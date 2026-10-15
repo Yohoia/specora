@@ -23,21 +23,26 @@ function pixels(value: unknown): number {
   return Number(value.slice(0, -2));
 }
 
+export function normalizeFontFamily(stack: string): string {
+  return stack
+    .split(',')[0]
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/^figma(Sans|Mono)$/, 'Figma $1');
+}
+
 // Adapt the supplied extractor's $value groups for preview only; source exports stay intact.
 export function normalizeExtractedTokens(input: unknown) {
   const source = extractionSchema.parse(input);
   const recipes = Object.values(source.typography).map((entry) => recipeSchema.parse(entry.$value));
   const fonts = Object.values(source.font).map((entry) => {
     const stack = z.string().min(1).parse(entry.$value);
-    const family = stack
-      .split(',')[0]
-      .trim()
-      .replace(/^["']|["']$/g, '');
+    const family = normalizeFontFamily(stack);
     const weights = recipes
       .filter((recipe) => recipe.fontFamily === stack)
       .map((recipe) => recipe.fontWeight);
     return {
-      family: family.replace(/^figma(Sans|Mono)$/, 'Figma $1'),
+      family,
       weights: [...new Set(weights)].sort((a, b) => a - b),
     };
   });

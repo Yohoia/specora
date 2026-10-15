@@ -18,9 +18,17 @@
   "primary_document": "DESIGN.md",
   "summary": {
     "description": "演示规范包，用于验证本地内容导入与公开文件生成。",
-    "palette": ["#FFFFFF", "#191A1D", "#5E6AD2"],
-    "font_families": ["Manrope"],
-    "tags": ["简约"]
+    "palette": [
+      "#FFFFFF",
+      "#191A1D",
+      "#5E6AD2"
+    ],
+    "font_families": [
+      "Manrope"
+    ],
+    "tags": [
+      "简约"
+    ]
   },
   "files": [
     {
@@ -38,8 +46,8 @@
       "title": "Tokens",
       "visibility": "public",
       "media_type": "application/json",
-      "byte_size": 269,
-      "sha256": "f7dbb4c7df8231efeec6d3a75896fecaa1edfb00cf160f833f32d149301e0fcc"
+      "byte_size": 394,
+      "sha256": "d48c81cbb9421212925bb7b7faeece6613a393ffa251509b39bf1ba6dec5c82f"
     },
     {
       "path": "theme.css",

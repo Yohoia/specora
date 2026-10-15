@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { parseTokens } from '../spec/tokens';
 import {
   idSchema,
   manifestSchema,
@@ -61,6 +62,22 @@ export function validateBundle(directory: string): Manifest {
     primary.byte_size > 1_000_000
   )
     throw new Error('Primary Markdown must be public and smaller than 1 MB');
+  for (const [filename, kind, mediaType, maxBytes] of [
+    ['tokens.json', 'tokens', 'application/json', 5_000_000],
+    ['theme.css', 'stylesheet', 'text/css', 1_000_000],
+  ] as const) {
+    const file = manifest.files.find((entry) => entry.path === filename);
+    if (
+      !file ||
+      file.visibility !== 'public' ||
+      file.kind !== kind ||
+      file.media_type !== mediaType ||
+      file.byte_size > maxBytes
+    )
+      throw new Error(`Required public style artifact is missing or unreadable: ${filename}`);
+  }
+  // Use the same semantic parser as the detail preview before imports can replace content.
+  parseTokens(fs.readFileSync(safeFile(directory, 'tokens.json'), 'utf8'));
   return manifest;
 }
 export function listMetadata(root = CONTENT_ROOT): System[] {

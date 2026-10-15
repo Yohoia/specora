@@ -10,6 +10,10 @@ export default function BrandDiscover() {
   const q = new URLSearchParams(query).get('q') ?? '';
   const search = useRef<HTMLInputElement>(null);
   const filtered = filterBrandPosters(items, q);
+  useEffect(() => {
+    // Empty results do not mount the grid that normally reveals the navigation.
+    if (!filtered.length) window.dispatchEvent(new Event('menu-enter'));
+  }, [filtered.length]);
   function update(value: string) {
     const params = new URLSearchParams(location.search);
     if (value) params.set('q', value);

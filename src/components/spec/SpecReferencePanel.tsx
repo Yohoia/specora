@@ -35,7 +35,6 @@ function previewFontFamily(name: string) {
 
 export function SpecReferencePanel({ name, sourceUrl, preview, intro }: Props) {
   const copy = useCopy();
-  const family = preview.fonts[0]?.family;
 
   return (
     <article className={styles.reference} aria-label={`${name} 设计规范预览`}>
@@ -106,7 +105,7 @@ export function SpecReferencePanel({ name, sourceUrl, preview, intro }: Props) {
                 <div
                   className={styles.typeSample}
                   style={{
-                    fontFamily: family ? previewFontFamily(family) : undefined,
+                    fontFamily: previewFontFamily(type.family),
                     fontSize: type.size,
                     fontWeight: type.weight,
                   }}
@@ -121,32 +120,41 @@ export function SpecReferencePanel({ name, sourceUrl, preview, intro }: Props) {
         )}
         <h3 className={`${styles.eyebrow} ${styles.fontHeading}`}>Fonts</h3>
         <div className={styles.fontList}>
-          {preview.fonts.map((font, index) => (
-            <div className={styles.fontRow} key={`${font.family}-${index}`}>
-              <span className={styles.fontEyebrow}>{index === 0 ? 'Primary' : 'Secondary'}</span>
-              <button
-                type="button"
-                className={styles.fontName}
-                style={{ fontFamily: previewFontFamily(font.family) }}
-                onClick={() => copy(font.family, '字族')}
-                title="复制字族名称"
-              >
-                {font.family}
-              </button>
-              <div className={styles.fontStats}>
-                <div>
-                  <span>Weight</span>
-                  <span>{font.weights.join(', ')}</span>
-                </div>
-                {preview.typeScale.length > 0 && (
+          {preview.fonts.map((font, index) => {
+            const sizes = [
+              ...new Set(
+                preview.typeScale
+                  .filter((type) => type.family === font.family)
+                  .map((type) => type.size),
+              ),
+            ];
+            return (
+              <div className={styles.fontRow} key={`${font.family}-${index}`}>
+                <span className={styles.fontEyebrow}>{index === 0 ? 'Primary' : 'Secondary'}</span>
+                <button
+                  type="button"
+                  className={styles.fontName}
+                  style={{ fontFamily: previewFontFamily(font.family) }}
+                  onClick={() => copy(font.family, '字族')}
+                  title="复制字族名称"
+                >
+                  {font.family}
+                </button>
+                <div className={styles.fontStats}>
                   <div>
-                    <span>Sizes</span>
-                    <span>{preview.typeScale.map((type) => `${type.size}px`).join(', ')}</span>
+                    <span>Weight</span>
+                    <span>{font.weights.join(', ')}</span>
                   </div>
-                )}
+                  {sizes.length > 0 && (
+                    <div>
+                      <span>Sizes</span>
+                      <span>{sizes.map((size) => `${size}px`).join(', ')}</span>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

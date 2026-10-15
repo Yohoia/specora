@@ -101,24 +101,29 @@ function NavLink({ children, className, ...a }: TransitionLinkProps) {
 export function Header() {
   const pathname = usePathname();
   const isDetail = pathname?.startsWith('/systems/');
-  const t = useRef<HTMLElement>(null);
-  const e = useRef(gsap.timeline({ paused: true })).current;
+  const headerRef = useRef<HTMLElement>(null);
+  const menuTimeline = useRef<gsap.core.Timeline | null>(null);
   useGSAP(
     () => {
       gsap.set('.gsap\\:menu', { autoAlpha: 1 });
-      e.from('.gsap\\:menu a', {
+      const timeline = gsap.timeline({ paused: true });
+      menuTimeline.current = timeline;
+      timeline.from('.gsap\\:menu a', {
         y: 100,
         duration: 1.4,
         ease: 'expo.out',
         stagger: { amount: 0.085, from: 'center' },
       });
+      return () => {
+        menuTimeline.current = null;
+      };
     },
-    { scope: t },
+    { scope: headerRef },
   );
-  useEvent('menu-enter', () => e.play());
+  useEvent('menu-enter', () => menuTimeline.current?.play());
   return (
     <header
-      ref={t}
+      ref={headerRef}
       className={clsx(
         'reference-header top-0 left-0 right-0 z-10',
         isDetail ? 'absolute' : 'fixed',

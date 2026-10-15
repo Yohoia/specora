@@ -1,12 +1,14 @@
 # Specora 首页品牌信息
 
-> 历史记录：文中描述的是当时的实现。未使用的资源归档、验证截图和旧详情组件已于 2026-10-15 清理；现行结构以项目目录文档和当前源码为准。
+> 历史快照（状态说明更新于 2026-10-15）：正文中的“当前”“保留”、文件位置、故障与测试数量均指记录时点。旧截图和闲置资源归档已清理；现行结构与操作见 [项目结构](../architecture/project-structure.md) 和 [文档导航](../README.md)。
+
+
 
 这次是在已确认的山景邮票视觉内补充首页信息，不重新选择视觉方向。
 
 北极星：让访客先认识 Specora 的用途，再从邮票中发现品牌的设计语言。
 
-- 原项目文案来自现已清理的旧 Gallery 组件；当前文案位于 `src/components/atlas/HomeBrandIntro.tsx`：Good design, made reusable.；每个品牌，都有自己的设计语言。
+- 原项目文案来自现已清理的旧 Gallery 组件；整理后的文案现位于 `src/components/atlas/home/HomeBrandIntro.tsx`：Good design, made reusable.；每个品牌，都有自己的设计语言。
 - 主信息为英文 slogan、中文品牌口号及色彩 / 字体 / 组件的用途介绍；主动作是探索品牌规范，进入已有发现页。
 - 桌面采用左侧介绍、右侧邮票。手机将介绍放在上方，精选邮票放在下方；相邻邮票不进入介绍区域。
 - 使用既有 Cenzo Flare、PP Neue Montreal、奶油色文字、纸张纹理及山景。页头使用用户更新的完整横向 Logo，All brands 留在右上角。

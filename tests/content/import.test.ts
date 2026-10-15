@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { it, expect, afterEach } from 'vitest';
-import { listMetadata, getSystemContent } from '../../src/lib/content/node';
+import { checksum, listMetadata, getSystemContent } from '../../src/lib/content/node';
 const directories: string[] = [];
 afterEach(() =>
   directories
@@ -60,4 +60,39 @@ it('rejects a mismatch between source metadata and manifest before replacing fil
   expect(update.status).not.toBe(0);
   expect(update.stderr).toContain('identity mismatch');
   expect(listMetadata(root)[0].name).toBe('Example Studio');
+});
+
+it('rejects semantically invalid Tokens with a valid checksum and preserves the previous brand', () => {
+  const { root, source, run } = fixture();
+  expect(run().status).toBe(0);
+  const system = listMetadata(root)[0];
+  const original = fs.readFileSync(path.join(root, system.slug, 'tokens.json'));
+  const invalid = Buffer.from('{"unexpected":"not design tokens"}');
+  fs.writeFileSync(path.join(source, 'tokens.json'), invalid);
+  const manifestPath = path.join(source, 'manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  Object.assign(
+    manifest.files.find((file: { path: string }) => file.path === 'tokens.json'),
+    {
+      byte_size: invalid.length,
+      sha256: checksum(invalid),
+    },
+  );
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+
+  expect(run('--replace').status).not.toBe(0);
+  expect(fs.readFileSync(path.join(root, system.slug, 'tokens.json'))).toEqual(original);
+
+  // Directly edited content must fail the same check before publishing downloads.
+  fs.cpSync(source, path.join(root, system.slug), { recursive: true });
+  const check = spawnSync(
+    process.execPath,
+    [
+      path.resolve('node_modules/tsx/dist/cli.mjs'),
+      path.resolve('scripts/prepare-content.ts'),
+      '--check',
+    ],
+    { cwd: path.dirname(path.dirname(root)), encoding: 'utf8' },
+  );
+  expect(check.status).not.toBe(0);
 });

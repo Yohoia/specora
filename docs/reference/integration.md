@@ -1,21 +1,31 @@
 # Francobolli visual and animation integration
 
-> 历史记录：文中描述的是当时的实现。未使用的资源归档、验证截图和旧详情组件已于 2026-10-15 清理；现行结构以项目目录文档和当前源码为准。
+> Historical integration log. Status clarified on 2026-10-15. Old paths, screenshots, asset counts and test results below refer to their recorded stage. Current guidance: [project structure](../architecture/project-structure.md), [content maintenance](../content-workflow.md), [documentation index](../README.md).
 
-Source: `/Users/yohoia/Desktop/francobollimontilessini/port`, with original evidence in its `mirror/_pretty` directory. The supplied folder remains unchanged.
+## Current status
+
+The application uses Next.js App Router with TypeScript. Atlas components are grouped under `src/components/atlas/{home,discover,detail,shared,shell,transitions}`; specification components live under `src/components/spec`, browser hooks under `src/hooks/atlas`, and content access under `src/lib/content`.
+
+The active content comes from four imported brands (`figma`, `linear`, `duolingo`, `notion`); six demo brands are isolated test fixtures. Detail pages combine structured design previews with source-file viewing, copying and downloads. Compact Markdown and Tailwind prefer supplied source files and use generated fallbacks when those files are absent.
+
+The runtime uses static posters. Rive, WASM, unused asset archives and verification screenshots have been removed. The current reference asset manifest covers ten retained files; four imported brand posters are managed separately. The original source evidence described below is historical material, not a second application or a retained extraction workspace.
+
+## Original source and scope
+
+The original supplied source was `/Users/yohoia/Desktop/francobollimontilessini/port`, with evidence in its `mirror/_pretty` directory. This records the import-time workstation location; those external files are not managed by this repository.
 
 The user explicitly chose to keep Specora content, search, copy and downloads, while reproducing the source visual design and motion. This is an adaptation, not a claim of byte-identical whole-page output: brand names and documents replace the source's mountain stories.
 
-## Evidence and implementation
+## Initial source evidence
 
 - Home composition, two title tracks, entry and five-layer Flip: `index-cc04d34b119f8e28.js` lines 183–970.
 - Infinite discovery grid, drag resistance, inertia and recycling: `413.323520dcef12f1e4.js` lines 93–519.
 - Stamp, frame, shadow and tilt: `585-49979df09763ee1c.js` modules 2592, 7366, 8810, 6585.
 - Detail hero, Rive, ScrollTrigger and Lenis: `slug-f0b9588e643ea5ae.js` lines 247–1060.
 - Pointer and navigation lettering: `_app-bf3e08aca0650d4a.js` lines 3216–3319 and 5052–5195.
-- Original compiled CSS: `port/reference-built.css`. All 44 imported assets retain their source bytes. Current runtime assets live under `public/atlas/`; seven unused assets are archived under `docs/reference/archive/`. Locations and original checksums are recorded in `assets-manifest.json`.
+- Original compiled CSS: `port/reference-built.css`. The initial import tracked 44 assets; some moved to an archive during that stage. Unused archives were subsequently removed. The ten retained reference files and their original checksums are now recorded in [assets-manifest.json](assets-manifest.json).
 
-## Explicit adaptations
+## Historical adaptations
 
 1. Initially isolate source components under `src/reference`; rewrite imports and local asset paths. Following the 2026-10-13 TypeScript migration, current components live under `src/components/atlas/`, with data, state and tools under `src/lib/atlas/`. Styles now live under `src/styles/atlas/`; the old `src/reference/` directory has been removed. Scope the original compiled CSS to `.lessinia-site` to coexist with the existing document interface and Tailwind 4.
 2. Keep Next 16.4 / React 19.3. Replace Pages Router / react-transition-group with an App Router transition adapter that waits for the source exit timeline before navigating. Use a link adapter so new tabs and modifier keys retain native behavior.
@@ -45,15 +55,15 @@ The user explicitly chose to keep Specora content, search, copy and downloads, w
 
 22. Directory consolidation (2026-10-13): move runtime styles to `src/styles/atlas/{source,generated,overrides}.css` and public visual assets to `public/atlas/`. Update font URLs, illustration/Rive paths and WASM initialization. Move the shared location Hook to `src/hooks/`, remove two identical unused texture copies and the empty About route directory, and archive seven unused assets outside `public/`. Preserve selectors, animation parameters and all resource bytes. The `reference` directory name now belongs only to documentation and archival evidence.
 
-## Verification
+## Historical verification
 
-- Current TSX migration verification (2026-10-13): strict type checking, zero-warning lint, 14 unit tests, content validation (6 systems), 26 exported routes and all 36 desktop / mobile browser regressions pass. Artwork data matches the original JS module; original and compiled reference CSS, assets and content have no changes. Earlier verification notes below record the visual integration history.
+- TSX migration verification at completion (2026-10-13): strict type checking, zero-warning lint, 14 unit tests, content validation (6 systems), 26 exported routes and all 36 desktop / mobile browser regressions pass. Artwork data matches the original JS module; original and compiled reference CSS, assets and content have no changes. Earlier verification notes below record the visual integration history.
 - Next-brand replay regression failed before the fix on desktop (629px glyph displacement) and mobile (186px). After the fix, four home/next entry cases pass across both viewports; both title lines stay at their final coordinates (0px displacement) after handover, and subsequent wheel scrolling still animates the hero. Production build, lint and type checking pass.
 - Production build: 26 static routes exported after the requested About removal; type checking and lint pass.
 - Unit checks: 10 passed. Earlier browser checks: 12 passed across desktop Chromium and iPhone 13 viewport, including the brand intro, featured-card entrance, return to home and discovery action.
 - Browser coverage: entry, keyboard deck, animated navigation, draggable grid, search and empty results, retained search on return, detail entrance, file tabs, exact downloaded bytes, copied Markdown, historical routes, local animation loading and horizontal overflow.
 - Separate visual checks: desktop 1440 × 1000 and mobile home / detail / document; About clouds and bird canvases; next-brand Flip navigation; no browser errors in these runs.
-- The 24 retained image and font assets match their source bytes. See `assets-manifest.json`, whose `storage` field distinguishes public assets from archived files. Rive assets are no longer retained.
+- A historical check covered 24 image and font assets. The current `assets-manifest.json` contains only the ten retained public reference files; archived and Rive assets are no longer retained.
 - Source type scale retained: root 72.5%, 56.7% at 1024px, 72.5% at 1280px, 100% at 1920px. Desktop 1440px title is 217.5px; name is 130.5px, matching original rules.
 - Navigation / title regression checks: source logo and wordmark present, All brands in the right half, no About entry, and actual title transform samples move from opposite viewport edges into place on desktop and mobile. All 10 browser cases pass after this correction.
 - Original nested cursor selectors and root Lenis selectors are preserved when scoping CSS; source element resets are excluded from embedded Specora documents.

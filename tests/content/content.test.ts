@@ -11,18 +11,15 @@ import {
   publicManifest,
   validateBundle,
   safeFile,
+  checksum,
 } from '../../src/lib/content/node';
 const temp: string[] = [];
 let exported: string;
 beforeAll(() => {
   exported = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-exports-'));
-  fs.cpSync(
-    'tests/fixtures/systems/linear',
-    path.join(exported, 'content/systems/linear'),
-    {
-      recursive: true,
-    },
-  );
+  fs.cpSync('tests/fixtures/systems/linear', path.join(exported, 'content/systems/linear'), {
+    recursive: true,
+  });
   fs.mkdirSync(path.join(exported, 'public'));
   const result = spawnSync(
     process.execPath,
@@ -66,6 +63,36 @@ describe('flat content boundary', () => {
     fs.unlinkSync(path.join(root, 'linear/tokens.json'));
     expect(() => getSystemContent('linear', root)).toThrow();
   });
+  it.each(['tokens.json', 'theme.css'])(
+    'requires %s even when the manifest omits it',
+    (filename) => {
+      const root = fixture();
+      const manifestPath = path.join(root, 'linear/manifest.json');
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      manifest.files = manifest.files.filter((file: { path: string }) => file.path !== filename);
+      fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+      expect(() => getSystemContent('linear', root)).toThrow('Required public style artifact');
+    },
+  );
+  it.each(['private', 'wrong-type', 'too-large'])(
+    'rejects unreadable required style artifacts: %s',
+    (reason) => {
+      const root = fixture();
+      const manifestPath = path.join(root, 'linear/manifest.json');
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const file = manifest.files.find((file: { path: string }) => file.path === 'theme.css');
+      if (reason === 'private') file.visibility = 'private';
+      if (reason === 'wrong-type') file.media_type = 'application/octet-stream';
+      if (reason === 'too-large') {
+        const bytes = Buffer.alloc(1_000_001, ' ');
+        fs.writeFileSync(path.join(root, 'linear/theme.css'), bytes);
+        file.byte_size = bytes.length;
+        file.sha256 = checksum(bytes);
+      }
+      fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+      expect(() => getSystemContent('linear', root)).toThrow('Required public style artifact');
+    },
+  );
   it('rejects metadata that disagrees with the brand directory', () => {
     const root = fixture();
     const metadataPath = path.join(root, 'linear/system.json');

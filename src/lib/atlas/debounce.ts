@@ -13,7 +13,7 @@ export function debounce<Args extends unknown[], Result, This>(
 ) {
   let lastArgs: Args | undefined;
   let lastThis: This | undefined;
-  let maxWait: number | false | undefined;
+  let maxWait: number | undefined;
   let result: Result | undefined;
   let timerId: ReturnType<typeof setTimeout> | undefined;
   let lastCallTime: number | undefined;
@@ -27,7 +27,7 @@ export function debounce<Args extends unknown[], Result, This>(
   wait = wait || 0;
   if (typeof options === 'object' && options !== null) {
     leading = !!options.leading;
-    maxWait = 'maxWait' in options && Math.max(+(options.maxWait ?? 0) || 0, wait);
+    if ('maxWait' in options) maxWait = Math.max(+(options.maxWait ?? 0) || 0, wait);
     trailing = 'trailing' in options ? !!options.trailing : trailing;
   }
 
@@ -90,6 +90,7 @@ export function debounce<Args extends unknown[], Result, This>(
     if (isInvoking) {
       if (timerId === undefined) return leadingEdge(lastCallTime);
       if (maxWait !== undefined) {
+        clearTimeout(timerId);
         timerId = setTimeout(timerExpired, wait);
         return invokeFunc(lastCallTime);
       }
@@ -106,7 +107,12 @@ export function debounce<Args extends unknown[], Result, This>(
     lastArgs = lastCallTime = lastThis = timerId = undefined;
   };
   debounced.flush = function () {
-    return timerId === undefined ? result : timerExpired();
+    if (timerId === undefined) return result;
+    clearTimeout(timerId);
+    timerId = undefined;
+    if (trailing && lastArgs) return invokeFunc(Date.now());
+    lastArgs = lastThis = undefined;
+    return result;
   };
   debounced.isPending = function () {
     return timerId !== undefined;

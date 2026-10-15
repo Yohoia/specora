@@ -66,3 +66,21 @@ Nginx 或其他静态托管服务应指向完整 `out/`。采用目录式路由�
 仓库提供静态部署原则，没有 Dockerfile、独立 Nginx 模板、域名注册或服务器配置状态记录。实际域名、HTTPS、发布位置和备份位置应记录在部署环境中。
 
 内容导入、清单更新和生成文件的公开边界见 [内容维护](content-workflow.md)。
+
+## Specora 生产环境
+
+更新：2026-10-15。Specora 的生产地址为 `https://specora.yohoia.cn`，DNS 解析到 Alibaba Cloud ECS `120.55.101.233`。
+
+服务器使用独立的 Nginx 配置 `deploy/specora.nginx.conf`，部署根目录为 `/var/www/specora`，与现有 Astro Blog 和 PageHush 隔离。静态成品通过 `deploy/package-static.sh` 打包，服务器端使用 `deploy/server-deploy.sh` 解包、校验并原子切换 `/var/www/specora/current`。
+
+GitHub 到生产环境的自动发布路径：
+
+```text
+GitHub push
+  → GitHub Actions mirror 到 Codeup
+  → Codeup push 触发云效 Flow
+  → Flow 构建并打包 out/
+  → VMDeploy 上传到 ECS 并原子切换 current
+```
+
+GitHub Actions 需要在仓库 secret `CODEUP_SSH_KEY` 中保存具有 Codeup 推送权限的 SSH 私钥。云效 Flow 的 YAML 模板和需要替换的服务连接 / 主机组 ID 见 `deploy/flow/README.md`。Flow 必须使用 `SITE_URL=https://specora.yohoia.cn` 构建，确保 robots 与 sitemap 使用生产域名。

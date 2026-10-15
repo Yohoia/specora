@@ -1,0 +1,62 @@
+name: specora-static-deploy
+sources:
+  specora_repo:
+    type: codeup
+    name: specora
+    endpoint: https://codeup.aliyun.com/69aa892db28d0aba0f5ed47e/specora.git
+    branch: main
+    triggerEvents: push
+    certificate:
+      type: serviceConnection
+      serviceConnection: <CODEUP_SERVICE_CONNECTION_ID>
+
+stages:
+  build_stage:
+    name: 构建静态站点
+    jobs:
+      build_job:
+        name: Node.js 构建
+        runsOn: public/cn-beijing
+        steps:
+          install_dependencies:
+            step: NodeBuild
+            name: 安装依赖并构建
+            with:
+              versionType: custom
+              customNodeVersion: "24.21.0"
+              run: |
+                set -e
+                npm install -g pnpm@11.25.0
+                pnpm install --frozen-lockfile
+                pnpm content:check
+                SITE_URL=https://specora.yohoia.cn pnpm build
+                ./deploy/package-static.sh dist/specora-release.tgz
+          upload_artifact:
+            step: ArtifactUpload
+            name: 上传部署制品
+            with:
+              uploadType: flowPublic
+              artifact: specora
+              filePath:
+                - dist/specora-release.tgz
+
+  deploy_stage:
+    name: 部署到 ECS
+    jobs:
+      deploy_job:
+        name: Specora 主机部署
+        component: VMDeploy
+        with:
+          artifact: $[stages.build_stage.build_job.upload_artifact.artifacts.specora]
+          machineGroup: <SPECORA_MACHINE_GROUP_ID>
+          artifactDownloadPath: /tmp/specora-release.tgz
+          executeUser: root
+          run: |
+            set -e
+            work=$(mktemp -d /var/www/specora/.deploy-XXXXXX)
+            trap 'rm -rf "$work"' EXIT
+            tar -xzf /tmp/specora-release.tgz -C "$work"
+            SITE_ARCHIVE="$work/site.tgz" \
+              RELEASE_NAME="$(date -u +%Y%m%d%H%M%S)-$$" \
+              APP_ROOT=/var/www/specora \
+              "$work/server-deploy.sh"

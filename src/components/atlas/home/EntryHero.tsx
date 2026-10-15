@@ -335,7 +335,12 @@ export function EntryHero({ poster: poster }: PosterProps) {
       >
         探索品牌的色彩、字体与组件。阅读设计规范，找到下一个项目的起点。
       </div>
-      <div className={clsx('absolute inset-0 z-5 bg-black mix-blend-multiply', 'gsap:backdrop')} />
+      <div
+        className={clsx(
+          'absolute inset-0 z-5 bg-black/30 mix-blend-multiply',
+          'gsap:backdrop',
+        )}
+      />
     </aside>
   );
 }

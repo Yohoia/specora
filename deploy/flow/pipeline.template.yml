@@ -55,8 +55,11 @@ stages:
             set -e
             work=$(mktemp -d /var/www/specora/.deploy-XXXXXX)
             trap 'rm -rf "$work"' EXIT
+            # Flow VMDeploy wraps the uploaded artifact in an outer tgz.
             tar -xzf /tmp/specora-release.tgz -C "$work"
+            tar -xzf "$work/specora-release.tgz" -C "$work"
             SITE_ARCHIVE="$work/site.tgz" \
               RELEASE_NAME="$(date -u +%Y%m%d%H%M%S)-$$" \
+              GIT_COMMIT="$CI_COMMIT_SHA" \
               APP_ROOT=/var/www/specora \
               "$work/server-deploy.sh"

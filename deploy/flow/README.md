@@ -16,3 +16,5 @@
 - 创建 ECS 主机组并加入 `120.55.101.233`，记录 `machineGroup` ID。
 
 然后把 `pipeline.template.yml` 中的 `<CODEUP_SERVICE_CONNECTION_ID>` 和 `<SPECORA_MACHINE_GROUP_ID>` 替换为实际 ID，再按模板创建或更新 YAML 流水线。
+
+> 注意：云效 VMDeploy 下载到 `artifactDownloadPath` 的制品会比 `deploy/package-static.sh` 的输出多一层外层 tgz。部署脚本需要先解出其中的 `specora-release.tgz`，再解出 `site.tgz` 与 `server-deploy.sh`。

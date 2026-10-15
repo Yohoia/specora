@@ -17,18 +17,10 @@
   },
   "primary_document": "DESIGN.md",
   "summary": {
-    "description": "演示规范包，用于实现导入与版本存储协议。",
-    "palette": [
-      "#FFFFFF",
-      "#191A1D",
-      "#5E6AD2"
-    ],
-    "font_families": [
-      "Manrope"
-    ],
-    "tags": [
-      "简约"
-    ]
+    "description": "演示规范包，用于验证本地内容导入与公开文件生成。",
+    "palette": ["#FFFFFF", "#191A1D", "#5E6AD2"],
+    "font_families": ["Manrope"],
+    "tags": ["简约"]
   },
   "files": [
     {

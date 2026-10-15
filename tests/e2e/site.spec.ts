@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-const system = JSON.parse(fs.readFileSync('content/systems/linear-website/system.json', 'utf8'));
+const system = JSON.parse(
+  fs.readFileSync('tests/fixtures/systems/linear-website/system.json', 'utf8'),
+);
 
 async function openDocument(
   page: import('@playwright/test').Page,
@@ -167,43 +169,94 @@ test('search, source grid drag, detail and retained query', async ({ page }) => 
   await expect(page.locator('output')).toContainText('6 个品牌');
 });
 
-test('file tabs, exact download bytes and historical version', async ({ page }) => {
+test('reference files offer Compact only for DESIGN.md and exact source downloads', async ({
+  page,
+}) => {
   await openDocument(page);
-  await page.getByRole('tab', { name: 'CSS', exact: true }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('--color-accent: #5E6AD2');
+  const reference = page.locator('#brand-specification');
+  const fileNames = ['DESIGN.md', 'Tailwind v4', 'CSS Variables', 'Design Tokens'];
+  const mobile = page.viewportSize()!.width < 1024;
+  const tabs = reference.getByRole('tablist', {
+    name: mobile ? '规范预览和文件' : '文件格式',
+  });
+  await expect(tabs.getByRole('tab')).toHaveText(mobile ? ['Preview', ...fileNames] : fileNames);
+
+  await tabs.getByRole('tab', { name: 'CSS Variables' }).click();
+  const code = reference.getByRole('tabpanel', { name: 'theme.css 文件内容' });
+  await expect(code).toContainText('--color-accent: #5E6AD2');
+  await expect(reference.getByRole('button', { name: 'Compact' })).toHaveCount(0);
+  await expect(reference.getByRole('button', { name: 'Extended' })).toHaveCount(0);
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('link', { name: '下载 .css' }).click(),
+    reference.getByRole('button', { name: 'Download' }).click(),
   ]);
+  expect(download.suggestedFilename()).toBe('theme.css');
   expect(fs.readFileSync((await download.path())!, 'utf8')).toBe(
-    fs.readFileSync(
-      `content/systems/linear-website/versions/${system.current_version}/theme.css`,
-      'utf8',
-    ),
+    fs.readFileSync(`tests/fixtures/systems/linear-website/theme.css`, 'utf8'),
   );
-  await page.getByRole('tab', { name: 'Tokens', exact: true }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('"control": 5');
-  await openDocument(page, `/systems/linear-website/versions/${system.published_versions[0]}/`);
-  await page.getByRole('tab', { name: 'CSS', exact: true }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('#6B72D9');
+  await tabs.getByRole('tab', { name: 'Tailwind v4' }).click();
+  await expect(reference.getByRole('tabpanel', { name: 'tailwind.css 文件内容' })).toContainText(
+    '@theme {',
+  );
+  await tabs.getByRole('tab', { name: 'Design Tokens' }).click();
+  await expect(reference.getByRole('tabpanel', { name: 'tokens.json 文件内容' })).toContainText(
+    '"control": 5',
+  );
 });
 
-test('clipboard content and file wrapping', async ({ page, context }) => {
+test('copy and generated download follow the selected file variant', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openDocument(page);
-  await page.getByRole('button', { name: '复制', exact: true }).click();
+  const reference = page.locator('#brand-specification');
+  await reference.getByRole('tab', { name: 'DESIGN.md' }).click();
+  await reference.getByRole('button', { name: 'Copy' }).click();
   await expect(page.getByRole('status')).toContainText('已复制文件内容');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    fs.readFileSync(
-      `content/systems/linear-website/versions/${system.current_version}/DESIGN.md`,
-      'utf8',
-    ),
+    fs.readFileSync(`tests/fixtures/systems/linear-website/DESIGN.md`, 'utf8'),
   );
-  const wrap = page.getByRole('button', { name: '自动换行' });
-  await expect(page.locator('.file-body pre')).toHaveCSS('white-space', 'pre-wrap');
-  await wrap.click();
-  await expect(wrap).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.file-body pre')).toHaveCSS('white-space', 'pre');
+  await reference.getByRole('button', { name: 'Compact' }).click();
+  await reference.getByRole('button', { name: 'Copy' }).click();
+  const compact = await page.evaluate(() => navigator.clipboard.readText());
+  expect(compact).toContain('## 圆角');
+  expect(compact).not.toContain('主按钮：');
+  await reference.getByRole('tab', { name: 'Tailwind v4' }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    reference.getByRole('button', { name: 'Download' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('tailwind.css');
+  expect(fs.readFileSync((await download.path())!, 'utf8')).toContain('@theme {');
+});
+
+test('reference content scrolls through to the separate next-brand section', async ({ page }) => {
+  await openDocument(page);
+  const reference = page.locator('#brand-specification');
+  await expect(reference.getByRole('navigation', { name: '浏览其他规范' })).toHaveCount(0);
+  await expect(reference.locator('.related')).toHaveCount(0);
+
+  await reference.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+  const before = await page.evaluate(() => window.scrollY);
+  const pane =
+    page.viewportSize()!.width < 1024
+      ? reference.getByRole('tabpanel', { name: '设计规范预览' })
+      : reference.getByRole('complementary', { name: '规范文件' });
+  const box = (await pane.boundingBox())!;
+  await page.mouse.move(
+    box.x + box.width / 2,
+    Math.min(box.y + 250, page.viewportSize()!.height - 60),
+  );
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 40);
+
+  await reference.evaluate((element) => element.scrollIntoView({ block: 'end' }));
+  const atEnd = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(atEnd + 40);
+  await expect
+    .poll(() =>
+      page.locator('#next-poster').evaluate((element) => element.getBoundingClientRect().top),
+    )
+    .toBeLessThan(page.viewportSize()!.height - 50);
 });
 
 test('routes, static posters and reduced motion have no browser errors or overflow', async ({
@@ -235,4 +288,15 @@ test('routes, static posters and reduced motion have no browser errors or overfl
   await expect(page.locator('canvas')).toHaveCount(0);
   expect(errors).toEqual([]);
   expect(failed).toEqual([]);
+});
+
+test('serves brand source downloads and excludes private evidence', async ({ request }) => {
+  const response = await request.get('/downloads/linear-website/DESIGN.md');
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toBe(
+    fs.readFileSync('tests/fixtures/systems/linear-website/DESIGN.md', 'utf8'),
+  );
+  for (const url of ['/downloads/linear-website/evidence/notes.txt']) {
+    expect((await request.get(url)).status()).toBe(404);
+  }
 });

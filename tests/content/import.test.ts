@@ -3,44 +3,61 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { it, expect, afterEach } from 'vitest';
-import { listMetadata, getVersion } from '../../src/lib/content';
+import { listMetadata, getSystemContent } from '../../src/lib/content';
 const directories: string[] = [];
 afterEach(() =>
-  directories.splice(0).forEach((p) => fs.rmSync(p, { recursive: true, force: true })),
+  directories
+    .splice(0)
+    .forEach((directory) => fs.rmSync(directory, { recursive: true, force: true })),
 );
-function run(publish: boolean) {
+function fixture() {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-import-'));
   directories.push(cwd);
+  const source = path.join(cwd, 'source');
+  fs.cpSync('docs/architecture/examples/spec-bundle', source, { recursive: true });
   const args = [
     path.resolve('node_modules/tsx/dist/cli.mjs'),
     path.resolve('scripts/import-content.ts'),
-    path.resolve('docs/architecture/examples/spec-bundle'),
-    '--category=设计工具',
-    ...(publish ? ['--publish'] : []),
+    source,
   ];
-  return { cwd, args, result: spawnSync(process.execPath, args, { cwd, encoding: 'utf8' }) };
+  const run = (...flags: string[]) =>
+    spawnSync(process.execPath, [...args, ...flags], { cwd, encoding: 'utf8' });
+  return { cwd, source, run, root: path.join(cwd, 'content/systems') };
 }
-it('imports a complete package and refuses to overwrite an immutable version', () => {
-  const { cwd, args, result } = run(true);
-  expect(result.status, result.stderr).toBe(0);
-  const root = path.join(cwd, 'content/systems');
-  const s = listMetadata(root)[0];
-  expect(getVersion(s.slug, undefined, root).artifacts).toHaveLength(3);
-  const second = spawnSync(process.execPath, args, { cwd, encoding: 'utf8' });
-  expect(second.status).not.toBe(0);
-  expect(second.stderr).toContain('cannot be overwritten');
-  expect(listMetadata(root)[0].current_version).toBe(s.current_version);
+it('imports a flat brand directory and requires an explicit replacement for updates', () => {
+  const { root, source, run } = fixture();
+  const first = run();
+  expect(first.status, first.stderr).toBe(0);
+  const system = listMetadata(root)[0];
+  expect(getSystemContent(system.slug, root).artifacts).toHaveLength(3);
+  expect(fs.existsSync(path.join(root, system.slug, 'DESIGN.md'))).toBe(true);
+  expect(run().stderr).toContain('Use --replace');
+  const metadataPath = path.join(source, 'system.json');
+  const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+  metadata.category = '更新后的分类';
+  fs.writeFileSync(metadataPath, JSON.stringify(metadata));
+  const update = run('--replace');
+  expect(update.status, update.stderr).toBe(0);
+  expect(listMetadata(root)[0].category).toBe('更新后的分类');
 });
-it('keeps a first import unpublished by default', () => {
-  const { cwd, result } = run(false);
-  expect(result.status, result.stderr).toBe(0);
-  expect(listMetadata(path.join(cwd, 'content/systems'))).toEqual([]);
-  expect(
-    fs.existsSync(
-      path.join(
-        cwd,
-        'content/systems/example-studio-website/versions/9a9939a0-858a-4a7c-9d90-5942070d467e/manifest.json',
-      ),
-    ),
-  ).toBe(true);
+it('keeps the existing brand intact when replacement content fails validation', () => {
+  const { root, source, run } = fixture();
+  expect(run().status).toBe(0);
+  const system = listMetadata(root)[0];
+  const original = getSystemContent(system.slug, root).markdown;
+  fs.appendFileSync(path.join(source, 'DESIGN.md'), 'tampered');
+  expect(run('--replace').status).not.toBe(0);
+  expect(getSystemContent(system.slug, root).markdown).toBe(original);
+});
+it('rejects a mismatch between source metadata and manifest before replacing files', () => {
+  const { root, source, run } = fixture();
+  expect(run().status).toBe(0);
+  const metadataPath = path.join(source, 'system.json');
+  const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+  metadata.name = 'Different brand';
+  fs.writeFileSync(metadataPath, JSON.stringify(metadata));
+  const update = run('--replace');
+  expect(update.status).not.toBe(0);
+  expect(update.stderr).toContain('identity mismatch');
+  expect(listMetadata(root)[0].name).toBe('Example Studio');
 });

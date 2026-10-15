@@ -6,7 +6,6 @@ type DetailProps = PropsWithChildren<PosterProps & { next?: BrandPoster }>;
 // 海报详情页: Lenis 平滑滚动 + 静态海报 hero + 滚动叙事 + 回首页 Flip 转场
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from '@/components/atlas/TransitionLink';
 import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -23,7 +22,6 @@ import { FlipHero } from '@/components/atlas/FlipHero';
 import { PathShape, pathSteps } from '@/components/atlas/PathShape';
 import { SourceSiteLink } from '@/components/atlas/SourceSiteLink';
 import { NextBrand } from './detail/NextBrand';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -471,20 +469,12 @@ export default function PosterPage({ poster: s, next: n, children }: DetailProps
   }, []);
   return (
     <ReactLenis root ref={i} options={{ smoothWheel: true }} autoRaf={false}>
-      <article style={{ backgroundColor: s.bg }} className="relative overflow-hidden w-screen">
+      <article style={{ backgroundColor: s.bg, overflow: 'clip' }} className="relative w-screen">
         <div id="page-content">
           <Hero poster={s} />
           <Description poster={s} />
           <section className="specora-content" id="brand-specification">
             {children}
-            <nav className="reference-detail-navigation" aria-label="品牌导航">
-              <Link href="/">
-                <ArrowLeft size={18} aria-hidden="true" /> 返回首页
-              </Link>
-              <Link href="/discover">
-                All brands <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </nav>
           </section>
           {n && n.slug !== s.slug && <NextBrand poster={n} />}
         </div>

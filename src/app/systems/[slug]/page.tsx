@@ -1,17 +1,25 @@
-import { listMetadata, getVersion } from '@/lib/content';
+import { listMetadata, getSystemContent } from '@/lib/content';
 import { SpecPage } from '@/components/spec-page';
 import BrandDetail from '@/components/atlas/BrandDetail';
+import { notFound } from 'next/navigation';
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return listMetadata().map((s) => ({ slug: s.slug }));
+  const params = listMetadata().map((s) => ({ slug: s.slug }));
+  // Static export requires one param even with no content. This reserved slug renders 404.
+  return params.length ? params : [{ slug: '__empty__' }];
+}
+function assertSystemExists(slug: string) {
+  if (!listMetadata().some((system) => system.slug === slug)) notFound();
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const v = getVersion(slug);
+  assertSystemExists(slug);
+  const v = getSystemContent(slug);
   return { title: v.system.name + ' 设计规范', description: v.manifest.summary.description };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  assertSystemExists(slug);
   return (
     <BrandDetail slug={slug}>
       <SpecPage slug={slug} />

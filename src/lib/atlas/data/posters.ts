@@ -1,4 +1,4 @@
-// Active poster artwork; motion files and spare artwork live in docs/reference/archive.
+// Shared fallback poster artwork and motion colors.
 import type { PosterArtwork } from '../types';
 
 const artwork: PosterArtwork[] = [

@@ -76,13 +76,7 @@ test('copied primary stylesheet preserves source bytes and recreates the sample'
   await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 12000 });
   await page.getByRole('button', { name: '主按钮', exact: true }).click();
   const css = await page.evaluate(() => navigator.clipboard.readText());
-  const system = JSON.parse(fs.readFileSync('content/systems/linear-website/system.json', 'utf8'));
-  expect(css).toBe(
-    fs.readFileSync(
-      `content/systems/linear-website/versions/${system.current_version}/theme.css`,
-      'utf8',
-    ),
-  );
+  expect(css).toBe(fs.readFileSync(`tests/fixtures/systems/linear-website/theme.css`, 'utf8'));
   const independent = await context.newPage();
   try {
     await independent.setContent('<button class="button-primary">Example</button>');

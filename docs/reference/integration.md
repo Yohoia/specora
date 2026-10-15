@@ -1,8 +1,10 @@
 # Francobolli visual and animation integration
 
+> 历史记录：文中描述的是当时的实现。未使用的资源归档、验证截图和旧详情组件已于 2026-10-15 清理；现行结构以项目目录文档和当前源码为准。
+
 Source: `/Users/yohoia/Desktop/francobollimontilessini/port`, with original evidence in its `mirror/_pretty` directory. The supplied folder remains unchanged.
 
-The user explicitly chose to keep Specora content, search, copy, version history and downloads, while reproducing the source visual design and motion. This is an adaptation, not a claim of byte-identical whole-page output: brand names and documents replace the source's mountain stories.
+The user explicitly chose to keep Specora content, search, copy and downloads, while reproducing the source visual design and motion. This is an adaptation, not a claim of byte-identical whole-page output: brand names and documents replace the source's mountain stories.
 
 ## Evidence and implementation
 
@@ -17,7 +19,7 @@ The user explicitly chose to keep Specora content, search, copy, version history
 
 1. Initially isolate source components under `src/reference`; rewrite imports and local asset paths. Following the 2026-10-13 TypeScript migration, current components live under `src/components/atlas/`, with data, state and tools under `src/lib/atlas/`. Styles now live under `src/styles/atlas/`; the old `src/reference/` directory has been removed. Scope the original compiled CSS to `.lessinia-site` to coexist with the existing document interface and Tailwind 4.
 2. Keep Next 16.4 / React 19.3. Replace Pages Router / react-transition-group with an App Router transition adapter that waits for the source exit timeline before navigating. Use a link adapter so new tabs and modifier keys retain native behavior.
-3. Map published brands to original illustration / animation pairs. Brand titles and descriptions come from the existing content files. `/systems/` retains canonical and version routes.
+3. Map published brands to original illustration / animation pairs. Brand titles and descriptions come from the existing content files. `/systems/` uses one canonical route per brand.
 4. Embed the existing server-rendered SpecPage in the source scrolling detail page. Keep search in the discovery view and the original file / clipboard behavior.
 5. Correct supplied port transcription errors against the original bundle: the entry timeline animates neighboring covers (original lines 355–364), not every `[data-current]` node; Rive must render the returned component rather than an HTML `<i>`; the Lenis ticker must drive its own ref, not the hero ref. React 19 ref callbacks must not return assigned values.
 6. Fonts and JPG / PNG textures are served locally. Rive files and matching WASM were removed after the site switched to static posters. Asset attribution for retained files remains in `source-assets.md`.
@@ -45,7 +47,7 @@ The user explicitly chose to keep Specora content, search, copy, version history
 
 ## Verification
 
-- Current TSX migration verification (2026-10-13): strict type checking, zero-warning lint, 14 unit tests, content validation (6 systems / 13 published versions), 26 exported routes and all 36 desktop / mobile browser regressions pass. Artwork data matches the original JS module; original and compiled reference CSS, assets and content have no changes. Earlier verification notes below record the visual integration history.
+- Current TSX migration verification (2026-10-13): strict type checking, zero-warning lint, 14 unit tests, content validation (6 systems), 26 exported routes and all 36 desktop / mobile browser regressions pass. Artwork data matches the original JS module; original and compiled reference CSS, assets and content have no changes. Earlier verification notes below record the visual integration history.
 - Next-brand replay regression failed before the fix on desktop (629px glyph displacement) and mobile (186px). After the fix, four home/next entry cases pass across both viewports; both title lines stay at their final coordinates (0px displacement) after handover, and subsequent wheel scrolling still animates the hero. Production build, lint and type checking pass.
 - Production build: 26 static routes exported after the requested About removal; type checking and lint pass.
 - Unit checks: 10 passed. Earlier browser checks: 12 passed across desktop Chromium and iPhone 13 viewport, including the brand intro, featured-card entrance, return to home and discovery action.

@@ -1,0 +1,260 @@
+.workspace {
+  width: 100%;
+  min-width: 0;
+  color: #0d0f15;
+  background: #fff;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.preview {
+  min-width: 0;
+  background: #fff;
+}
+
+.filePane {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  border-left: 1px solid #e5e5e5;
+  background: #f9f9fb;
+}
+
+.desktopTabs,
+.mobileTabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+
+.desktopTabs {
+  flex: none;
+}
+
+.desktopTabs button,
+.mobileTabs button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.desktopTabs button[aria-selected='true'],
+.mobileTabs button[aria-selected='true'] {
+  border-bottom-color: #171717;
+  color: #171717;
+}
+
+.desktopTabs button:hover,
+.mobileTabs button:hover {
+  color: #171717;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+
+.variants,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.variants button,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #fff;
+  color: #24292e;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.variants button:hover,
+.actions button:hover {
+  background: #edeef3;
+}
+
+.variants .activeVariant,
+.variants .activeVariant:hover {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.codeBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 480px;
+  background: #f7f7fa;
+  color: #24292e;
+}
+
+.codeBody pre {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 16px;
+  background: transparent !important;
+  color: #24292e;
+  font-family: 'JetBrains Mono', 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.625;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.codeBody code {
+  font: inherit;
+  white-space: inherit;
+}
+
+.empty {
+  padding: 20px 16px;
+  color: #6a737d;
+  font-size: 13px;
+}
+
+.fileMeta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+  color: #6a737d;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.fileMeta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mobileTabs {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .filePane {
+    min-height: 100vh;
+  }
+
+  .desktopTabs,
+  .toolbar {
+    position: sticky;
+    z-index: 2;
+  }
+
+  .desktopTabs {
+    top: 0;
+  }
+
+  .toolbar {
+    top: 48px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .columns {
+    display: block;
+  }
+
+  .mobileTabs {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+  }
+
+  .mobileTabs button {
+    min-height: 48px;
+    padding-inline: 16px;
+  }
+
+  .desktopTabs {
+    display: none;
+  }
+
+  .filePane {
+    position: static;
+    border-left: 0;
+  }
+
+  .workspace[data-mobile-view='preview'] .filePane,
+  .workspace[data-mobile-view='file'] .preview {
+    display: none;
+  }
+
+  .codeBody {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar {
+    padding: 10px 12px;
+  }
+
+  .variants,
+  .actions {
+    gap: 6px;
+  }
+
+  .variants button,
+  .actions button {
+    padding-inline: 8px;
+  }
+
+  .codeBody pre {
+    padding: 16px 12px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "notion-website",
+    "brand_slug": "notion",
+    "name": "Notion",
+    "source_url": "https://www.notion.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "notion-website-20261015",
+    "extracted_at": "2026-10-15T02:43:14.246121Z",
+    "skill": {
+      "name": "local-file-import",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "Within the sampled marketing scope, Notion uses white and warm off-white surfaces, near-black text, a large NotionInter display/body ramp, occasional Lyon Text editorial accents, and action-blue filled buttons with 8px radii. Pricing contributes denser plan tables and repeated conversion controls; Templates contributes search and category/card navigation.",
+    "palette": [
+      "#ffffff",
+      "#000000",
+      "#0075de",
+      "#f6f5f4",
+      "#a39e98",
+      "#615d59",
+      "#78736f",
+      "#097fe8"
+    ],
+    "font_families": [
+      "NotionInter / Inter stack",
+      "Lyon Text serif stack"
+    ],
+    "tags": [
+      "文档协作",
+      "留白",
+      "蓝色强调"
+    ],
+    "tone": "Lightweight document-workspace aesthetic with strong typographic scale and restrained blue action accents",
+    "preview": {
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "accent": "#0075de"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 35878,
+      "sha256": "060067b38fcaf0479438bb1b2513ba237d65d349de2010b04ffa403542fdabed"
+    },
+    {
+      "path": "DESIGN.compact.md",
+      "kind": "document",
+      "title": "Compact Markdown",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 27576,
+      "sha256": "d3ff40ef33abf1fd90954ffbbce6122230b4916290320751211fcb6f36934bd7"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Design Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 2383680,
+      "sha256": "21755ac68c0ea523f5a033c057553686ef736ac2dd3f5d6552799de50a1b4813"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS Variables",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 31482,
+      "sha256": "44d554c6fef92008754dd1c3d7b9f50ce0bd9c620d1a7044add07c6c97dd6ffa"
+    },
+    {
+      "path": "tailwind.css",
+      "kind": "stylesheet",
+      "title": "Tailwind v4",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 31348,
+      "sha256": "02df687a2691a1fb65912020287a0258a77f611f73687d882af3101ae709984f"
+    }
+  ]
+}

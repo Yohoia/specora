@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { listMetadata, getVersion } from '@/lib/content';
+import { listMetadata, getSystemContent } from '@/lib/content';
 export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!process.env.SITE_URL) return [];
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: origin + '/' },
     ...listMetadata().map((s) => ({
       url: origin + `/systems/${s.slug}/`,
-      lastModified: getVersion(s.slug).manifest.extraction.extracted_at,
+      lastModified: getSystemContent(s.slug).manifest.extraction.extracted_at,
     })),
   ];
 }

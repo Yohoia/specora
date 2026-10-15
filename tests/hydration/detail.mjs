@@ -17,7 +17,7 @@ try {
     fs.copyFileSync(file, path.join(workspace, file));
   fs.cpSync('src', path.join(workspace, 'src'), { recursive: true });
   fs.cpSync(
-    'content/systems/linear-website',
+    'tests/fixtures/systems/linear-website',
     path.join(workspace, 'content/systems/linear-website'),
     {
       recursive: true,

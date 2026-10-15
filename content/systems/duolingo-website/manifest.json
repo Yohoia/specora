@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "system": {
+    "slug": "duolingo-website",
+    "brand_slug": "duolingo",
+    "name": "Duolingo",
+    "source_url": "https://duolingo.com/",
+    "scope": "website"
+  },
+  "extraction": {
+    "run_id": "duolingo-website-20261015",
+    "extracted_at": "2026-10-15T03:56:57.560664Z",
+    "skill": {
+      "name": "local-file-import",
+      "version": null
+    }
+  },
+  "primary_document": "DESIGN.md",
+  "summary": {
+    "description": "Within the sampled Chinese-language public pages, Duolingo pairs white/light-gray surfaces with saturated #58cc02 green actions, blue secondary links, navy Super sections, rounded 12–16px controls, and hard 2–4px shadows. Duolingo Sans carries UI text while Feather appears at large display sizes; Courses contributes catalog link cards and a language select, and Super contributes dark navy subscription/marketing panels.",
+    "palette": [
+      "#ffffff",
+      "#4b4b4b",
+      "#58cc02",
+      "#a5ed6e",
+      "#000000",
+      "#e5e5e5",
+      "#777777",
+      "#6cc04a"
+    ],
+    "font_families": [
+      "Duolingo Sans stack",
+      "Feather display stack"
+    ],
+    "tags": [
+      "语言学习",
+      "绿色",
+      "圆角"
+    ],
+    "tone": "Playful high-contrast education brand built on green actions, rounded type, and saturated illustration",
+    "preview": {
+      "background": "#ffffff",
+      "foreground": "#4b4b4b",
+      "accent": "#58cc02"
+    }
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "kind": "document",
+      "title": "DESIGN.md",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 34556,
+      "sha256": "3f3be54dffeb1ca7615c51b1d0ded93ac19b600bf70cdc5d2339d024a02043e5"
+    },
+    {
+      "path": "DESIGN.compact.md",
+      "kind": "document",
+      "title": "Compact Markdown",
+      "visibility": "public",
+      "media_type": "text/markdown",
+      "byte_size": 26394,
+      "sha256": "c231d64ec0e1dcbe1420f89b4c8d312a2e9428b8af8a022505fc60b306026212"
+    },
+    {
+      "path": "tokens.json",
+      "kind": "tokens",
+      "title": "Design Tokens",
+      "visibility": "public",
+      "media_type": "application/json",
+      "byte_size": 1531667,
+      "sha256": "55b8cfc51ff91a1c4a2c6fdfbba92ced681e0cc1d54dee0204cee307cdc65f01"
+    },
+    {
+      "path": "theme.css",
+      "kind": "stylesheet",
+      "title": "CSS Variables",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 24746,
+      "sha256": "21436e53ba571d988f9c72696d41fc40bce620cdf3f5c523ab99ee1257c46c84"
+    },
+    {
+      "path": "tailwind.css",
+      "kind": "stylesheet",
+      "title": "Tailwind v4",
+      "visibility": "public",
+      "media_type": "text/css",
+      "byte_size": 24619,
+      "sha256": "32e85b7609281361b88d12d9e69f82d33d7ab126c612db07f6eed0e6d23f0a44"
+    }
+  ]
+}

@@ -3,11 +3,11 @@ node_modules/
 .pnpm-store/
 
 # Next.js output and generated TypeScript files
-.next/
-out/
-build/
-dist/
-next-env.d.ts
+/.next/
+/out/
+/build/
+/dist/
+/next-env.d.ts
 *.tsbuildinfo
 
 # Framework and bundler caches
@@ -18,9 +18,12 @@ next-env.d.ts
 .vitest/
 
 # Generated content (recreated by the dev/build commands)
-public/downloads/
-public/.downloads-*/
-public/search-index.json
+/public/downloads/
+/public/.downloads-*/
+/public/search-index.json
+
+# Temporary staging directories created by content:import
+/content/.import-*/
 
 # Test reports and caches
 coverage/
@@ -37,10 +40,11 @@ test-results/
 tmp/
 temp/
 
-# Raw extractions and local configuration
-raw-extractions/
+# Local extraction scratch files and environment configuration
+/raw-extractions/
 .env*
 !.env.example
+!.env.*.example
 *.pem
 *.key
 
@@ -51,4 +55,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .DS_Store
+._*
 Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*~

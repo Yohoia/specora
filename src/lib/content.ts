@@ -42,7 +42,9 @@ export function validateBundle(directory: string): Manifest {
     // the ZIP library's object dictionaries, including when used as directories.
     if (
       seen.has(file.path) ||
-      ['manifest.json', 'bundle.zip', '__proto__'].includes(file.path.split('/')[0].toLowerCase())
+      ['system.json', 'manifest.json', 'bundle.zip', '__proto__'].includes(
+        file.path.split('/')[0].toLowerCase(),
+      )
     )
       throw new Error(`Duplicate/reserved file: ${file.path}`);
     seen.add(file.path);
@@ -75,41 +77,42 @@ export function listMetadata(root = CONTENT_ROOT): System[] {
     })
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name));
 }
-export function getVersion(slug: string, version?: string, root = CONTENT_ROOT) {
+export function getSystemContent(slug: string, root = CONTENT_ROOT) {
   idSchema.parse(slug);
   const system = systemSchema.parse(
     JSON.parse(fs.readFileSync(safeFile(root, `${slug}/system.json`), 'utf8')),
   );
-  const id = idSchema.parse(version ?? system.current_version);
-  if (!system.published_versions.includes(id)) throw new Error(`Unpublished version: ${id}`);
-  const directory = safeFile(root, `${slug}/versions/${id}`);
+  const directory = safeFile(root, slug);
   const manifest = validateBundle(directory);
   if (
     system.slug !== slug ||
-    manifest.extraction.run_id !== id ||
     Object.keys(manifest.system).some(
       (k) => manifest.system[k as keyof Manifest['system']] !== system[k as keyof System],
     )
   )
-    throw new Error(`Bundle identity mismatch: ${slug}/${id}`);
+    throw new Error(`Bundle identity mismatch: ${slug}`);
+  if (system.artwork) {
+    const poster = safeFile(path.join(process.cwd(), 'public'), system.artwork.image.slice(1));
+    if (!fs.statSync(poster).isFile()) throw new Error(`Poster must be a file: ${slug}`);
+  }
   const artifacts: Artifact[] = manifest.files
     .filter((f) => f.visibility === 'public')
     .map((f) => ({
       ...f,
       content:
         (f.media_type.startsWith('text/') || f.media_type === 'application/json') &&
-        f.byte_size <= 1_000_000
+        f.byte_size <= (f.kind === 'tokens' ? 5_000_000 : 1_000_000)
           ? fs.readFileSync(safeFile(directory, f.path), 'utf8')
           : null,
-      url: `/downloads/${slug}/${id}/${f.path.split('/').map(encodeURIComponent).join('/')}`,
+      url: `/downloads/${slug}/${f.path.split('/').map(encodeURIComponent).join('/')}`,
     }));
   const markdown = artifacts.find((a) => a.path === manifest.primary_document)!.content!;
-  return { system, id, manifest, artifacts, markdown, directory };
+  return { system, manifest, artifacts, markdown, directory };
 }
 export function listSystems(root = CONTENT_ROOT): Summary[] {
   return listMetadata(root).map((s) => {
-    const v = getVersion(s.slug, undefined, root);
-    return { ...s, version: v.id, summary: v.manifest.summary };
+    const v = getSystemContent(s.slug, root);
+    return { ...s, summary: v.manifest.summary };
   });
 }
 export function publicManifest(manifest: Manifest) {

@@ -1,0 +1,9 @@
+{
+  "slug": "vercel-website",
+  "brand_slug": "vercel",
+  "name": "Vercel",
+  "source_url": "https://vercel.com/",
+  "scope": "website",
+  "category": "开发工具",
+  "order": 4
+}

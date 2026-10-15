@@ -36,27 +36,23 @@ export const manifestSchema = z.object({
   }),
   files: z.array(fileSchema).min(1),
 });
-export const systemSchema = z
-  .object({
-    slug: idSchema,
-    brand_slug: idSchema,
-    name: z.string().min(1),
-    source_url: webUrl,
-    scope: z.string().min(1),
-    category: z.string().min(1),
-    order: z.number().optional(),
-    current_version: idSchema,
-    published_versions: z.array(idSchema).min(1),
-  })
-  .refine(
-    (s) => s.published_versions.includes(s.current_version),
-    'Current version must be published',
-  )
-  .refine(
-    (s) => new Set(s.published_versions).size === s.published_versions.length,
-    'Duplicate published versions',
-  );
+export const systemSchema = z.object({
+  slug: idSchema,
+  brand_slug: idSchema,
+  name: z.string().min(1),
+  source_url: webUrl,
+  scope: z.string().min(1),
+  category: z.string().min(1),
+  order: z.number().optional(),
+  artwork: z
+    .object({
+      image: z.string().regex(/^\/atlas\/posters\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|avif)$/),
+      background: hex,
+      foreground: hex,
+    })
+    .optional(),
+});
 export type System = z.infer<typeof systemSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type Artifact = z.infer<typeof fileSchema> & { content: string | null; url: string };
-export type Summary = System & { version: string; summary: Manifest['summary'] };
+export type Summary = System & { summary: Manifest['summary'] };

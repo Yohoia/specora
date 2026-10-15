@@ -1,29 +1,57 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, expect, it, vi } from 'vitest';
-import * as content from '../../src/lib/content';
+import { expect, it, vi } from 'vitest';
+import { getSystemContent } from '../../src/lib/content';
 import { SpecPage } from '../../src/components/spec-page';
 
-const original = content.getVersion('linear-website');
-afterEach(() => vi.restoreAllMocks());
-
-it.each([
-  '# Brand\n\nImportant preface.\n\n- Keep this list\n\n## Rules\n\nRules remain.',
-  '# Brand\n\nImportant preface.\n\n- Keep this list',
-])('renders the complete introduction with and without chapters', async (markdown) => {
-  vi.spyOn(content, 'getVersion').mockReturnValue({ ...original, markdown });
+it('renders the brand overview and the reference sections in order', async () => {
+  const content = getSystemContent('linear-website');
   const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
-  const article = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  expect(article).toContain('Important preface.');
-  expect(article).toContain('<li>Keep this list</li>');
-  if (markdown.includes('## Rules')) expect(article).toContain('Rules remain.');
+  const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) =>
+    match[1].replaceAll('&amp;', '&'),
+  );
+
+  expect(html.match(/<section\b/g) ?? []).toHaveLength(5);
+  expect(headings).toEqual(['Color Palette', 'Typography', 'Spacing & Shape', 'Guidelines']);
+  expect(html).toContain(`<h1 id="spec-reference-title">${content.system.name}</h1>`);
+  expect(html).toContain(content.manifest.summary.description);
+  expect(html).toContain(`href="${content.system.source_url}"`);
+  expect(html).toContain('#5E6AD2');
+  expect(html).toContain('此规范未记录阴影参数。');
+  expect(html).not.toContain('Figma’s sampled public language');
 });
 
-it('does not offer to copy a primary button stylesheet when no CSS was supplied', async () => {
-  vi.spyOn(content, 'getVersion').mockReturnValue({
-    ...original,
-    artifacts: original.artifacts.filter((file) => file.kind !== 'stylesheet'),
-  });
+it('renders four file formats and no previous or next links inside the specification', async () => {
   const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
-  expect(html).toMatch(/<button[^>]*disabled=""[^>]*>主按钮<\/button>/);
-  expect(html).toContain('未提供可复制的主按钮 CSS');
+
+  for (const label of ['DESIGN.md', 'Tailwind v4', 'CSS Variables', 'Design Tokens']) {
+    expect(html).toContain(label);
+  }
+  expect(html).toContain('Compact');
+  expect(html).toContain('Extended');
+  expect(html).toContain('原始文件');
+  expect(html).not.toContain('浏览其他规范');
+  expect(html).not.toContain('上一个');
+  expect(html).not.toContain('下一个');
+});
+
+it('links source exports directly under the brand download directory', async () => {
+  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
+  // Source URLs are passed to the client workspace; assert them at the boundary.
+  const content = getSystemContent('linear-website');
+  expect(content.artifacts.map((file) => file.url)).toEqual([
+    '/downloads/linear-website/DESIGN.md',
+    '/downloads/linear-website/theme.css',
+    '/downloads/linear-website/tokens.json',
+  ]);
+  expect(html).toContain('#5E6AD2');
+});
+
+vi.mock('../../src/lib/content', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../src/lib/content')>();
+  const { FIXTURE_CONTENT_ROOT } = await import('../fixtures/content-root');
+  return {
+    ...actual,
+    getSystemContent: (slug: string, root = FIXTURE_CONTENT_ROOT) =>
+      actual.getSystemContent(slug, root),
+  };
 });

@@ -5,6 +5,13 @@ import originals from './posters';
 export function makeBrandPosters(systems: Summary[]): BrandPoster[] {
   return systems.map((system, index) => ({
     ...originals[index % originals.length],
+    ...(system.artwork
+      ? {
+          image: system.artwork.image,
+          bg: system.artwork.background,
+          fg: system.artwork.foreground,
+        }
+      : {}),
     id: index + 1,
     slug: system.slug,
     name: `${system.name}\nDesign`,

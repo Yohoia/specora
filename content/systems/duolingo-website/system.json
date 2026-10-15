@@ -1,0 +1,14 @@
+{
+  "slug": "duolingo-website",
+  "brand_slug": "duolingo",
+  "name": "Duolingo",
+  "source_url": "https://duolingo.com/",
+  "scope": "website",
+  "category": "语言学习",
+  "order": 2,
+  "artwork": {
+    "image": "/atlas/posters/duolingo-website.png",
+    "background": "#58cc02",
+    "foreground": "#ffffff"
+  }
+}

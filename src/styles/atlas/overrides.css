@@ -319,15 +319,15 @@ a.reference-source-site:focus-visible {
 }
 .lessinia-site .specora-content {
   --paper: #f2eede;
-  --ink: #294b3a;
-  --muted: #607567;
-  --line: #294b3a30;
-  --soft: #e6e4d5;
-  --accent: #294b3a;
+  --ink: #0d0f15;
+  --muted: #6e7179;
+  --line: #dfe1e7;
+  --soft: #edeef3;
+  --accent: #365ddd;
   position: relative;
-  z-index: 2;
-  padding: 70px 0 110px;
-  background: var(--paper);
+  z-index: 21;
+  padding: 0;
+  background: #fff;
   color: var(--ink);
   font:
     14px/1.6 var(--font-manrope),
@@ -336,61 +336,283 @@ a.reference-source-site:focus-visible {
   text-transform: none;
 }
 .lessinia-site .specora-content .spec-layout {
-  padding-top: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
+  align-items: stretch;
+  height: auto;
+  overflow: visible;
+}
+.lessinia-site .specora-content .spec-mobile-tabs {
+  display: none;
 }
 .lessinia-site .specora-content .detail-back {
   display: none;
 }
 .lessinia-site .specora-content .resource {
-  background: #e6e4d5;
-  border-color: var(--line);
+  position: relative;
+  align-self: stretch;
+  height: auto;
+  background: #f9f9fb;
+  border-color: #e5e5e5;
 }
 .lessinia-site .specora-content .file-tabs {
-  background: #f2eede;
+  background: #fff;
 }
 .lessinia-site .specora-content .doc-intro h1 {
-  font-family: var(--font-cenzo-flare), sans-serif;
-  text-transform: uppercase;
+  font-family: Georgia, 'Noto Serif SC', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .lessinia-site .specora-content .source-row {
   font-weight: 400;
 }
 .lessinia-site .specora-content .doc-section h2 {
-  font-size: 24px;
+  font-size: 20px;
+  font-weight: 600;
 }
 .lessinia-site .specora-content .contents {
-  background: #f2eede;
+  background: var(--paper);
 }
-.lessinia-site .specora-content .file-preview {
-  background: #f9f6ec;
+.lessinia-site .specora-content .document {
+  height: auto;
+  overflow: visible;
+  padding: 48px 40px 56px;
 }
-.lessinia-site .specora-content .download-bundle {
-  background: #294b3a;
-  color: #f2eede;
+.lessinia-site .specora-content .doc-intro {
+  position: relative;
+  padding-bottom: 8px;
 }
-.reference-detail-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  max-width: 1200px;
-  margin: 64px auto 0;
-  padding-inline: 24px;
+.lessinia-site .specora-content .intro-markdown h1 {
+  max-width: calc(100% - 170px);
+  overflow-wrap: anywhere;
 }
-.reference-detail-navigation a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding-block: 10px;
-  border-bottom: 1px solid currentColor;
-  transition: opacity 0.2s;
+.lessinia-site .specora-content .intro-markdown > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  max-width: 65ch;
 }
-.reference-detail-navigation a:hover {
-  opacity: 0.7;
+.lessinia-site .specora-content .source-row {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  max-width: 160px;
+  margin-top: 0;
+  gap: 12px;
 }
-.reference-detail-navigation a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
+.lessinia-site .specora-content .source {
+  font-size: 13px;
+}
+.lessinia-site .specora-content .extraction-time {
+  display: none;
+}
+.lessinia-site .specora-content .contents {
+  position: static;
+  padding: 0;
+  margin: 12px 0 4px;
+  border-color: var(--line);
+  backdrop-filter: none;
+}
+.lessinia-site .specora-content .contents a {
+  padding: 10px 0 12px;
+}
+.lessinia-site .specora-content .doc-section {
+  padding-top: 44px;
+  scroll-margin-top: 20px;
+}
+.lessinia-site .specora-content .doc-section h2 {
+  margin-bottom: 24px;
+}
+.lessinia-site .specora-content .section-number {
+  margin-right: 12px;
+  color: var(--muted);
+}
+.lessinia-site .specora-content .swatches {
+  gap: 24px 16px;
+}
+.lessinia-site .specora-content .chip {
+  height: 80px;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 16px;
+}
+.lessinia-site .specora-content .role {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.lessinia-site .specora-content .hex {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.lessinia-site .specora-content .font-proof {
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  padding: 18px 20px;
+}
+.lessinia-site .specora-content .font-proof .large {
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.lessinia-site .specora-content .doc-section table {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 14px;
+}
+.lessinia-site .specora-content .doc-section th {
+  background: #f7f7fa;
+  color: var(--muted);
+}
+.lessinia-site .specora-content .doc-section td,
+.lessinia-site .specora-content .doc-section th {
+  padding: 10px 12px;
+}
+.lessinia-site .specora-content .doc-section tr:last-child td {
+  border-bottom: 0;
+}
+.lessinia-site .specora-content .component-example {
+  background: #f9f9fb;
+  border-color: var(--line);
+  border-radius: 8px;
+}
+.lessinia-site .specora-content .resource-inner {
+  position: static;
+  height: 100%;
+  overflow: visible;
+}
+.lessinia-site .specora-content .file-tabs {
+  height: 54px;
+  gap: 0;
+  padding: 0;
+}
+.lessinia-site .specora-content .file-tabs button {
+  flex: none;
+  padding: 0 18px;
+  font-size: 12px;
+}
+.lessinia-site .specora-content .file-toolbar {
+  min-height: 56px;
+  padding: 10px 16px;
+}
+.lessinia-site .specora-content .file-action {
+  height: 32px;
+  background: #fff;
+  border-color: #ddd;
+  color: #24292e;
+}
+.lessinia-site .specora-content .file-action:hover {
+  background: #edeef3;
+}
+.lessinia-site .specora-content .bundle-action {
+  background: #171717;
+  border-color: #171717;
+  color: #fff;
+}
+.lessinia-site .specora-content .bundle-action:hover {
+  background: #333;
+}
+.lessinia-site .specora-content .file-body {
+  background: #f7f7fa;
+  overflow: visible;
+}
+.lessinia-site .specora-content .file-body pre {
+  padding: 20px 16px;
+  font-size: 13px;
+  line-height: 1.625;
+}
+.lessinia-site .specora-content .file-footer {
+  background: #fff;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .lessinia-site .specora-content .intro-markdown h1 {
+    max-width: 100%;
+  }
+  .lessinia-site .specora-content .source-row {
+    position: static;
+    max-width: 100%;
+    margin-top: 8px;
+  }
+  .lessinia-site .specora-content .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .lessinia-site .specora-content .spec-mobile-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    height: 48px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .lessinia-site .specora-content .spec-mobile-tabs button {
+    position: relative;
+    min-width: 100px;
+    padding: 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .lessinia-site .specora-content .spec-mobile-tabs button[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .lessinia-site .specora-content .spec-mobile-tabs button[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    left: 16px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .lessinia-site .specora-content .spec-layout {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .lessinia-site .specora-content .document {
+    height: auto;
+    overflow: visible;
+    padding: 32px 24px 48px;
+  }
+  .lessinia-site .specora-content .doc-intro h1 {
+    font-size: 36px;
+  }
+  .lessinia-site .specora-content .intro-markdown h1 {
+    max-width: 100%;
+  }
+  .lessinia-site .specora-content .source-row {
+    position: static;
+    max-width: 100%;
+    margin-top: 8px;
+  }
+  .lessinia-site .specora-content .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lessinia-site .specora-content .resource,
+  .lessinia-site .specora-content .resource-inner {
+    position: static;
+    height: auto;
+  }
+  .lessinia-site .specora-content .spec-workspace[data-view='preview'] .resource,
+  .lessinia-site .specora-content .spec-workspace[data-view='files'] .document,
+  .lessinia-site .specora-content .mobile-resource-link {
+    display: none;
+  }
+  .lessinia-site .specora-content .file-body {
+    height: auto;
+    max-height: none;
+  }
 }
 @media (max-width: 1023px) {
   .reference-paper {
@@ -407,7 +629,7 @@ a.reference-source-site:focus-visible {
     font-size: 10px;
   }
   .lessinia-site .specora-content {
-    padding: 46px 0 70px;
+    padding: 0 0 48px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

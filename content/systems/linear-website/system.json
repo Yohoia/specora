@@ -5,11 +5,10 @@
   "source_url": "https://linear.app/",
   "scope": "website",
   "category": "效率工具",
-  "order": 0,
-  "current_version": "51509bc2-1cb0-5820-b6a4-836a58d3763e",
-  "published_versions": [
-    "6d9246a2-c7a4-5d8d-87bc-d040b8874b4d",
-    "7db2ed87-a8b0-588b-a0e8-b6eb6c45db99",
-    "51509bc2-1cb0-5820-b6a4-836a58d3763e"
-  ]
+  "order": 1,
+  "artwork": {
+    "image": "/atlas/posters/linear-website.png",
+    "background": "#08090a",
+    "foreground": "#ffffff"
+  }
 }

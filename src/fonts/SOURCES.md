@@ -14,6 +14,8 @@
 | `inter-regular.ttf` | Inter 常规字重样本 | `--font-inter`   |
 | `geist-regular.ttf` | Geist 常规字重样本 | `--font-geist`   |
 
+这些 `next/font/local` 配置使用 `preload: false`，浏览器在页面实际使用对应 CSS 字体时下载；首页不再提前下载这五份主要供规范预览使用的 TTF。
+
 当前没有加载 Manrope 700 文件。Inter、Geist 的原始下载地址未在现有来源记录中登记；替换或补充字体时应补齐来源和许可记录。
 
 Manrope 的原下载记录来自 Google Fonts：
@@ -28,7 +30,7 @@ Manrope 的原下载记录来自 Google Fonts：
 
 Noto Serif SC 400 通过 `@fontsource/noto-serif-sc/400.css` 引入，Fontsource 包按 Unicode 范围提供本地 WOFF2 分片。包版本由锁文件固定；来源为 [Fontsource Noto Serif SC](https://fontsource.org/fonts/noto-serif-sc)，包内 `LICENSE` 保存许可文本。
 
-PP Neue Montreal 700 与 Cenzo Flare 900 保存在 `public/atlas/fonts/`，由 `src/styles/atlas/generated.css` 的 `@font-face` 加载。原始 CSS、字体族名称、哈希文件名和变量类名存在对应关系，修改时同步生成流程。来源记录见 [参考素材](../../docs/reference/source-assets.md)。
+PP Neue Montreal 700 与 Cenzo Flare 900 保存在 `public/atlas/fonts/`，由 `src/styles/atlas/generated.css` 的 `@font-face` 加载。原始 CSS、字体族名称、哈希文件名和变量类名存在对应关系，修改时同步生成流程及根布局的两个预加载地址。根布局只提前请求这两份实际用于 Atlas 界面的 WOFF2；使用 `crossOrigin="anonymous"` 以复用字体加载请求。来源记录见 [参考素材](../../docs/reference/source-assets.md)。
 
 `src/fonts/` 服务于 `next/font/local`，`public/atlas/fonts/` 服务于 CSS URL；两者是不同的加载入口。
 

@@ -35,6 +35,12 @@ pnpm start
 
 品牌源文件、Poster 或 `SITE_URL` 更新后，重新构建并发布整份成品。活动内容为空或目录不存在时，网站保留首页空状态；导出收尾脚本删除内部保留占位路由。
 
+## 首屏资源准备
+
+开发和生产构建先运行 `scripts/prepare-display-assets.mjs`，从保留的 PNG／JPG 原图生成较小 WebP。Sharp 版本在开发依赖与锁文件中固定；Flow 的安装与 `pnpm build` 命令会自动处理，无需另外上传原图或手工转换。
+
+首页 HTML 直接提供可读入场标题；图片加载成功与否不再决定动画是否开始。仅首张海报占用海报预加载预算；字体预加载只包含两份 Atlas 界面 WOFF2，其余本地预览字体按使用下载。性能验证与限制见 [首屏优化记录](architecture/performance-2026-10-15.md)。
+
 ## robots、sitemap 与 SITE_URL
 
 这些设置在构建时写入静态输出；修改生产服务器环境变量不会改变已经生成的文件。

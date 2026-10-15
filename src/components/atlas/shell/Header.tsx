@@ -135,7 +135,7 @@ export function Header() {
           <li className="overflow-hidden">
             <Link href="/" className="reference-brand" aria-label="specora 规范库">
               <img
-                src="/brand/full.png"
+                src="/brand/full.webp"
                 className="reference-logo"
                 width="210"
                 height="70"

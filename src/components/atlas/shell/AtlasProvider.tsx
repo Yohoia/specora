@@ -47,8 +47,14 @@ export function AtlasProvider({ systems, children }: PropsWithChildren<{ systems
             {children}
           </SitePageTransition>
           <aside className="reference-paper" aria-hidden="true">
-            <img src="/atlas/images/paper.jpg" alt="" />
-            <img className="reference-shadows" src="/atlas/images/shadows.jpg" alt="" />
+            <img src="/atlas/images/paper.webp" alt="" loading="lazy" fetchPriority="low" />
+            <img
+              className="reference-shadows"
+              src="/atlas/images/shadows.webp"
+              alt=""
+              loading="lazy"
+              fetchPriority="low"
+            />
           </aside>
         </CursorProvider>
       </div>

@@ -80,6 +80,6 @@ Next.js 配置使用 `output: 'export'`、`trailingSlash: true` 和静态图片�
 
 首页、发现页和详情保留 GSAP / Flip 视觉体系；Lenis 处理详情滚动，Motion 处理复制反馈与减少动态效果。组件按页面及共享职责分组，浏览器 Hook 位于 `src/hooks/atlas/`。
 
-Logo 使用 `public/brand/` 的原图，页头使用 `full.png`，404 通用品牌组件使用 `symbol.png` 和 `wordmark.png`；App Router 图标为 `src/app/favicon.ico`。具体约定见 [品牌资产](../brand-assets.md)，项目无需根目录 `logo/`。
+Logo 源图保存在 `public/brand/`，构建使用 Sharp 生成较小显示文件；页头使用 `full.webp`，404 通用品牌组件使用 `symbol.webp` 和 `wordmark.webp`；App Router 图标为 `src/app/favicon.ico`。具体约定见 [品牌资产](../brand-assets.md)，项目无需根目录 `logo/`。
 
 视觉来源与迁移过程见 [接入记录](../reference/integration.md)、[TSX 迁移记录](../reference/tsx-migration.md)。这些记录中的旧资源数量、版本和路径属于对应阶段；当前样式、资源和组件归属以 [项目结构](project-structure.md) 为准。

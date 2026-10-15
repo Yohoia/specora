@@ -16,6 +16,14 @@ html:has(.lessinia-site) {
   pointer-events: none;
   mix-blend-mode: multiply;
 }
+.reference-entry-intro {
+  transform: scale(0.96);
+}
+@media (min-width: 1024px) {
+  .reference-entry-intro {
+    transform: scale(0.72);
+  }
+}
 .reference-header-nav {
   display: flex;
   align-items: center;

@@ -26,6 +26,7 @@
 
 ## 当前项目审查
 
+- [2026-10-15 首次访问优化](architecture/performance-2026-10-15.md)：线上复现、首屏等待修复、资源预算与限速验证。
 - [2026-10-15 修复与全项目复审](architecture/project-review-follow-up-2026-10-15.md)：六项问题的修复与验证，Standards / Spec 最终复核结果。
 - [2026-10-15 修复前审查](architecture/project-review-2026-10-15.md)：保留当时的问题、复现实验与模块优化观察。
 

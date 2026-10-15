@@ -226,7 +226,7 @@ export const Slide = forwardRef<SlideHandle, SlideProps>(function Slide(e, t) {
       )}
       {...g}
     >
-      <PosterCard poster={n} priority={s < 4} />
+      <PosterCard poster={n} priority={r} />
       <TrackPathLazy
         index={s}
         className={clsx('absolute -z-1 left-1/2 top-4/5 w-full', 'gsap:track')}

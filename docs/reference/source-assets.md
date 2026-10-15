@@ -7,11 +7,11 @@
 | 类型            | 当前位置                                                  | 数量及用途                                 |
 | --------------- | --------------------------------------------------------- | ------------------------------------------ |
 | 参考插画        | `public/atlas/posters/*.jpg`                              | 六张共享备用插画，供默认品牌映射和测试使用 |
-| 参考纹理        | `public/atlas/images/`                                    | `paper.jpg`、`shadows.jpg`                 |
+| 参考纹理        | `public/atlas/images/`                                    | `paper.jpg`、`shadows.jpg` 源图及其 WebP 显示文件                 |
 | 参考字体        | `public/atlas/fonts/`                                     | PP Neue Montreal、Cenzo Flare 两份 WOFF2   |
-| 导入品牌 Poster | `public/atlas/posters/{figma,linear,duolingo,notion}.png` | 四份品牌图片，分别由 system 元数据引用     |
+| 导入品牌 Poster | `public/atlas/posters/{figma,linear,duolingo,notion}.webp` | 四份品牌图片，分别由 system 元数据引用     |
 
-[assets-manifest.json](assets-manifest.json) 记录前十份参考文件的当前公开路径、字节数、SHA-256 和旧路径。`previous_public_path` 是迁移来源记录；当前条目的 storage 均为 public。四份品牌 Poster 独立维护，不纳入该参考清单，也不进入规范 ZIP。
+[assets-manifest.json](assets-manifest.json) 记录前十份参考文件的当前公开路径、字节数、SHA-256 和旧路径。`previous_public_path` 是迁移来源记录；当前条目的 storage 均为 public。两份纹理 WebP 是构建生成的显示文件，不改变参考原图的哈希记录。四份品牌 Poster 独立维护，不纳入该参考清单，也不进入规范 ZIP。
 
 Rive / WASM、闲置纹理、备用素材归档和验证截图已移除。原笔记中的 16 张插画、云朵等源站材料不代表当前仓库库存。字体加载说明见 [SOURCES.md](../../src/fonts/SOURCES.md)，品牌图片维护见 [内容维护](../content-workflow.md)。
 

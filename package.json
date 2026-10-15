@@ -7,8 +7,8 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next dev --hostname 127.0.0.1",
-    "build": "node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next build && node scripts/finalize-export.mjs",
+    "dev": "node scripts/prepare-display-assets.mjs && node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next dev --hostname 127.0.0.1",
+    "build": "node scripts/prepare-display-assets.mjs && node scripts/prepare-atlas-css.mjs && tsx scripts/prepare-content.ts && next build && node scripts/finalize-export.mjs",
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts tests --max-warnings=0",
@@ -18,7 +18,8 @@
     "content:check": "tsx scripts/prepare-content.ts --check",
     "content:import": "tsx scripts/import-content.ts",
     "format": "prettier --write src scripts tests *.ts *.mjs *.json",
-    "atlas:css": "node scripts/prepare-atlas-css.mjs"
+    "atlas:css": "node scripts/prepare-atlas-css.mjs",
+    "assets:display": "node scripts/prepare-display-assets.mjs"
   },
   "dependencies": {
     "@fontsource/noto-serif-sc": "5.3.0",
@@ -52,6 +53,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.0",
     "prettier": "3.9.9",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "6.0.3",

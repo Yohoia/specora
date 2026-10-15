@@ -55,7 +55,14 @@ export const FlipHero = forwardRef<HTMLElement, PosterProps & { className?: stri
           style={{ backgroundColor: a.bg }}
           data-flip-id={`${a.slug}:poster`}
         >
-          <Image fill priority src={a.image} alt={a.name} className="object-cover z-1" />
+          <Image
+            fill
+            loading="eager"
+            fetchPriority="low"
+            src={a.image}
+            alt={a.name}
+            className="object-cover z-1"
+          />
         </div>
         <Frame
           className={clsx(

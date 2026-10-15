@@ -15,16 +15,19 @@ const manrope = localFont({
   ],
   variable: '--font-manrope',
   display: 'swap',
+  preload: false,
 });
 const inter = localFont({
   src: '../fonts/inter-regular.ttf',
   variable: '--font-inter',
   display: 'swap',
+  preload: false,
 });
 const geist = localFont({
   src: '../fonts/geist-regular.ttf',
   variable: '--font-geist',
   display: 'swap',
+  preload: false,
 });
 export const metadata: Metadata = {
   title: { default: 'specora · 品牌设计规范', template: '%s · specora' },
@@ -35,6 +38,22 @@ export const viewport: Viewport = { themeColor: '#51B37C' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" className={`${manrope.variable} ${inter.variable} ${geist.variable}`}>
+      <head>
+        <link
+          rel="preload"
+          href="/atlas/fonts/2e1e1644b1f0644d-s.p.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/atlas/fonts/580a34bc5af67998-s.p.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <InteractionProvider>
           <AtlasProvider systems={listSystems()}>{children}</AtlasProvider>

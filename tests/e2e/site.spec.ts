@@ -24,7 +24,7 @@ test('source entry, keyboard deck and animated navigation', async ({ page }) => 
   await expect(page.getByRole('link', { name: '探索品牌规范' })).toHaveCSS('opacity', '1');
   const brand = page.getByRole('link', { name: 'specora 规范库' });
   await expect(brand.locator('img')).toHaveCount(1);
-  await expect(brand.locator('img')).toHaveAttribute('src', '/brand/full.png');
+  await expect(brand.locator('img')).toHaveAttribute('src', '/brand/full.webp');
   await expect(page.getByRole('link', { name: 'About', exact: true })).toHaveCount(0);
   const navigation = await page
     .getByRole('link', { name: 'All brands', exact: true })

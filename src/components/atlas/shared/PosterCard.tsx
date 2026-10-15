@@ -149,7 +149,8 @@ export const PosterCard = forwardRef<
         >
           <Image
             fill
-            priority={l}
+            loading={l ? 'eager' : 'lazy'}
+            fetchPriority={l ? 'high' : 'low'}
             src={t.image}
             alt={t.name}
             className="object-cover gsap:image"

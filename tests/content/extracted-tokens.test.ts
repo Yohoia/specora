@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { buildSpecPreview, buildSpecExports } from '../../src/lib/spec-reference';
+import { buildSpecPreview, buildSpecExports } from '../../src/lib/spec/reference';
 
 const token = ($value: unknown, $type: string) => ({ $value, $type });
 const source = JSON.stringify({

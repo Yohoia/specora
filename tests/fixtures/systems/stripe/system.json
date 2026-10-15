@@ -1,0 +1,9 @@
+{
+  "slug": "stripe",
+  "brand_slug": "stripe",
+  "name": "Stripe",
+  "source_url": "https://stripe.com/",
+  "scope": "website",
+  "category": "商业服务",
+  "order": 2
+}

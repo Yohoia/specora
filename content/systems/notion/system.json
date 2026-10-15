@@ -1,0 +1,14 @@
+{
+  "slug": "notion",
+  "brand_slug": "notion",
+  "name": "Notion",
+  "source_url": "https://www.notion.com/",
+  "scope": "website",
+  "category": "效率工具",
+  "order": 3,
+  "artwork": {
+    "image": "/atlas/posters/notion.png",
+    "background": "#0785f6",
+    "foreground": "#ffffff"
+  }
+}

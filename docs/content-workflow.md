@@ -6,7 +6,7 @@
 
 ```text
 content/systems/
-└── linear-website/
+└── linear/
     ├── system.json
     ├── manifest.json
     ├── DESIGN.md
@@ -15,7 +15,7 @@ content/systems/
     └── theme.css
 ```
 
-网站当前包含 Figma、Linear、Duolingo 和 Notion，文件整理见 [Figma 文件整理](content/figma-website.md) 与 [新增网站整理](content/imported-websites.md)。六个旧演示品牌仅保存在 `tests/fixtures/systems/` 供测试使用。项目内原始提取归档已清理，桌面原件保留；活动品牌目录全部参与构建。
+网站当前包含 Figma、Linear、Duolingo 和 Notion，文件整理见 [Figma 文件整理](content/figma.md) 与 [新增网站整理](content/imported-websites.md)。六个旧演示品牌仅保存在 `tests/fixtures/systems/` 供测试使用。项目内原始提取归档已清理，桌面原件保留；活动品牌目录全部参与构建。
 
 ## 当前详情页需要哪些文件
 
@@ -29,7 +29,7 @@ content/systems/
 
 原始提取 JSON、独立预览 HTML 和其他非运行资料不纳入项目，已有项目内归档已清理，桌面原件保留。品牌 Poster 统一放在 `public/atlas/posters/<slug>.png`（其他图片格式使用相应扩展名），不放进品牌规范目录或下载包。
 
-`content/systems/.gitkeep` 仅用于保留空目录，内容扫描会忽略它。新增正式卡片时在该目录下创建品牌文件夹即可。
+新增正式卡片时在 `content/systems/` 下创建品牌文件夹，目录名与 `system.json.slug` 保持一致。品牌目录使用简称，如 `figma`、`linear`、`duolingo`、`notion`。内容目录不存在时按空列表处理，无需占位文件。
 
 `system.json` 保存品牌身份、来源、分类、排序及 Poster 引用。示例见 `architecture/examples/spec-bundle/system.json`。
 
@@ -48,7 +48,7 @@ content/systems/
 
 仅保留 `DESIGN.compact.md`，用于 Markdown 的 Compact / Extended 切换。Tokens、CSS 和 Tailwind 只维护完整文件，不保存或生成其他 Compact 文件，页面也不显示其详略切换。`tailwind.css` 存在时读取原文件；未提供时由 Tokens 生成完整 Tailwind 内容。
 
-品牌可通过 `system.json.artwork` 配置海报地址（如 `/atlas/posters/figma-website.png`）及海报颜色；构建会验证静态图片存在。未配置时沿用 `public/atlas/` 与 `src/lib/atlas/data/posters.ts` 的共享插画。纹理和转场配置仍由共享资源提供。
+品牌可通过 `system.json.artwork` 配置海报地址（如 `/atlas/posters/figma.png`）及海报颜色；构建会验证静态图片存在。未配置时沿用 `public/atlas/` 与 `src/lib/atlas/data/posters.ts` 的共享插画。纹理和转场配置仍由共享资源提供。
 
 ## 新增与更新
 

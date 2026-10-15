@@ -6,7 +6,7 @@ test('non-first home card keeps its own title throughout the transition', async 
   await page.goto('/');
   await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
   for (let index = 0; index < 3; index++) await page.keyboard.press('ArrowRight');
-  const aesop = page.locator('#walk-path a[href="/systems/aesop-website"][data-current="4"]');
+  const aesop = page.locator('#walk-path a[href="/systems/aesop"][data-current="4"]');
   await expect(aesop).not.toHaveClass(/pointer-events-none/);
   const names = await page.evaluate(async () => {
     const names: string[] = [];
@@ -27,7 +27,7 @@ test('non-first home card keeps its own title throughout the transition', async 
       requestAnimationFrame(sample);
       document
         .querySelector<HTMLElement>(
-          '#walk-path a[href="/systems/aesop-website"][data-current="4"]',
+          '#walk-path a[href="/systems/aesop"][data-current="4"]',
         )!
         .click();
     });
@@ -40,7 +40,7 @@ test('non-first home card keeps its own title throughout the transition', async 
   expect([...new Set(names)], 'all visible title frames match the clicked brand').toEqual([
     'Aesop',
   ]);
-  await expect(page).toHaveURL(/systems\/aesop-website/);
+  await expect(page).toHaveURL(/systems\/aesop/);
 });
 
 test('first home entrance hands the stamp to the deck without a jump', async ({
@@ -189,7 +189,7 @@ test('home poster image remains continuous while opening a detail', async ({ pag
   const lastVisibleBeforeRoute = handover.findLast((frame) => frame.route === '/' && frame.box)!;
   const firstVisibleDetail = handover.find((frame) => frame.route !== '/' && frame.box)!;
   expect(firstVisibleDetail.t - lastVisibleBeforeRoute.t).toBeLessThan(100);
-  await expect(page).toHaveURL(/systems\/linear-website/);
+  await expect(page).toHaveURL(/systems\/linear/);
 });
 
 test('home shows three complete stamps beside the brand introduction', async ({

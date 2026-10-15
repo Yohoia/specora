@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test.use({ video: 'retain-on-failure' });
 
 for (const [slug, steps] of [
-  ['linear-website', 0],
-  ['aesop-website', 3],
-  ['spotify-website', 5],
+  ['linear', 0],
+  ['aesop', 3],
+  ['spotify', 5],
 ] as const) {
   test(`${slug}: visible detail titles move continuously with the opening image`, async ({
     page,
@@ -123,7 +123,7 @@ for (const [slug, steps] of [
     const first = entering[0];
     const last = entering.at(-1)!;
     expect([...new Set(frames.map((frame) => frame.name.trim()))]).toEqual([
-      slug === 'linear-website' ? 'Linear' : slug === 'aesop-website' ? 'Aesop' : 'Spotify',
+      slug === 'linear' ? 'Linear' : slug === 'aesop' ? 'Aesop' : 'Spotify',
     ]);
     expect(
       Math.min(

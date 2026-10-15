@@ -1,6 +1,6 @@
 // Original illustration/motion pairs, with published Specora content.
-import type { Summary } from '@/lib/content-schema';
-import type { BrandPoster } from '../types';
+import type { Summary } from '@/lib/content/schema';
+import type { BrandPoster } from '@/lib/atlas/types';
 import originals from './posters';
 export function makeBrandPosters(systems: Summary[]): BrandPoster[] {
   return systems.map((system, index) => ({

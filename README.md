@@ -27,7 +27,7 @@
 - **守住公开边界**：每个品牌维护一份内容，只有清单中标记为公开的文件会进入下载包。
 
 > [!NOTE]
-> 网站当前使用桌面导入的 Figma、Linear、Duolingo 和 Notion 资料，文件对应关系见 [Figma 文件整理](docs/content/figma-website.md) 与 [新增网站整理](docs/content/imported-websites.md)。Linear、Notion、Stripe、Aesop、Vercel 与 Spotify 演示数据已移至 `tests/fixtures/systems/`，仅用于测试，不进入正常构建；不代表品牌官方资料或真实提取结果。
+> 网站当前使用桌面导入的 Figma、Linear、Duolingo 和 Notion 资料，文件对应关系见 [Figma 文件整理](docs/content/figma.md) 与 [新增网站整理](docs/content/imported-websites.md)。Linear、Notion、Stripe、Aesop、Vercel 与 Spotify 演示数据已移至 `tests/fixtures/systems/`，仅用于测试，不进入正常构建；不代表品牌官方资料或真实提取结果。
 
 ## 从规范包到静态网站
 
@@ -124,11 +124,11 @@ SITE_URL=https://你的域名
 | 路径                    | 职责                                           |
 | ----------------------- | ---------------------------------------------- |
 | `src/app/`              | 页面、路由、SEO 与全局样式                     |
-| `src/components/`       | TSX 规范正文、文件预览、复制与下载交互组件     |
+| `src/components/spec/`  | TSX 规范预览和文件工作区，CSS Module 相邻       |
 | `src/components/atlas/` | TSX 首页、发现图谱、详情动效与 App Router 转场 |
 | `src/lib/`              | TS 内容边界、清单校验与规范数据解析            |
 | `src/lib/atlas/`        | TS 品牌映射、动画工具、状态与共享类型          |
-| `src/hooks/`            | 多个界面共享的浏览器状态 Hook                  |
+| `src/hooks/`            | 浏览器状态及 Atlas 动画、事件、尺寸 Hook        |
 | `src/types/`            | 自定义浏览器事件与第三方模块的类型声明         |
 | `src/styles/atlas/`     | 原始视觉 CSS、作用域生成样式与项目覆盖样式     |
 | `scripts/`              | 内容整理、导入、校验与静态预览                 |

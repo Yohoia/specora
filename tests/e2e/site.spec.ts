@@ -1,13 +1,8 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-const system = JSON.parse(
-  fs.readFileSync('tests/fixtures/systems/linear-website/system.json', 'utf8'),
-);
+const system = JSON.parse(fs.readFileSync('tests/fixtures/systems/linear/system.json', 'utf8'));
 
-async function openDocument(
-  page: import('@playwright/test').Page,
-  route = '/systems/linear-website/',
-) {
+async function openDocument(page: import('@playwright/test').Page, route = '/systems/linear/') {
   await page.goto(route);
   await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 12000 });
   await page.locator('#brand-specification').scrollIntoViewIfNeeded();
@@ -55,7 +50,7 @@ test('featured poster opens, brand introduction returns and main action works', 
   await page.goto('/');
   await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
   await page.locator('#walk-path a[data-current="1"]').click();
-  await expect(page).toHaveURL(/systems\/linear-website/, { timeout: 12000 });
+  await expect(page).toHaveURL(/systems\/linear/, { timeout: 12000 });
   await expect(page.locator('figure h1')).toContainText('Linear');
   const source = page.locator('figure .gsap\\:text .reference-source-site');
   await expect(source).toHaveAttribute('href', system.source_url);
@@ -83,7 +78,7 @@ test('featured poster opens, brand introduction returns and main action works', 
   expect(errors).toEqual([]);
 });
 
-test('detail header scrolls away and document navigation returns to brands', async ({ page }) => {
+test('detail header scrolls away and its navigation returns to brands', async ({ page }) => {
   await openDocument(page);
   const header = page.locator('.reference-header');
   await expect(header).toHaveCSS('position', 'absolute');
@@ -93,7 +88,8 @@ test('detail header scrolls away and document navigation returns to brands', asy
       return box!.y + box!.height;
     })
     .toBeLessThan(0);
-  const navigation = page.getByRole('navigation', { name: '品牌导航' });
+  await header.scrollIntoViewIfNeeded();
+  const navigation = header.getByRole('navigation');
   await navigation.getByRole('link', { name: 'All brands', exact: true }).click();
   await expect(page).toHaveURL(/discover/, { timeout: 12000 });
   await expect(header).toHaveCSS('position', 'fixed');
@@ -158,7 +154,7 @@ test('search, source grid drag, detail and retained query', async ({ page }) => 
         second < viewport.height * 0.8,
     ),
   ).toBe(true);
-  await expect(page).toHaveURL(/systems\/linear-website\/?\?q=Linear/, { timeout: 12000 });
+  await expect(page).toHaveURL(/systems\/linear\/?\?q=Linear/, { timeout: 12000 });
   await expect(page.locator('figure h1')).toContainText('Linear');
   await page.getByRole('banner').getByRole('link', { name: 'All brands', exact: true }).click();
   await expect(page).toHaveURL(/discover/, { timeout: 12000 });
@@ -192,7 +188,7 @@ test('reference files offer Compact only for DESIGN.md and exact source download
   ]);
   expect(download.suggestedFilename()).toBe('theme.css');
   expect(fs.readFileSync((await download.path())!, 'utf8')).toBe(
-    fs.readFileSync(`tests/fixtures/systems/linear-website/theme.css`, 'utf8'),
+    fs.readFileSync(`tests/fixtures/systems/linear/theme.css`, 'utf8'),
   );
   await tabs.getByRole('tab', { name: 'Tailwind v4' }).click();
   await expect(reference.getByRole('tabpanel', { name: 'tailwind.css 文件内容' })).toContainText(
@@ -212,7 +208,7 @@ test('copy and generated download follow the selected file variant', async ({ pa
   await reference.getByRole('button', { name: 'Copy' }).click();
   await expect(page.getByRole('status')).toContainText('已复制文件内容');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    fs.readFileSync(`tests/fixtures/systems/linear-website/DESIGN.md`, 'utf8'),
+    fs.readFileSync(`tests/fixtures/systems/linear/DESIGN.md`, 'utf8'),
   );
   await reference.getByRole('button', { name: 'Compact' }).click();
   await reference.getByRole('button', { name: 'Copy' }).click();
@@ -228,6 +224,27 @@ test('copy and generated download follow the selected file variant', async ({ pa
   expect(fs.readFileSync((await download.path())!, 'utf8')).toContain('@theme {');
 });
 
+// Lenis must finish the current wheel movement before a native scrollIntoView jump.
+async function waitForScrollToSettle(page: import('@playwright/test').Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        let previous = window.scrollY;
+        let stableFrames = 0;
+        const started = performance.now();
+        function sample() {
+          const current = window.scrollY;
+          stableFrames = Math.abs(current - previous) < 0.1 ? stableFrames + 1 : 0;
+          previous = current;
+          if (stableFrames >= 8) resolve();
+          else if (performance.now() - started > 5000) reject(new Error('Scroll did not settle'));
+          else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }),
+  );
+}
+
 test('reference content scrolls through to the separate next-brand section', async ({ page }) => {
   await openDocument(page);
   const reference = page.locator('#brand-specification');
@@ -235,6 +252,7 @@ test('reference content scrolls through to the separate next-brand section', asy
   await expect(reference.locator('.related')).toHaveCount(0);
 
   await reference.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+  await waitForScrollToSettle(page);
   const before = await page.evaluate(() => window.scrollY);
   const pane =
     page.viewportSize()!.width < 1024
@@ -248,15 +266,30 @@ test('reference content scrolls through to the separate next-brand section', asy
   await page.mouse.wheel(0, 600);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 40);
 
+  await waitForScrollToSettle(page);
   await reference.evaluate((element) => element.scrollIntoView({ block: 'end' }));
+  await waitForScrollToSettle(page);
   const atEnd = await page.evaluate(() => window.scrollY);
   await page.mouse.wheel(0, 600);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(atEnd + 40);
-  await expect
-    .poll(() =>
-      page.locator('#next-poster').evaluate((element) => element.getBoundingClientRect().top),
-    )
-    .toBeLessThan(page.viewportSize()!.height - 50);
+  // Continue actual wheel input across the different responsive content heights.
+  const targetTop = page.viewportSize()!.height - 50;
+  await expect(async () => {
+    const top = await page
+      .locator('#next-poster')
+      .evaluate((element) => element.getBoundingClientRect().top);
+    if (top >= targetTop) {
+      await page.mouse.wheel(0, Math.max(600, top - targetTop + 100));
+      await waitForScrollToSettle(page);
+    }
+    await expect
+      .poll(
+        () =>
+          page.locator('#next-poster').evaluate((element) => element.getBoundingClientRect().top),
+        { timeout: 500 },
+      )
+      .toBeLessThan(targetTop);
+  }).toPass({ timeout: 12000, intervals: [100] });
 });
 
 test('routes, static posters and reduced motion have no browser errors or overflow', async ({
@@ -275,9 +308,9 @@ test('routes, static posters and reduced motion have no browser errors or overfl
   for (const route of [
     '/',
     '/discover/',
-    '/systems/linear-website/',
-    '/systems/notion-website/',
-    '/systems/spotify-website/',
+    '/systems/linear/',
+    '/systems/notion/',
+    '/systems/spotify/',
   ]) {
     await page.goto(route);
     await page.waitForTimeout(1100);
@@ -291,12 +324,12 @@ test('routes, static posters and reduced motion have no browser errors or overfl
 });
 
 test('serves brand source downloads and excludes private evidence', async ({ request }) => {
-  const response = await request.get('/downloads/linear-website/DESIGN.md');
+  const response = await request.get('/downloads/linear/DESIGN.md');
   expect(response.status()).toBe(200);
   expect(await response.text()).toBe(
-    fs.readFileSync('tests/fixtures/systems/linear-website/DESIGN.md', 'utf8'),
+    fs.readFileSync('tests/fixtures/systems/linear/DESIGN.md', 'utf8'),
   );
-  for (const url of ['/downloads/linear-website/evidence/notes.txt']) {
+  for (const url of ['/downloads/linear/evidence/notes.txt']) {
     expect((await request.get(url)).status()).toBe(404);
   }
 });

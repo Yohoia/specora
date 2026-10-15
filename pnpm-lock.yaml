@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@rive-app/canvas-lite': 2.18.0
-
 importers:
 
   .:

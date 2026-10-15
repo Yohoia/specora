@@ -1,7 +1,7 @@
 'use client';
 import type { PosterProps } from '@/lib/atlas/types';
 import { useRef } from 'react';
-import Link from '@/components/atlas/TransitionLink';
+import Link from '@/components/atlas/transitions/TransitionLink';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,11 +9,11 @@ import SplitText from 'gsap/SplitText';
 import { Flip } from 'gsap/Flip';
 import clsx from 'clsx';
 import { useLenis } from 'lenis/react';
-import { PosterCard } from '@/components/atlas/PosterCard';
-import { usePageTransition } from '@/components/atlas/PageTransition';
-import { CaveDivider } from '@/components/atlas/Dividers';
-import { FlipHero } from '@/components/atlas/FlipHero';
-import { SourceSiteLink } from '@/components/atlas/SourceSiteLink';
+import { PosterCard } from '@/components/atlas/shared/PosterCard';
+import { usePageTransition } from '@/components/atlas/transitions/PageTransition';
+import { CaveDivider } from '@/components/atlas/shared/Dividers';
+import { FlipHero } from '@/components/atlas/shared/FlipHero';
+import { SourceSiteLink } from '@/components/atlas/shared/SourceSiteLink';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP, Flip);
 

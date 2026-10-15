@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { validateBundle, CONTENT_ROOT, getSystemContent, safeFile } from '../src/lib/content';
-import { systemSchema } from '../src/lib/content-schema';
+import { validateBundle, CONTENT_ROOT, getSystemContent, safeFile } from '../src/lib/content/node';
+import { systemSchema } from '../src/lib/content/schema';
 
 const [source, ...flags] = process.argv.slice(2);
 if (!source || flags.some((flag) => flag !== '--replace'))

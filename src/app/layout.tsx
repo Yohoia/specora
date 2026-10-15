@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { InteractionProvider } from '@/components/interaction-provider';
-import { AtlasProvider } from '@/components/atlas/AtlasProvider';
-import { listSystems } from '@/lib/content';
+import { InteractionProvider } from '@/components/providers/InteractionProvider';
+import { AtlasProvider } from '@/components/atlas/shell/AtlasProvider';
+import { listSystems } from '@/lib/content/server';
 import '@fontsource/noto-serif-sc/400.css';
 import './globals.css';
 import '@/styles/atlas/generated.css';

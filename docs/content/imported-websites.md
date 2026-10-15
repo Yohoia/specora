@@ -4,9 +4,9 @@
 
 | 网站     | 规范目录                            | 独立 Poster                                 | 原始资料状态                   |
 | -------- | ----------------------------------- | ------------------------------------------- | ------------------------------ |
-| Linear   | `content/systems/linear-website/`   | `public/atlas/posters/linear-website.png`   | 桌面原件保留，项目内归档已清理 |
-| Duolingo | `content/systems/duolingo-website/` | `public/atlas/posters/duolingo-website.png` | 桌面原件保留，项目内归档已清理 |
-| Notion   | `content/systems/notion-website/`   | `public/atlas/posters/notion-website.png`   | 桌面原件保留，项目内归档已清理 |
+| Linear   | `content/systems/linear/`   | `public/atlas/posters/linear.png`   | 桌面原件保留，项目内归档已清理 |
+| Duolingo | `content/systems/duolingo/` | `public/atlas/posters/duolingo.png` | 桌面原件保留，项目内归档已清理 |
+| Notion   | `content/systems/notion/`   | `public/atlas/posters/notion.png`   | 桌面原件保留，项目内归档已清理 |
 
 品牌目录中的对应关系：
 
@@ -24,4 +24,4 @@
 
 只保留 `DESIGN.compact.md` 作为精简文件；多余的 Tokens、CSS 和 Tailwind Compact 文件不纳入项目，桌面原件保留，不进入规范目录、下载或 ZIP。页面仅在 DESIGN.md 下提供 Compact / Extended 切换，其他格式读取单一完整源文件，不生成 Compact 内容。Poster 通过 `/atlas/posters/<slug>.png` 引用，不属于规范包。
 
-详情地址分别为 `/systems/linear-website/`、`/systems/duolingo-website/`、`/systems/notion-website/`。
+详情地址分别为 `/systems/linear/`、`/systems/duolingo/`、`/systems/notion/`。

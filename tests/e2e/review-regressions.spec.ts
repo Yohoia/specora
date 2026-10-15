@@ -15,7 +15,7 @@ test('short home drag releases the current card for navigation', async ({ page }
   await page.mouse.up();
   await expect(page.locator('#walk-path')).toHaveCSS('pointer-events', 'auto');
   await card.click();
-  await expect(page).toHaveURL(/systems\/linear-website/);
+  await expect(page).toHaveURL(/systems\/linear/);
 });
 
 test('browser Back and Forward retain the selected home brand', async ({ page }) => {
@@ -27,19 +27,19 @@ test('browser Back and Forward retain the selected home brand', async ({ page })
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(200);
   }
-  const selected = page.locator('#walk-path > a[href="/systems/aesop-website"]');
+  const selected = page.locator('#walk-path > a[href="/systems/aesop"]');
   await expect(selected).not.toHaveClass(/pointer-events-none/);
   await selected.click();
-  await expect(page).toHaveURL(/systems\/aesop-website/);
+  await expect(page).toHaveURL(/systems\/aesop/);
   await page.goBack();
   await expect(page).toHaveURL('http://127.0.0.1:4173/');
   await expect(selected).not.toHaveClass(/pointer-events-none/);
   await page.goForward();
-  await expect(page).toHaveURL(/systems\/aesop-website/);
+  await expect(page).toHaveURL(/systems\/aesop/);
   await page.goBack();
   await expect(selected).not.toHaveClass(/pointer-events-none/);
   await selected.click();
-  await expect(page).toHaveURL(/systems\/aesop-website/);
+  await expect(page).toHaveURL(/systems\/aesop/);
   expect(errors).toEqual([]);
 });
 
@@ -62,7 +62,7 @@ for (const cancel of ['blur', 'touchcancel'] as const) {
     }, cancel);
     await expect(page.locator('#walk-path')).toHaveCSS('pointer-events', 'auto');
     await page.locator('#walk-path > a[data-current="1"]').click();
-    await expect(page).toHaveURL(/systems\/linear-website/);
+    await expect(page).toHaveURL(/systems\/linear/);
   });
 }
 
@@ -72,11 +72,14 @@ test('copied primary stylesheet preserves source bytes and recreates the sample'
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/systems/linear-website/');
+  await page.goto('/systems/linear/');
   await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 12000 });
-  await page.getByRole('button', { name: '主按钮', exact: true }).click();
+  const reference = page.locator('#brand-specification');
+  await reference.getByRole('tab', { name: 'CSS Variables', exact: true }).click();
+  await reference.getByRole('button', { name: 'Copy', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('已复制文件内容');
   const css = await page.evaluate(() => navigator.clipboard.readText());
-  expect(css).toBe(fs.readFileSync(`tests/fixtures/systems/linear-website/theme.css`, 'utf8'));
+  expect(css).toBe(fs.readFileSync(`tests/fixtures/systems/linear/theme.css`, 'utf8'));
   const independent = await context.newPage();
   try {
     await independent.setContent('<button class="button-primary">Example</button>');

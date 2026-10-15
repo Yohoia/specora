@@ -1,6 +1,6 @@
-import { listMetadata, getSystemContent } from '@/lib/content';
-import { SpecPage } from '@/components/spec-page';
-import BrandDetail from '@/components/atlas/BrandDetail';
+import { listMetadata, getSystemContent } from '@/lib/content/server';
+import { SpecPage } from '@/components/spec/SpecPage';
+import BrandDetail from '@/components/atlas/detail/BrandDetail';
 import { notFound } from 'next/navigation';
 export const dynamicParams = false;
 export function generateStaticParams() {

@@ -1,0 +1,9 @@
+{
+  "slug": "spotify",
+  "brand_slug": "spotify",
+  "name": "Spotify",
+  "source_url": "https://spotify.com/",
+  "scope": "website",
+  "category": "生活方式",
+  "order": 5
+}

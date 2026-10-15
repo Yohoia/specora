@@ -1,4 +1,4 @@
-import type { Summary } from '@/lib/content-schema';
+import type { Summary } from '@/lib/content/schema';
 import type gsap from 'gsap';
 
 /** Local illustration and motion data, kept separate from published content. */

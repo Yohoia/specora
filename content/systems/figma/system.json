@@ -1,0 +1,14 @@
+{
+  "slug": "figma",
+  "brand_slug": "figma",
+  "name": "Figma",
+  "source_url": "https://www.figma.com/",
+  "scope": "website",
+  "category": "设计工具",
+  "order": 0,
+  "artwork": {
+    "image": "/atlas/posters/figma.png",
+    "background": "#2998f4",
+    "foreground": "#ffffff"
+  }
+}

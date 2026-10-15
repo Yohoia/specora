@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { listMetadata, getSystemContent } from '@/lib/content';
+import { listMetadata, getSystemContent } from '@/lib/content/server';
 export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!process.env.SITE_URL) return [];

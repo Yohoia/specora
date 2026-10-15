@@ -1,9 +1,9 @@
 import { FIXTURE_CONTENT_ROOT } from '../fixtures/content-root';
 import { expect, it } from 'vitest';
-import { getSystemContent } from '../../src/lib/content';
-import { buildSpecExports, buildSpecPreview } from '../../src/lib/spec-reference';
+import { getSystemContent } from '../../src/lib/content/node';
+import { buildSpecExports, buildSpecPreview } from '../../src/lib/spec/reference';
 
-const content = getSystemContent('linear-website', FIXTURE_CONTENT_ROOT);
+const content = getSystemContent('linear', FIXTURE_CONTENT_ROOT);
 const markdown = content.markdown;
 const css = content.artifacts.find((file) => file.path === 'theme.css')!.content!;
 const tokens = content.artifacts.find((file) => file.path === 'tokens.json')!.content!;

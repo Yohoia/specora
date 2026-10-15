@@ -29,7 +29,7 @@
 
 首版维护内容文件与静态网站，省去 PostgreSQL、Drizzle、Better Auth、上传后台和导入任务服务。OSS / CDN 留作大型附件与访问规模增长后的扩展。
 
-应用源码统一为严格 TypeScript：界面组件使用 `.tsx`，工具、状态和数据使用 `.ts`，`allowJs: false`。邮票视觉组件位于 `src/components/atlas/`，对应工具与类型位于 `src/lib/atlas/`；规范组件与构建端内容模块保持现有职责。视觉样式位于 `src/styles/atlas/`，公开视觉资源位于 `public/atlas/`，跨界面 Hook 位于 `src/hooks/`。`reference` 名称仅保留在来源文档与闲置资源归档中。原生 Node 脚本及工具配置保留 `.mjs`。
+应用源码统一为严格 TypeScript：界面组件使用 `.tsx`，工具、状态和数据使用 `.ts`，`allowJs: false`。邮票视觉组件位于 `src/components/atlas/`，对应工具与类型位于 `src/lib/atlas/`；规范组件位于 `src/components/spec/`，内容读取分为 `src/lib/content/server.ts`（Next 服务端入口）、`node.ts`（脚本与测试实现）和 `schema.ts`（共享校验与类型）。视觉样式位于 `src/styles/atlas/`，公开视觉资源位于 `public/atlas/`，跨界面 Hook 位于 `src/hooks/`。`reference` 目录仅保存来源文档。原生 Node 脚本及工具配置保留 `.mjs`。
 
 GSAP 负责原有复杂视觉动画，Motion 负责规范界面的交互反馈。两者通过包管理器安装并锁定版本；迁移不更换动画引擎。Motion 通过 `MotionConfig` / `useReducedMotion` 响应减少动态效果偏好；邮票运行环境沿用 GSAP 全局时间缩放策略。Lenis、Zustand 都有实际运行用途。
 

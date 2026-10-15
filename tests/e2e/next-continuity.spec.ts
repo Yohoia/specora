@@ -6,12 +6,12 @@ for (const delay of [0, 700]) {
   test(`next card has no flash at handover (${delay}ms route delay)`, async ({
     page,
   }, testInfo) => {
-    await page.goto('/systems/aesop-website/');
+    await page.goto('/systems/aesop/');
     await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 20000 });
     await page.locator('#next-poster').scrollIntoViewIfNeeded();
     await page.waitForTimeout(1200);
     if (delay)
-      await page.route(/\/systems\/vercel-website/, async (route) => {
+      await page.route(/\/systems\/vercel/, async (route) => {
         await new Promise((resolve) => setTimeout(resolve, delay));
         await route.continue();
       });
@@ -86,7 +86,7 @@ for (const delay of [0, 700]) {
       contentType: 'application/json',
     });
     const before = frames.filter((f) => f.layer === 'transition').at(-1)!;
-    const after = frames.find((f) => f.route.includes('vercel-website'))!;
+    const after = frames.find((f) => f.route.includes('vercel'))!;
     expect(before).toBeTruthy();
     expect(after).toBeTruthy();
     expect(before.boxes).toHaveLength(3);

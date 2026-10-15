@@ -7,12 +7,12 @@ import { Flip } from 'gsap/Flip';
 import SplitText from 'gsap/SplitText';
 import clsx from 'clsx';
 import { usePreviousPath } from '@/lib/atlas/store';
-import { useCursor } from '@/components/atlas/CursorProvider';
-import { FlipIndex } from '@/components/atlas/FlipIndex';
-import { Shadow } from '@/components/atlas/Shadow';
-import { Stamp } from '@/components/atlas/Stamp';
-import { Frame } from '@/components/atlas/Frame';
-import { HeroMountains } from '@/components/atlas/HeroMountains';
+import { useCursor } from '@/components/atlas/shell/CursorProvider';
+import { FlipIndex } from '@/components/atlas/shared/FlipIndex';
+import { Shadow } from '@/components/atlas/shared/Shadow';
+import { Stamp } from '@/components/atlas/shared/Stamp';
+import { Frame } from '@/components/atlas/shared/Frame';
+import { HeroMountains } from '@/components/atlas/shared/HeroMountains';
 
 gsap.registerPlugin(Flip, SplitText);
 

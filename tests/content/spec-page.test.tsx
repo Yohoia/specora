@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
-import { getSystemContent } from '../../src/lib/content';
-import { SpecPage } from '../../src/components/spec-page';
+import { getSystemContent } from '../../src/lib/content/server';
+import { SpecPage } from '../../src/components/spec/SpecPage';
 
 it('renders the brand overview and the reference sections in order', async () => {
-  const content = getSystemContent('linear-website');
-  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
+  const content = getSystemContent('linear');
+  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear' }));
   const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) =>
     match[1].replaceAll('&amp;', '&'),
   );
@@ -21,7 +21,7 @@ it('renders the brand overview and the reference sections in order', async () =>
 });
 
 it('renders four file formats and no previous or next links inside the specification', async () => {
-  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
+  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear' }));
 
   for (const label of ['DESIGN.md', 'Tailwind v4', 'CSS Variables', 'Design Tokens']) {
     expect(html).toContain(label);
@@ -35,19 +35,19 @@ it('renders four file formats and no previous or next links inside the specifica
 });
 
 it('links source exports directly under the brand download directory', async () => {
-  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear-website' }));
+  const html = renderToStaticMarkup(await SpecPage({ slug: 'linear' }));
   // Source URLs are passed to the client workspace; assert them at the boundary.
-  const content = getSystemContent('linear-website');
+  const content = getSystemContent('linear');
   expect(content.artifacts.map((file) => file.url)).toEqual([
-    '/downloads/linear-website/DESIGN.md',
-    '/downloads/linear-website/theme.css',
-    '/downloads/linear-website/tokens.json',
+    '/downloads/linear/DESIGN.md',
+    '/downloads/linear/theme.css',
+    '/downloads/linear/tokens.json',
   ]);
   expect(html).toContain('#5E6AD2');
 });
 
-vi.mock('../../src/lib/content', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../src/lib/content')>();
+vi.mock('../../src/lib/content/server', async () => {
+  const actual = await import('../../src/lib/content/node');
   const { FIXTURE_CONTENT_ROOT } = await import('../fixtures/content-root');
   return {
     ...actual,

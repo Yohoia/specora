@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { it, expect, afterEach } from 'vitest';
-import { listMetadata, getSystemContent } from '../../src/lib/content';
+import { listMetadata, getSystemContent } from '../../src/lib/content/node';
 const directories: string[] = [];
 afterEach(() =>
   directories

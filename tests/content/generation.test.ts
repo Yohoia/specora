@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { afterEach, expect, it } from 'vitest';
-import { checksum, validateBundle, listSystems } from '../../src/lib/content';
+import { checksum, validateBundle, listSystems } from '../../src/lib/content/node';
 
 const workspaces: string[] = [];
 afterEach(() =>
@@ -20,14 +20,10 @@ it.each([
 ])('rejects the reserved artifact %s consistently before changing exports', (filename) => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-generation-'));
   workspaces.push(cwd);
-  fs.cpSync(
-    'tests/fixtures/systems/linear-website',
-    path.join(cwd, 'content/systems/linear-website'),
-    {
-      recursive: true,
-    },
-  );
-  const directory = path.join(cwd, 'content/systems/linear-website');
+  fs.cpSync('tests/fixtures/systems/linear', path.join(cwd, 'content/systems/linear'), {
+    recursive: true,
+  });
+  const directory = path.join(cwd, 'content/systems/linear');
   const bytes = Buffer.from('Public attachment\n');
   if (!filename.startsWith('system.json/')) {
     fs.mkdirSync(path.dirname(path.join(directory, filename)), { recursive: true });
@@ -64,14 +60,12 @@ it.each([
   }
 });
 
-it('builds an empty download directory and removes stale cards when content is cleared', () => {
+it('builds empty downloads and removes stale cards when the content directory is absent', () => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'specora-empty-content-'));
   workspaces.push(cwd);
   const root = path.join(cwd, 'content/systems');
-  fs.mkdirSync(root, { recursive: true });
-  fs.writeFileSync(path.join(root, '.gitkeep'), '');
-  fs.mkdirSync(path.join(cwd, 'public/downloads/linear-website'), { recursive: true });
-  fs.writeFileSync(path.join(cwd, 'public/downloads/linear-website/DESIGN.md'), 'stale');
+  fs.mkdirSync(path.join(cwd, 'public/downloads/linear'), { recursive: true });
+  fs.writeFileSync(path.join(cwd, 'public/downloads/linear/DESIGN.md'), 'stale');
   expect(listSystems(root)).toEqual([]);
   const result = spawnSync(
     process.execPath,

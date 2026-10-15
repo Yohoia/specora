@@ -17,8 +17,8 @@ try {
     fs.copyFileSync(file, path.join(workspace, file));
   fs.cpSync('src', path.join(workspace, 'src'), { recursive: true });
   fs.cpSync(
-    'tests/fixtures/systems/linear-website',
-    path.join(workspace, 'content/systems/linear-website'),
+    'tests/fixtures/systems/linear',
+    path.join(workspace, 'content/systems/linear'),
     {
       recursive: true,
     },
@@ -73,7 +73,7 @@ try {
       if (message.type() === 'error') errors.push(message.text().split('\n')[0]);
     });
     await page.emulateMedia({ reducedMotion });
-    await page.goto(`${origin}/systems/linear-website/`);
+    await page.goto(`${origin}/systems/linear/`);
     await page.locator('#poster-enter').waitFor({ state: 'hidden', timeout: 20000 });
     assert.equal(
       await page.locator('#next-poster').count(),

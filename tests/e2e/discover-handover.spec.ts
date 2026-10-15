@@ -95,7 +95,7 @@ test('discover handoff keeps poster, title and stamp lettering continuous', asyn
     body: JSON.stringify(frames),
     contentType: 'application/json',
   });
-  await expect(page).toHaveURL(/systems\/linear-website\/?\?q=Linear/);
+  await expect(page).toHaveURL(/systems\/linear\/?\?q=Linear/);
   const transition = frames.filter((frame) => frame.layer === 'transition');
   const handoff = frames.filter((frame) => frame.layer === 'handoff');
   const before = transition.findLast((frame) => frame.image.length === 4)!;

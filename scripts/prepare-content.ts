@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { zipSync } from 'fflate';
-import { listSystems, getSystemContent, safeFile, publicManifest } from '../src/lib/content';
+import { listSystems, getSystemContent, safeFile, publicManifest } from '../src/lib/content/node';
 export function prepareContent(check = false) {
   const index = listSystems();
   // All source validation completes before touching generated files.

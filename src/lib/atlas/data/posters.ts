@@ -1,5 +1,5 @@
 // Shared fallback poster artwork and motion colors.
-import type { PosterArtwork } from '../types';
+import type { PosterArtwork } from '@/lib/atlas/types';
 
 const artwork: PosterArtwork[] = [
   {

@@ -26,7 +26,7 @@
 | `src/app/`                 | 唯一路由入口、服务端内容组合与 metadata                 |
 | `src/components/atlas/`    | 邮票视觉、首页、发现页、详情动效与转场，全部 TSX        |
 | `src/components/` 其他模块 | 规范正文、预览、文件切换、复制与下载                    |
-| `src/lib/atlas/`           | 动画 hooks、debounce、状态、品牌映射及共享类型，全部 TS |
+| `src/lib/atlas/`           | debounce、状态、品牌映射及共享类型，全部 TS |
 | `src/types/`               | 自定义 DOM 事件与 normalize-wheel 的准确类型声明        |
 | `src/styles/atlas/`        | 原始 CSS、作用域编译结果和接入样式                      |
 | `public/atlas/`            | 本地图像、字体、Rive 和 WASM                            |
@@ -70,3 +70,7 @@ Next.js 约束按实际安装版本核对：`node_modules/next/dist/docs/01-app/
 共享 `useLocationSearch` 移入 `src/hooks/use-location-search.ts`。删除 `public/images/` 的两份重复纹理和空的 `src/app/about/`；7 个无运行时引用的资源移入 `docs/reference/archive/`，不再导出到网站。资源清单保留全部 44 个资源的字节数和 SHA-256，区分当前公开路径与仓库归档路径。源码和公开资源不再使用 `reference` 目录；来源文档与历史截图继续保存在 `docs/reference/`。
 
 目录收尾验收：类型检查、零警告 lint、14 项单元测试、内容校验、生产构建和全部 36 项桌面 / 手机回归通过。资源哈希保持一致，旧公开路径与归档文件均未进入静态成品；生成 CSS 仅修改说明和字体路径。详细目录及融合边界见 `../architecture/project-structure.md`。
+
+## 2026-10-15 结构调整
+
+组件按页面及共享职责归入 Atlas 子目录，规范组件集中在 `src/components/spec/`；普通组件文件统一 PascalCase。动画 Hook 现位于 `src/hooks/atlas/`，内容模块分为 `src/lib/content/node.ts`、`server.ts` 和 `schema.ts`。当前目录约定见 [项目目录与维护约定](../architecture/project-structure.md)，上文迁移步骤保留为历史记录。

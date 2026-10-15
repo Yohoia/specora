@@ -1,0 +1,14 @@
+{
+  "slug": "linear",
+  "brand_slug": "linear",
+  "name": "Linear",
+  "source_url": "https://linear.app/",
+  "scope": "website",
+  "category": "效率工具",
+  "order": 1,
+  "artwork": {
+    "image": "/atlas/posters/linear.png",
+    "background": "#08090a",
+    "foreground": "#ffffff"
+  }
+}

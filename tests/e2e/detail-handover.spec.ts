@@ -9,7 +9,7 @@ for (const entry of ['home', 'next'] as const) {
       await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
       for (let index = 0; index < 3; index++) await page.keyboard.press('ArrowRight');
     } else {
-      await page.goto('/systems/aesop-website/');
+      await page.goto('/systems/aesop/');
       await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 20000 });
       await page.locator('#next-poster').scrollIntoViewIfNeeded();
       await page.waitForTimeout(1200);
@@ -83,7 +83,7 @@ for (const entry of ['home', 'next'] as const) {
     expect(detail.length).toBeGreaterThan(100);
     expect(detail.every((frame) => !frame.intro)).toBe(true);
     const last = detail.at(-1)!;
-    expect(last.route).toMatch(entry === 'home' ? /aesop-website/ : /vercel-website/);
+    expect(last.route).toMatch(entry === 'home' ? /aesop/ : /vercel/);
     expect(
       detail.every((frame) => frame.chars.length === last.chars.length),
       'no second split/render after the title is visible',

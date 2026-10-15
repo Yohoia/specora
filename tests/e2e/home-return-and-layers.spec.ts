@@ -54,7 +54,7 @@ test('first home entrance keeps brand lettering in the same background layer', a
       const sample = () => {
         const entry = document.querySelector('#home-enter');
         const titles = document.querySelectorAll<HTMLElement>(
-          '[data-flip-id="linear-website:name1"], [data-flip-id="linear-website:name2"]',
+          '[data-flip-id="linear:name1"], [data-flip-id="linear:name2"]',
         );
         for (const title of titles) {
           if (!title.closest('.reference-home-titles')) continue;

@@ -5,7 +5,7 @@ test('next card starts expanding from its visible position before the page botto
 }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/systems/aesop-website/');
+  await page.goto('/systems/aesop/');
   await expect(page.locator('#poster-enter')).toHaveCSS('display', 'none', { timeout: 20000 });
   await page.locator('#next-poster').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1200);
@@ -75,7 +75,7 @@ test('next card starts expanding from its visible position before the page botto
       Math.abs(first.image[dimension] / before.image[dimension] - 1),
       'first Flip frame preserves visible size',
     ).toBeLessThan(0.02);
-  await expect(page).toHaveURL(/systems\/vercel-website/, { timeout: 15000 });
+  await expect(page).toHaveURL(/systems\/vercel/, { timeout: 15000 });
   expect(errors).toEqual([]);
 });
 

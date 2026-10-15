@@ -23,7 +23,7 @@ stages:
             name: 安装依赖并构建
             with:
               versionType: custom
-              customNodeVersion: "24.21.0"
+              customNodeVersion: "24.19.0"
               run: |
                 set -e
                 npm install -g pnpm@11.25.0

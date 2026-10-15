@@ -6,7 +6,7 @@
 
 1. GitHub Actions 将 GitHub 仓库 mirror 到 Codeup。
 2. Codeup `main` 分支 push 触发 Flow。
-3. Flow 使用 Node.js 24.21.0 与 pnpm 11.25.0 构建 `out/`。
+3. Flow 使用 Node.js 24.19.0 与 pnpm 11.25.0 构建 `out/`。
 4. Flow 把 `site.tgz` 与服务器部署脚本打包为一个 release tgz。
 5. VMDeploy 下载制品到 ECS，执行原子切换。
 

@@ -26,9 +26,7 @@ test('non-first home card keeps its own title throughout the transition', async 
       }
       requestAnimationFrame(sample);
       document
-        .querySelector<HTMLElement>(
-          '#walk-path a[href="/systems/aesop"][data-current="4"]',
-        )!
+        .querySelector<HTMLElement>('#walk-path a[href="/systems/aesop"][data-current="4"]')!
         .click();
     });
   });
@@ -120,6 +118,7 @@ test('home poster image remains continuous while opening a detail', async ({ pag
   await page.goto('/');
   await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
   const current = page.locator('#walk-path a[data-current="1"]');
+  const destination = (await current.getAttribute('href'))!.replace(/\/$/, '');
   await current.hover();
   const source = await current.locator('.gsap\\:poster\\/source img').boundingBox();
   const frames = await page.evaluate(async () => {
@@ -189,7 +188,7 @@ test('home poster image remains continuous while opening a detail', async ({ pag
   const lastVisibleBeforeRoute = handover.findLast((frame) => frame.route === '/' && frame.box)!;
   const firstVisibleDetail = handover.find((frame) => frame.route !== '/' && frame.box)!;
   expect(firstVisibleDetail.t - lastVisibleBeforeRoute.t).toBeLessThan(100);
-  await expect(page).toHaveURL(/systems\/linear/);
+  await expect.poll(() => new URL(page.url()).pathname.replace(/\/$/, '')).toBe(destination);
 });
 
 test('home shows three complete stamps beside the brand introduction', async ({

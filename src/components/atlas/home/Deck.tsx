@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect, useMemo, Fragment } from 'react';
 import dynamic from 'next/dynamic';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import clsx from 'clsx';
 import normalizeWheel from 'normalize-wheel';
 import { useGsapTicker } from '@/hooks/atlas/use-gsap-ticker';
@@ -17,6 +18,8 @@ import { ThemeColor } from './ThemeColor';
 import { BackgroundBlender } from './BackgroundBlender';
 import { Slide } from './Slide';
 import { TitleTrack } from './TitleTrack';
+
+gsap.registerPlugin(useGSAP);
 
 // Extracted from HomePage.tsx; preserve the existing animation selectors and timing.
 
@@ -38,6 +41,9 @@ export function Deck(e: ItemsProps) {
   const S = useRef(0);
   const O = useRef(false);
   const { previousPath: F } = usePreviousPath();
+  const fromDiscover = F?.replace(/\/$/, '') === '/discover';
+  const entering = useRef(!F || fromDiscover);
+  const lastDrawnPosition = useRef<number | null>(null);
   const { width: C } = useViewportSize();
   const { setCursor: M } = useCursor();
   const E = useMemo(() => {
@@ -46,6 +52,7 @@ export function Deck(e: ItemsProps) {
   }, [F, t]);
 
   function Q(e: MouseEvent | TouchEvent) {
+    if (entering.current || o) return;
     O.current = true;
     d.current!.style.cursor = 'grabbing';
     b.current = j.current;
@@ -100,7 +107,7 @@ export function Deck(e: ItemsProps) {
   }
 
   function V(e: number) {
-    if (o) return null;
+    if (entering.current || o) return null;
     if (!r) {
       M({ indications: [] });
       i(true);
@@ -138,8 +145,20 @@ export function Deck(e: ItemsProps) {
   }
 
   function W() {
-    x.current = h.current[0]!.getWidth()!;
+    const width = h.current[0]!.getWidth()!;
+    if (x.current) {
+      // A selection is an index, not a pixel offset from the previous viewport.
+      // Rebase the artwork and title together when the layout changes.
+      j.current = R.current = width * n;
+      f.current?.set(n);
+    }
+    x.current = width;
+    lastDrawnPosition.current = null;
   }
+
+  useEvent('menu-enter', () => {
+    entering.current = false;
+  });
 
   useEvent(
     'wheel',
@@ -180,10 +199,48 @@ export function Deck(e: ItemsProps) {
   useEvent('touchcancel', cancelDrag);
   useEvent('blur', cancelDrag);
   useEvent('resize', W);
-  useEffect(W, []);
+  useEffect(() => {
+    x.current = h.current[0]!.getWidth()!;
+  }, []);
+
+  useGSAP(
+    () => {
+      if (!fromDiscover) return;
+      M({ indications: ['Drag'] });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        entering.current = false;
+        return;
+      }
+      entering.current = true;
+      gsap.set(g.current, { pointerEvents: 'none' });
+      // Animate artwork inside each slide; the carousel owns the slide geometry,
+      // and the fixed Flip layers must not acquire a transformed ancestor.
+      gsap
+        .timeline({
+          defaults: { ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+          onComplete: () => {
+            entering.current = false;
+            gsap.set(g.current, { clearProps: 'pointerEvents' });
+            h.current[0]?.drawTrack(1);
+          },
+        })
+        .from(
+          [0, 1, 2].map((index) => `[data-current='${index}'].gsap\\:slide .gsap\\:cover`),
+          { autoAlpha: 0, y: 32, duration: 0.9, stagger: 0.07 },
+          0,
+        )
+        .from(
+          '.reference-home-titles .gsap\\:title\\/source',
+          { autoAlpha: 0, y: 22, duration: 0.95 },
+          0.08,
+        )
+        .from('.gsap\\:track', { autoAlpha: 0, duration: 0.9 }, 0.12);
+    },
+    { scope: d },
+  );
 
   useEffect(() => {
-    if (!F || (M({ indications: ['Drag'] }), -1 === E)) return;
+    if (!F || fromDiscover || (M({ indications: ['Drag'] }), -1 === E)) return;
     const e = -1 * E;
     m.current!.set(e);
     f.current!.set(e);
@@ -221,6 +278,11 @@ export function Deck(e: ItemsProps) {
     if (!g.current || o) return;
 
     j.current = lerp(j.current, R.current, 0.06 * n * ((C ?? 0) > 1024 ? 0.08 : 0.1));
+    if (Math.abs(j.current - R.current) < 0.01) j.current = R.current;
+    // Idle cards must not overwrite the entrance's opacity every frame, or
+    // repeatedly allocate GSAP setters while the fullscreen layer is moving.
+    if (lastDrawnPosition.current === j.current) return;
+    lastDrawnPosition.current = j.current;
     const a = gsap.utils.unitize((e: number) => Math.round(e % (x.current * t.length)).toFixed(2));
     gsap.set(g.current, { x: j.current, modifiers: { x: a } });
     h.current.forEach((e, t) => {

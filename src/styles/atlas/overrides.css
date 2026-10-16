@@ -256,57 +256,6 @@ a.reference-source-site:focus-visible {
   opacity: 0.35;
   mix-blend-mode: multiply;
 }
-.reference-search {
-  position: fixed;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: min(500px, calc(100% - 40px));
-  padding: 13px 20px;
-  border: 1px solid #f2eede80;
-  border-radius: 2px;
-  color: #f2eede;
-  background: #216744d9;
-  backdrop-filter: blur(16px);
-  font-size: 13px;
-  font-weight: 400;
-  text-transform: none;
-}
-.reference-search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-.reference-search input::placeholder {
-  color: #f2eedeb3;
-}
-.reference-search output {
-  white-space: nowrap;
-  font-size: 11px;
-}
-.reference-search button {
-  padding: 0 6px;
-  font-size: 22px;
-}
-.reference-brand-caption {
-  position: absolute;
-  bottom: -30px;
-  left: 8px;
-  right: 8px;
-  text-align: center;
-  color: #f2eede;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  pointer-events: none;
-}
 .reference-sr-only {
   position: absolute;
   width: 1px;
@@ -636,14 +585,6 @@ a.reference-source-site:focus-visible {
   }
 }
 @media (max-width: 600px) {
-  .reference-search {
-    bottom: 18px;
-    gap: 8px;
-    padding: 12px 14px;
-  }
-  .reference-search output {
-    font-size: 10px;
-  }
   .lessinia-site .specora-content {
     padding: 0 0 48px;
   }

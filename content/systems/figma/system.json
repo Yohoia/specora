@@ -10,5 +10,6 @@
     "image": "/atlas/posters/figma.webp",
     "background": "#2998f4",
     "foreground": "#ffffff"
-  }
+  },
+  "logo": "/atlas/logos/figma.svg"
 }

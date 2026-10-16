@@ -10,5 +10,6 @@
     "image": "/atlas/posters/duolingo.webp",
     "background": "#58cc02",
     "foreground": "#ffffff"
-  }
+  },
+  "logo": "/atlas/logos/duolingo.webp"
 }

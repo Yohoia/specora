@@ -6,13 +6,8 @@ test('direct empty search reveals the navigation and can return to all brands', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/discover/?q=no-such-brand');
   await expect(page.getByRole('heading', { name: '没有找到相关规范' })).toBeVisible();
-  const header = page.locator('.reference-header');
-  const logo = header.getByRole('link', { name: 'specora 规范库' });
-  await expect(logo).toBeInViewport();
-  await expect
-    .poll(() => logo.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m42))
-    .toBe(0);
-  await expect(header.getByRole('link', { name: 'All brands', exact: true })).toBeInViewport();
+  await expect(page.locator('.reference-header')).toBeHidden();
+  await expect(page.getByRole('link', { name: '返回首页', exact: true })).toBeInViewport();
   await page.getByRole('button', { name: '清除搜索' }).first().click();
   await expect(page.locator('output')).toContainText('6 个品牌');
 });
@@ -28,13 +23,13 @@ for (const origin of ['home', 'discover']) {
       await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
       await page.locator('#walk-path > a[data-current="1"]').click();
     } else {
-      await expect(page.locator('.reference-brand-caption')).toHaveCount(30);
+      await expect(page.locator('.reference-brand-caption')).toHaveCount(6);
       await page.waitForTimeout(1800);
       await page.locator('.gsap\\:slide').evaluateAll((nodes) => {
         const visible = nodes.find((node) => {
-          const box = node.getBoundingClientRect();
+          const box = (node.querySelector('article') ?? node).getBoundingClientRect();
           return (
-            box.left > 0 && box.top > 65 && box.right < innerWidth && box.bottom < innerHeight - 90
+            box.left > 0 && box.top > 65 && box.right < innerWidth && box.bottom < innerHeight - 16
           );
         });
         if (!visible) throw new Error('Expected a visible brand card');

@@ -1,6 +1,6 @@
 # 内容目录与维护
 
-更新：2026-10-15。每个品牌维护一份内容，直接放在 `content/systems/<slug>/`，详情地址为 `/systems/<slug>/`。当前活动品牌为 `figma`、`linear`、`duolingo`、`notion`。
+更新：2026-10-16。每个品牌维护一份内容，直接放在 `content/systems/<slug>/`，详情地址为 `/systems/<slug>/`。当前活动品牌为 `figma`、`linear`、`duolingo`、`notion`。
 
 ## 目录结构
 
@@ -23,7 +23,7 @@ Poster 独立位于 `public/atlas/posters/linear.png`。导入来源映射见 [F
 
 | 文件                | 当前详情是否必需             | 用途与缺失时的行为                                            |
 | ------------------- | ---------------------------- | ------------------------------------------------------------- |
-| `system.json`       | 是                           | 品牌 slug、名称、来源、分类、排序和可选 Poster 配置           |
+| `system.json`       | 是                           | 品牌 slug、名称、来源、分类、排序、可选 Poster 与 Logo 配置   |
 | `manifest.json`     | 是                           | 品牌身份、来源记录、摘要、主文档、公开属性及文件校验值        |
 | `DESIGN.md`         | 是，当前品牌均使用此主文件名 | 文件面板 Extended 原文，部分预览数据也从中提取                |
 | `tokens.json`       | 是                           | 色彩、字体、间距、圆角和阴影；Tokens 原文件与生成格式的输入   |
@@ -67,6 +67,14 @@ Markdown 通过 unified、remark-parse、remark-gfm 解析；详情使用结构�
 `artwork.background`、`artwork.foreground` 控制 Poster 视觉颜色；设计预览继续使用真实 Tokens。构建会验证图片存在。未配置 artwork 时使用 `src/lib/atlas/data/posters.ts` 中的共享插画映射。
 
 Poster 不列入规范 manifest，也不进入下载 ZIP。原始提取 JSON、独立 HTML 预览和其他非运行材料由维护者在项目外备份。
+
+## 邮票品牌信息
+
+首页入场、卡片和详情转场共用 `Stamp` 组件：左上角读取 `system.json.name` 并以大写展示，右上角读取 `system.json.logo`，左下角统一为 `DESIGN`。
+
+Logo 存在 `public/atlas/logos/<slug>.svg`（也支持 PNG、WebP），例如 `"logo": "/atlas/logos/linear.svg"`。文件需小于 20,000 字节；配置后缺失会导致内容校验失败。构建时将本地 Logo 编码为 Data URL 随品牌摘要输出，浏览器无需额外请求 Logo。未配置时显示品牌首字母。Logo 与 Poster 一样，不列入规范 manifest 或 ZIP。
+
+四个活动品牌的素材来源见 [品牌 Logo](content/brand-logos.md)。新增品牌时配置上述元数据即可，无需为邮票另建组件。
 
 ## 新增与更新
 

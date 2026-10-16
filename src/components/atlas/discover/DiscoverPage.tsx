@@ -1,26 +1,24 @@
 'use client';
+
+import { useState } from 'react';
 import type { PosterItemsProps } from '@/lib/atlas/types';
-// 源行号: mirror/_pretty/discover-dbda2073de96a283.js:318-387 (module 8361)
-import dynamic from 'next/dynamic';
-import { LeavePoster } from '@/components/atlas/transitions/LeavePoster';
+import { FlipHero } from '@/components/atlas/shared/FlipHero';
+import { GridItem } from './GridItem';
+import styles from './DiscoverPage.module.css';
 
-const InfiniteGrid = dynamic(() => import('./InfiniteGrid').then((e) => e.InfiniteGrid), {
-  ssr: false,
-});
+export default function DiscoverPage({ posterItems: items }: PosterItemsProps) {
+  const [selected, setSelected] = useState(items[0]);
 
-export default function DiscoverPage({ posterItems: t }: PosterItemsProps) {
   return (
-    <>
-      <div
-        id="page-content"
-        className="w-screen h-lvh overflow-hidden"
-        style={{ backgroundColor: t[0].bg }}
-      >
-        <InfiniteGrid
-          items={t.length < 6 ? Array.from({ length: 6 }, (_, index) => t[index % t.length]) : t}
-        />
-      </div>
-      <LeavePoster poster={t?.[0]} />
-    </>
+    <div>
+      <ul className={styles.grid} aria-label="品牌设计资源">
+        {items.map((poster, index) => (
+          <li key={poster.slug} className="gsap:item" data-resource-item>
+            <GridItem poster={poster} index={index} onClick={() => setSelected(poster)} />
+          </li>
+        ))}
+      </ul>
+      <FlipHero poster={selected} />
+    </div>
   );
 }

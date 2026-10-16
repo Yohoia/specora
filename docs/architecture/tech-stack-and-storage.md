@@ -4,20 +4,20 @@
 
 ## 当前技术栈
 
-| 部分          | 实际使用                                                                                        | 用途                                       |
-| ------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| 应用          | Next.js 16.4.0、React 19.3.0、TypeScript 6                                                      | App Router、服务端内容组合与静态导出       |
-| 样式          | Tailwind CSS 4、CSS 变量、CSS Modules、作用域参考 CSS                                           | 邮票视觉、规范预览与文件工作区             |
-| 动画          | GSAP 3.13、@gsap/react、Flip、SplitText、ScrollTrigger、Draggable、InertiaPlugin、DrawSVGPlugin | 首页、网格、卡片与页面转场                 |
-| 交互反馈      | Motion 14                                                                                       | 复制反馈与减少动态效果设置                 |
-| 滚动与状态    | Lenis、Zustand、React Context                                                                   | 平滑滚动、路由历史、光标、转场和品牌摘要   |
-| Markdown 解析 | unified、remark-parse、remark-gfm、mdast-util-to-string                                         | 提取字体表格和使用原则，构造预览与生成格式 |
-| 代码查看      | Shiki、转义纯文本                                                                               | Markdown、CSS、JSON；大文件使用纯文本预览  |
-| 内容校验      | Zod、Node 文件系统、SHA-256                                                                     | 品牌身份、路径、附件完整性与公开边界       |
-| 打包下载      | fflate                                                                                          | 构建品牌公开文件 ZIP                       |
-| 图标与字体    | Lucide React、本地字体、Fontsource Noto Serif SC                                                | 控件图标、界面文字和品牌字体样本           |
-| 验证          | Vitest、Playwright、TypeScript、ESLint                                                          | 内容、生成、交互、动画与 hydration 回归    |
-| 构建运行时    | Node.js 24、pnpm 11.25.0                                                                        | 本地开发、内容整理、构建与测试             |
+| 部分          | 实际使用                                                              | 用途                                       |
+| ------------- | --------------------------------------------------------------------- | ------------------------------------------ |
+| 应用          | Next.js 16.4.0、React 19.3.0、TypeScript 6                            | App Router、服务端内容组合与静态导出       |
+| 样式          | Tailwind CSS 4、CSS 变量、CSS Modules、作用域参考 CSS                 | 邮票视觉、规范预览与文件工作区             |
+| 动画          | GSAP 3.13、@gsap/react、Flip、SplitText、ScrollTrigger、DrawSVGPlugin | 首页、网格、卡片与页面转场                 |
+| 交互反馈      | Motion 14                                                             | 复制反馈与减少动态效果设置                 |
+| 滚动与状态    | Lenis、Zustand、React Context                                         | 平滑滚动、路由历史、光标、转场和品牌摘要   |
+| Markdown 解析 | unified、remark-parse、remark-gfm、mdast-util-to-string               | 提取字体表格和使用原则，构造预览与生成格式 |
+| 代码查看      | Shiki、转义纯文本                                                     | Markdown、CSS、JSON；大文件使用纯文本预览  |
+| 内容校验      | Zod、Node 文件系统、SHA-256                                           | 品牌身份、路径、附件完整性与公开边界       |
+| 打包下载      | fflate                                                                | 构建品牌公开文件 ZIP                       |
+| 图标与字体    | Lucide React、本地字体、Fontsource Noto Serif SC                      | 控件图标、界面文字和品牌字体样本           |
+| 验证          | Vitest、Playwright、TypeScript、ESLint                                | 内容、生成、交互、动画与 hydration 回归    |
+| 构建运行时    | Node.js 24、pnpm 11.25.0                                              | 本地开发、内容整理、构建与测试             |
 
 当前详情由设计预览和文件面板组成，没有使用 `react-markdown` 渲染完整 HTML 正文。`react-markdown`、`rehype-sanitize` 仍在依赖清单中，但没有当前源码导入；是否清理依赖属于后续代码维护，不以依赖存在推断页面能力。
 
@@ -57,7 +57,7 @@ out/                             Next.js 静态部署成品
 | 路径                              | 用途                           |
 | --------------------------------- | ------------------------------ |
 | `/`                               | 首页介绍与邮票轮播             |
-| `/discover/`                      | 品牌图谱与搜索                 |
+| `/discover/`                      | 品牌资源目录与搜索             |
 | `/systems/<slug>/`                | 共用组件渲染的品牌详情         |
 | `/downloads/<slug>/<文件名>`      | manifest 中的公开源文件        |
 | `/downloads/<slug>/manifest.json` | 过滤私有附件后的清单           |

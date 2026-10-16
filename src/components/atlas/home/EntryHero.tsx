@@ -39,7 +39,9 @@ export function EntryHero({ poster: poster }: PosterProps) {
           ease: 'none',
         });
         // CSS supplies the initial zoom before hydration, so GSAP continues it.
-        gsap.to('.gsap\\:img', { scale: 1, duration: 10, ease: 'expo' });
+        // Finish the zoom before Flip replaces this image with the card image.
+        // Matching only the outer boxes still leaves a visible crop reset.
+        gsap.to('.gsap\\:img', { scale: 1, duration: 3.6, ease: 'expo' });
         const t = new SplitText('.gsap\\:description', {
           type: 'lines',
           linesClass: 'overflow-hidden',
@@ -203,6 +205,11 @@ export function EntryHero({ poster: poster }: PosterProps) {
             'start+=0.08',
           );
           e.to(
+            '.gsap\\:stamp\\/destination g',
+            { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power2.out' },
+            'start+=0.58',
+          );
+          e.to(
             "[data-current='0'] .gsap\\:mask",
             { drawSVG: '100%', duration: 4, ease: 'expo.inOut' },
             'start+=0.08',
@@ -256,6 +263,7 @@ export function EntryHero({ poster: poster }: PosterProps) {
         data-flip-id={`${poster.slug}:frame`}
       />
       <Stamp
+        poster={poster}
         className={clsx(
           'fixed -inset-0 z-5',
           'overflow-hidden',

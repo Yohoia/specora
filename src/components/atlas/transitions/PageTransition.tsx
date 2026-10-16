@@ -1,12 +1,14 @@
 'use client';
 import type { PropsWithChildren } from 'react';
-import type gsap from 'gsap';
+import gsap from 'gsap';
 import type { PageTransitionContext } from '@/lib/atlas/types';
 // App Router adapter for original module 3106 exit-timeline contract.
 import { createContext, useContext, useRef, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePreviousPath } from '@/lib/atlas/store';
+// Navigation owns scroll-memory resets, including routes without scroll animations.
+gsap.registerPlugin(ScrollTrigger);
 const TransitionContext = createContext<PageTransitionContext>({
   createPageTransition: () => {},
   navigate: async () => {},
@@ -68,6 +70,9 @@ export function SitePageTransition({ children }: PropsWithChildren) {
       if (next === (pathname.replace(/\/$/, '') || '/')) return;
       const id = ++navigationId.current;
       busy.current = true;
+      // Fetch while the outgoing animation is still covering the page. Waiting
+      // until it finishes adds a frozen frame for the entire route download.
+      router.prefetch(url.pathname + url.search);
       usePreviousPath.getState().setIsPopStateAction(false);
       usePreviousPath.getState().historyPushState(next);
       // Let the outgoing page register its exit timeline.

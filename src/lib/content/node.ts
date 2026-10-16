@@ -114,6 +114,18 @@ export function getSystemContent(slug: string, root = CONTENT_ROOT) {
     const poster = safeFile(path.join(process.cwd(), 'public'), system.artwork.image.slice(1));
     if (!fs.statSync(poster).isFile()) throw new Error(`Poster must be a file: ${slug}`);
   }
+  // Embed the small local mark so source and destination stamps paint together.
+  let logo_data_url: string | undefined;
+  if (system.logo) {
+    const logo = safeFile(path.join(process.cwd(), 'public'), system.logo.slice(1));
+    const stat = fs.statSync(logo);
+    if (!stat.isFile() || stat.size > 20_000)
+      throw new Error(`Brand logo must be a file smaller than 20 KB: ${slug}`);
+    const mime = system.logo.endsWith('.svg')
+      ? 'image/svg+xml'
+      : `image/${path.extname(logo).slice(1)}`;
+    logo_data_url = `data:${mime};base64,${fs.readFileSync(logo).toString('base64')}`;
+  }
   const artifacts: Artifact[] = manifest.files
     .filter((f) => f.visibility === 'public')
     .map((f) => ({
@@ -126,12 +138,12 @@ export function getSystemContent(slug: string, root = CONTENT_ROOT) {
       url: `/downloads/${slug}/${f.path.split('/').map(encodeURIComponent).join('/')}`,
     }));
   const markdown = artifacts.find((a) => a.path === manifest.primary_document)!.content!;
-  return { system, manifest, artifacts, markdown, directory };
+  return { system, manifest, artifacts, markdown, directory, logo_data_url };
 }
 export function listSystems(root = CONTENT_ROOT): Summary[] {
   return listMetadata(root).map((s) => {
     const v = getSystemContent(s.slug, root);
-    return { ...s, summary: v.manifest.summary };
+    return { ...s, summary: v.manifest.summary, logo_data_url: v.logo_data_url };
   });
 }
 export function publicManifest(manifest: Manifest) {

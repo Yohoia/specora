@@ -36,7 +36,6 @@ export default function BrandDetailPage({ poster: s, next: n, children }: Detail
       i.current?.lenis?.raf(1000 * e);
     }
     gsap.ticker.add(e);
-    gsap.ticker.lagSmoothing(0); // Q9: 全局副作用照抄
     gsap.set(document.body, { overflow: 'auto' });
     return () => {
       gsap.ticker.remove(e);

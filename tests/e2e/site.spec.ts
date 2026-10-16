@@ -92,37 +92,38 @@ test('detail header scrolls away and its navigation returns to brands', async ({
   const navigation = header.getByRole('navigation');
   await navigation.getByRole('link', { name: 'All brands', exact: true }).click();
   await expect(page).toHaveURL(/discover/, { timeout: 12000 });
-  await expect(header).toHaveCSS('position', 'fixed');
+  await expect(header).toBeHidden();
+  await expect(page.getByRole('link', { name: '返回首页', exact: true })).toBeVisible();
   await expect(page.getByRole('textbox', { name: '搜索品牌、字体或风格' })).toBeVisible();
 });
 
-test('search, source grid drag, detail and retained query', async ({ page }) => {
+test('search, finite resource grid, detail and retained query', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/discover/');
   await expect(page.locator('output')).toContainText('6 个品牌');
   await page.waitForTimeout(1600);
-  const container = page.locator('.gsap\\:container');
-  const before = await container.getAttribute('style');
+  const resources = page.getByRole('list', { name: '品牌设计资源' }).getByRole('link');
+  await expect(resources).toHaveCount(6);
+  const hrefs = await resources.evaluateAll((nodes) =>
+    nodes.map((node) => node.getAttribute('href')),
+  );
+  expect(new Set(hrefs).size).toBe(6);
   const viewport = page.viewportSize()!;
-  await page.mouse.move(viewport.width / 2, viewport.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(viewport.width / 2 - 180, viewport.height / 2 + 100, { steps: 16 });
-  await page.mouse.up();
-  await expect.poll(() => container.getAttribute('style')).not.toBe(before);
   const search = page.getByRole('textbox', { name: '搜索品牌、字体或风格' });
   await search.fill('Linear');
   await expect(page.locator('output')).toContainText('1 个品牌');
   await page.waitForTimeout(1800);
-  // Repeated source tiles keep the infinite grid filled for a single search result.
+  // A single search result renders one resource and retains its Flip handoff.
+  await expect(resources).toHaveCount(1);
   const motion = await page
     .locator('.gsap\\:slide')
     .filter({ hasText: 'Linear' })
     .evaluateAll(async (nodes) => {
       const node = nodes.find((el) => {
-        const box = el.getBoundingClientRect();
+        const box = (el.querySelector('article') ?? el).getBoundingClientRect();
         return (
-          box.left > 0 && box.top > 65 && box.right < innerWidth && box.bottom < innerHeight - 90
+          box.left > 0 && box.top > 65 && box.right < innerWidth && box.bottom < innerHeight - 16
         );
       }) as HTMLElement | undefined;
       (node ?? (nodes[Math.floor(nodes.length / 2)] as HTMLElement)).click();

@@ -7,13 +7,13 @@ test('second discover card also uses the poster handoff', async ({ page }) => {
   const clickableCards = async () =>
     await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.gsap\\:slide')]
-        .map((node) => ({ node, box: node.getBoundingClientRect() }))
+        .map((node) => ({ node, box: node.querySelector('article')!.getBoundingClientRect() }))
         .filter(
           ({ box }) =>
             box.left >= 0 &&
             box.top >= 65 &&
             box.right <= innerWidth &&
-            box.bottom <= innerHeight - 90,
+            box.bottom <= innerHeight - 16,
         )
         .map(({ node, box }) => ({
           title: node.getAttribute('title'),

@@ -39,6 +39,8 @@ pnpm start
 
 开发和生产构建先运行 `scripts/prepare-display-assets.mjs`，从保留的 PNG／JPG 原图生成较小 WebP。Sharp 版本在开发依赖与锁文件中固定；Flow 的安装与 `pnpm build` 命令会自动处理，无需另外上传原图或手工转换。
 
+同一脚本从 `public/brand/symbol.png` 裁掉透明留白，生成包含 16、32、48、64、128、256px 图层的 favicon，并同步 `src/app/favicon.ico` 与 `public/brand/favicon.ico`。浏览器实际使用 App Router 的前一份文件；更换品牌标志时修改 PNG 源图再运行 `pnpm assets:display`。
+
 首页 HTML 直接提供可读入场标题；图片加载成功与否不再决定动画是否开始。仅首张海报占用海报预加载预算；字体预加载只包含两份 Atlas 界面 WOFF2，其余本地预览字体按使用下载。性能验证与限制见 [首屏优化记录](architecture/performance-2026-10-15.md)。
 
 ## robots、sitemap 与 SITE_URL

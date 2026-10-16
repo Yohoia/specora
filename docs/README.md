@@ -1,6 +1,6 @@
 # 文档导航
 
-更新：2026-10-15。当前应用为 Next.js App Router 静态网站，活动品牌为 Figma、Linear、Duolingo 和 Notion。
+更新：2026-10-16。当前应用为 Next.js App Router 静态网站，活动品牌为 Figma、Linear、Duolingo 和 Notion。
 
 ## 日常维护
 
@@ -18,6 +18,7 @@
 
 ## 品牌资料与格式示例
 
+- [邮票品牌 Logo 素材来源](content/brand-logos.md)
 - [Figma 导入记录](content/figma.md)
 - [Linear、Duolingo、Notion 导入记录](content/imported-websites.md)
 - [规范包示例](architecture/examples/spec-bundle/manifest.json)：最小示例用于说明文件协议，当前四个活动品牌还提供 Compact Markdown 和 Tailwind 原文件。
@@ -26,6 +27,9 @@
 
 ## 当前项目审查
 
+- [2026-10-16 Discover 资源目录](architecture/discover-2026-10-16.md)：有限列表、返回首页、搜索与卡片转场。
+
+- [2026-10-16 动画连续性检查](architecture/animation-audit-2026-10-16.md)：首页缩图抖动、装饰和标题交接、动画时钟、导航加载与跨断点修复。
 - [2026-10-15 首次访问优化](architecture/performance-2026-10-15.md)：线上复现、首屏等待修复、资源预算与限速验证。
 - [2026-10-15 修复与全项目复审](architecture/project-review-follow-up-2026-10-15.md)：六项问题的修复与验证，Standards / Spec 最终复核结果。
 - [2026-10-15 修复前审查](architecture/project-review-2026-10-15.md)：保留当时的问题、复现实验与模块优化观察。

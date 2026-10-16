@@ -52,6 +52,28 @@ describe('flat content boundary', () => {
     expect(content.artifacts.every((file) => file.visibility === 'public')).toBe(true);
     expect(JSON.stringify(publicManifest(content.manifest))).not.toContain('evidence/notes');
   });
+  it('embeds a configured local brand logo while supporting brands without a logo', () => {
+    const root = fixture();
+    expect(listSystems(root)[0].logo_data_url).toBeUndefined();
+    const metadataPath = path.join(root, 'linear/system.json');
+    const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+    metadata.logo = '/atlas/logos/linear.svg';
+    fs.writeFileSync(metadataPath, JSON.stringify(metadata));
+    expect(listSystems(root)[0].logo_data_url).toBe(
+      `data:image/svg+xml;base64,${fs.readFileSync('public/atlas/logos/linear.svg').toString('base64')}`,
+    );
+  });
+  it.each([
+    '/atlas/logos/missing-brand.svg',
+    'https://example.com/logo.svg',
+    '/atlas/logos/../logo.svg',
+  ])('rejects missing or non-local brand logos: %s', (logo) => {
+    const root = fixture();
+    const metadataPath = path.join(root, 'linear/system.json');
+    const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+    fs.writeFileSync(metadataPath, JSON.stringify({ ...metadata, logo }));
+    expect(() => getSystemContent('linear', root)).toThrow();
+  });
   it('rejects tampering before rendering or publishing', () => {
     const root = fixture();
     const folder = path.join(root, 'linear');

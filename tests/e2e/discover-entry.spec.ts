@@ -24,14 +24,14 @@ for (const changeBrand of [false, true]) {
       const destination = '.gsap\\:poster\\/destination';
       const initialId = document.querySelector(destination)!.getAttribute('data-flip-id');
       const source = [...document.querySelectorAll<HTMLElement>('.gsap\\:slide')].find((node) => {
-        const box = node.getBoundingClientRect();
+        const box = (node.querySelector('article') ?? node).getBoundingClientRect();
         const id = node.querySelector('.gsap\\:poster\\/source')!.getAttribute('data-flip-id');
         return (
           (changeBrand ? id !== initialId : id === initialId) &&
           box.left >= 0 &&
           box.top >= 65 &&
           box.right <= innerWidth &&
-          box.bottom <= innerHeight - 90
+          box.bottom <= innerHeight - 16
         );
       });
       if (!source) throw new Error('No fully visible card for the requested brand');

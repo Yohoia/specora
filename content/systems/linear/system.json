@@ -10,5 +10,6 @@
     "image": "/atlas/posters/linear.webp",
     "background": "#08090a",
     "foreground": "#ffffff"
-  }
+  },
+  "logo": "/atlas/logos/linear.svg"
 }

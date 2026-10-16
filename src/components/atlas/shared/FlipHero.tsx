@@ -74,6 +74,7 @@ export const FlipHero = forwardRef<HTMLElement, PosterProps & { className?: stri
           data-flip-id={`${a.slug}:frame`}
         />
         <Stamp
+          poster={a}
           className={clsx('fixed -inset-0 z-5', 'overflow-hidden', 'gsap:stamp/destination', {
             'text-[#5D8BBA]': '#5D8BBA' === a.bg,
           })}

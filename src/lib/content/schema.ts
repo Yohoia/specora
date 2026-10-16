@@ -44,6 +44,10 @@ export const systemSchema = z.object({
   scope: z.string().min(1),
   category: z.string().min(1),
   order: z.number().optional(),
+  logo: z
+    .string()
+    .regex(/^\/atlas\/logos\/[a-z0-9][a-z0-9-]*\.(?:svg|png|webp)$/)
+    .optional(),
   artwork: z
     .object({
       image: z.string().regex(/^\/atlas\/posters\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|avif)$/),
@@ -55,4 +59,4 @@ export const systemSchema = z.object({
 export type System = z.infer<typeof systemSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type Artifact = z.infer<typeof fileSchema> & { content: string | null; url: string };
-export type Summary = System & { summary: Manifest['summary'] };
+export type Summary = System & { summary: Manifest['summary']; logo_data_url?: string };

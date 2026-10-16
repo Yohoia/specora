@@ -8,10 +8,12 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import clsx from 'clsx';
+import { ArrowUpRight } from 'lucide-react';
+import styles from './DiscoverPage.module.css';
 import { usePageTransition } from '@/components/atlas/transitions/PageTransition';
 import { PosterCard } from '@/components/atlas/shared/PosterCard';
 
-// Extracted from InfiniteGrid.tsx; preserve the existing animation selectors and timing.
+// Finite catalog card; shared Flip layers preserve the detail handoff.
 gsap.registerPlugin(Flip, DrawSVGPlugin);
 
 type GridItemProps = Omit<TransitionLinkProps, 'href'> &
@@ -161,54 +163,34 @@ export const GridItem = forwardRef<PosterCardHandle, GridItemProps>(function Gri
           },
           'start+=1',
         );
-        const d = gsap.utils.toArray<Element>('.gsap\\:row');
-        const u = e.currentTarget.closest<HTMLElement>('.gsap\\:row')!;
-        const g = gsap.utils.toArray<Element>('.gsap\\:item', u);
-        const x = e.currentTarget.closest<HTMLElement>('.gsap\\:item')!;
-        const w = d.indexOf(u);
-        const y = g.indexOf(x);
-        d.forEach((e, t) => {
-          if (t === w) return;
-          const r = Number(gsap.getProperty(e, 'y'));
-          const a = Number(gsap.getProperty(u, 'y'));
-          r < a
-            ? s.to(
-                e,
-                { y: () => r - window.innerWidth, ease: 'power4.inOut', duration: 1.86 },
-                'start',
-              )
-            : r > a &&
-              s.to(
-                e,
-                { y: () => r + window.innerWidth, ease: 'power4.inOut', duration: 1.86 },
-                'start',
-              );
-        });
-        g.forEach((e, t) => {
-          if (t === y) return;
-          const r = Number(gsap.getProperty(e, 'x'));
-          const a = Number(gsap.getProperty(x, 'x'));
-          r < a
-            ? s.to(
-                e,
-                { x: () => r - window.innerWidth, ease: 'power4.inOut', duration: 1.86 },
-                'start',
-              )
-            : r > a &&
-              s.to(
-                e,
-                { x: () => r + window.innerWidth, ease: 'power4.inOut', duration: 1.86 },
-                'start',
-              );
-        });
+        const selected = e.currentTarget.closest('[data-resource-item]');
+        const others = [...document.querySelectorAll('[data-resource-item]')].filter(
+          (node) => node !== selected,
+        );
+        s.to(others, { autoAlpha: 0, y: 16, duration: 0.4, ease: 'power2.inOut' }, 'start');
+        s.to(
+          '[data-discover-navigation], [data-discover-intro]',
+          {
+            autoAlpha: 0,
+            duration: 0.25,
+            ease: 'power2.inOut',
+          },
+          'start',
+        );
         s.set(document.body, { overflow: 'auto' });
         m(s);
       }}
-      className={clsx('block relative z-1', 'gsap:slide')}
+      className={clsx('block relative z-1', 'gsap:slide', styles.card)}
       {...d}
     >
       <PosterCard ref={t} poster={r} priority={o < 4} tiltEffect={false} />
-      <span className="reference-brand-caption">{r.system.name}</span>
+      <span className={clsx('reference-brand-caption', styles.caption)}>
+        <span className={styles.cardName}>
+          {r.system.name}
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </span>
+        <span className={styles.domain}>{r.location}</span>
+      </span>
     </Link>
   );
 });

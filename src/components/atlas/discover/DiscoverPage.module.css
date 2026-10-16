@@ -1,0 +1,228 @@
+.page {
+  --discover-background: #51b37c;
+  min-height: 100svh;
+  padding-inline: clamp(28px, 5vw, 72px);
+  background: var(--discover-background);
+  color: #f2eede;
+  transition: background-color 0.3s ease;
+}
+.navigation {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  min-height: 88px;
+  margin-inline: auto;
+  background: var(--discover-background);
+  transition: background-color 0.3s ease;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-right: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.back svg {
+  transition: transform 0.25s ease;
+}
+.back:hover svg {
+  transform: translateX(-4px);
+}
+.back:focus-visible,
+.card:focus-visible,
+.empty button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 32px auto 64px;
+}
+.page .title {
+  margin: 0;
+  font-family: var(--font-cenzo-flare), sans-serif;
+  font-size: clamp(40px, 5.8vw, 84px);
+  font-weight: 900;
+  line-height: 0.95;
+}
+.count {
+  display: block;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 350px;
+  max-width: 100%;
+  min-height: 52px;
+  border-bottom: 1px solid #f2eede80;
+  transition: border-color 0.2s;
+  font-size: 15px;
+}
+.search:focus-within {
+  box-shadow: 0 1px 0 currentColor;
+}
+.search > svg {
+  flex: none;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.search input::placeholder {
+  color: #f2eedeb3;
+}
+.search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+}
+.search button:focus-visible {
+  outline: 2px solid currentColor;
+}
+.search kbd {
+  opacity: 0.7;
+}
+.collection {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: 8px 80px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 72px clamp(40px, 5vw, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid > li {
+  min-width: 0;
+}
+.card {
+  color: inherit;
+}
+.caption {
+  display: block;
+  margin-top: 30px;
+  text-align: left;
+}
+.cardName {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 23px;
+  line-height: 1.25;
+}
+.cardName svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+.card:hover .cardName svg,
+.card:focus-visible .cardName svg {
+  transform: translate(2px, -2px);
+}
+.domain {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  opacity: 0.75;
+}
+.empty {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 64px 120px;
+  font-size: 18px;
+}
+.page .empty h2 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+.empty button {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+@media (max-width: 1099px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 20px;
+  }
+  .search {
+    width: 420px;
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .search kbd {
+    display: none;
+  }
+  .navigation {
+    min-height: 76px;
+  }
+  .intro {
+    margin-top: 16px;
+    margin-bottom: 48px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 52px;
+  }
+  .cardName {
+    font-size: 19px;
+  }
+  .domain {
+    font-size: 12px;
+  }
+  .caption {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 359px) {
+  .grid {
+    grid-template-columns: minmax(0, 240px);
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .navigation,
+  .back svg,
+  .cardName svg,
+  .search {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .search kbd {
+    display: none;
+  }
+}

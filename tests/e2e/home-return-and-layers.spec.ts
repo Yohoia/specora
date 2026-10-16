@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const navigation of ['logo', 'back'] as const) {
+for (const navigation of ['return-link', 'back'] as const) {
   test(`returning from all brands via ${navigation} restores three complete home cards`, async ({
     page,
   }) => {
@@ -12,7 +12,7 @@ for (const navigation of ['logo', 'back'] as const) {
     } else await page.goto('/discover/');
     await expect(page.locator('output')).toContainText('6 个品牌');
     if (navigation === 'back') await page.goBack();
-    else await page.getByRole('link', { name: 'specora 规范库' }).click();
+    else await page.getByRole('link', { name: '返回首页', exact: true }).click();
     await expect(page).toHaveURL(/:\d+\/$/);
     await expect(page.locator('#home-enter')).toHaveCount(0);
     await expect

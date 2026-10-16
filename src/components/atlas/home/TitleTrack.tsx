@@ -20,6 +20,8 @@ export const TitleTrack = forwardRef<TitleTrackHandle, ItemsProps & { exiting?: 
     const s = useRef<HTMLDivElement>(null);
     const r = useRef(0);
     const i = useRef(0);
+    const lastDrawn = useRef<{ position: number; width: number | undefined } | null>(null);
+    const lines = useRef<HTMLElement[]>([]);
     const { width: o } = useViewportSize();
     useImperativeHandle(
       t,
@@ -41,21 +43,24 @@ export const TitleTrack = forwardRef<TitleTrackHandle, ItemsProps & { exiting?: 
     useGSAP(
       () => {
         new SplitText('.gsap\\:name', { type: 'chars' });
+        lines.current = gsap.utils.toArray<HTMLElement>('.gsap\\:line', s.current);
       },
       { scope: s, revertOnUpdate: true },
     );
     useGsapTicker((e, t) => {
       if (exiting) return;
       i.current = lerp(i.current, r.current, 0.06 * t * ((o ?? 0) > 1024 ? 0.072 : 0.1));
-      gsap.context(() => {
-        const e = gsap.utils.unitize((e: number) =>
-          Math.round(e % (window.innerWidth * n.length + 2)),
-        );
-        gsap.set('.gsap\\:line', {
-          x: (e) => (e % 2 ? -1 * i.current : i.current),
-          modifiers: { x: e },
-        });
-      }, [s]);
+      if (Math.abs(i.current - r.current) < 0.01) i.current = r.current;
+      if (lastDrawn.current?.position === i.current && lastDrawn.current.width === o) return;
+      lastDrawn.current = { position: i.current, width: o };
+      // Preserve subpixels: rounding makes the slow tail pause and jump by 1px.
+      const wrap = gsap.utils.unitize(
+        (value: number) => value % (window.innerWidth * n.length + 2),
+      );
+      gsap.set(lines.current, {
+        x: (index) => (index % 2 ? -1 * i.current : i.current),
+        modifiers: { x: wrap },
+      });
     });
     return (
       <div

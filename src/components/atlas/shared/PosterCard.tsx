@@ -160,6 +160,7 @@ export const PosterCard = forwardRef<
           />
         </div>
         <Stamp
+          poster={t}
           className={clsx(
             'absolute -inset-0 z-5',
             'overflow-hidden',

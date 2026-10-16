@@ -10,6 +10,7 @@ import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
 import { useCursor } from './CursorProvider';
 import { useEvent } from '@/hooks/atlas/use-event';
+import { usePreviousPath } from '@/lib/atlas/store';
 
 gsap.registerPlugin(SplitText, useGSAP);
 
@@ -101,8 +102,10 @@ function NavLink({ children, className, ...a }: TransitionLinkProps) {
 export function Header() {
   const pathname = usePathname();
   const isDetail = pathname?.startsWith('/systems/');
+  const isDiscover = pathname?.replace(/\/$/, '') === '/discover';
   const headerRef = useRef<HTMLElement>(null);
   const menuTimeline = useRef<gsap.core.Timeline | null>(null);
+  const previousPath = usePreviousPath((state) => state.previousPath);
   useGSAP(
     () => {
       gsap.set('.gsap\\:menu', { autoAlpha: 1 });
@@ -120,10 +123,37 @@ export function Header() {
     },
     { scope: headerRef },
   );
-  useEvent('menu-enter', () => menuTimeline.current?.play());
+  useEvent('menu-enter', () => {
+    if (isDiscover) menuTimeline.current?.progress(1);
+    else menuTimeline.current?.play();
+  });
+  useGSAP(
+    () => {
+      if (
+        pathname !== '/' ||
+        previousPath?.replace(/\/$/, '') !== '/discover' ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        return;
+      gsap.fromTo(
+        '.reference-header-nav',
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          // The menu's base class is hidden until GSAP reveals it.
+          clearProps: 'transform',
+        },
+      );
+    },
+    { scope: headerRef, dependencies: [pathname], revertOnUpdate: true },
+  );
   return (
     <header
       ref={headerRef}
+      hidden={isDiscover}
       className={clsx(
         'reference-header top-0 left-0 right-0 z-10',
         isDetail ? 'absolute' : 'fixed',

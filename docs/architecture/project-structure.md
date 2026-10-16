@@ -12,7 +12,7 @@ src/
   components/
     atlas/
       home/                    # 首页、入场、轮播与标题
-      discover/                # 搜索发现页、无限网格、网格卡片
+      discover/                # 资源目录、搜索、邮票卡片
       detail/                  # 品牌详情、入场、下一品牌
       shared/                  # 卡片、邮票、边框、SVG 和来源链接
       shell/                   # AtlasProvider、Header、CursorProvider
@@ -34,8 +34,8 @@ src/
   fonts/                       # next/font/local 字体与来源说明
   types/                       # DOM 事件和第三方模块补充声明
 content/systems/               # 品牌规范源文件
-public/atlas/                  # Poster、纹理和 CSS 字体
-public/brand/                  # Logo、字标与原始 favicon
+public/atlas/                  # Poster、品牌 Logo、纹理和 CSS 字体
+public/brand/                  # Logo、字标与生成的 favicon
 scripts/                       # Node 内容处理、样式准备、导出收尾与静态预览
 tests/                         # 单元测试、浏览器回归、hydration 与独立示例数据
 docs/                          # 当前约定、内容维护和历史审查记录
@@ -65,7 +65,7 @@ assets/readme/                 # README 素材
 
 首页 `HomePage` 组合 `Deck`、`EntryHero` 和离场组件；`Deck` 负责轮播交互，`TitleTrack`、`BackgroundBlender`、`Slide`、`ThemeColor` 分别负责标题、背景、卡片转场和初始主题色。
 
-发现页 `BrandDiscover` 负责搜索状态和键盘交互，`DiscoverPage` 组合视觉，`InfiniteGrid` 负责网格布局与拖拽，`GridItem` 负责单张卡片的进入转场。
+发现页 `BrandDiscover` 负责搜索、空状态与返回首页，`DiscoverPage` 将实际资源各渲染一次，`GridItem` 负责卡片展开至详情的转场。布局样式位于同目录 `DiscoverPage.module.css`；列表正常纵向滚动，不复制品牌、不循环拖拽。交互取舍见 [Discover 资源目录](discover-2026-10-16.md)。
 
 详情页 `BrandDetailPage` 组合平滑滚动、规范正文和下一品牌；`Hero`、`Description`、`DiscoverHandoff`、`EntryOverlay`、`NextBrand` 分别维护独立视觉与动画。组件拆分以职责为界，不按固定行数拆分。
 
@@ -73,7 +73,7 @@ assets/readme/                 # README 素材
 
 活动内容为 Figma、Linear、Duolingo 和 Notion，目录分别为 `figma`、`linear`、`duolingo`、`notion`。当前每个 `content/systems/<slug>/` 保存 `system.json`、`manifest.json`、`DESIGN.md`、`DESIGN.compact.md`、`tokens.json`、`theme.css`、`tailwind.css`。Compact Markdown 和 Tailwind 原文件可选，存在时优先读取，缺失时由页面生成；当前四个品牌均提供。维护流程见 [内容目录与维护](../content-workflow.md)。
 
-品牌 Poster 保存在 `public/atlas/posters/<slug>.<扩展名>`，由 `system.json.artwork.image` 引用；不进入规范 ZIP。共享备用插画仍用于默认映射和测试。`public/atlas/images` 保存纹理，`public/atlas/fonts` 保存 CSS 字体；`src/fonts` 服务于 `next/font/local`，两处目录对应不同加载方式。
+品牌 Poster 保存在 `public/atlas/posters/<slug>.<扩展名>`，由 `system.json.artwork.image` 引用；不进入规范 ZIP。品牌 Logo 保存在 `public/atlas/logos/`，由 `system.json.logo` 引用并在构建时嵌入品牌摘要，同样不进入规范 ZIP。共享备用插画仍用于默认映射和测试。`public/atlas/images` 保存纹理，`public/atlas/fonts` 保存 CSS 字体；`src/fonts` 服务于 `next/font/local`，两处目录对应不同加载方式。
 
 `public/downloads` 由内容脚本按照公开清单生成，不手工维护。私有证据只允许作为文档示例或测试输入，不放进公开资源目录。已清理的原始提取、历史截图和资源归档不属于当前目录结构。
 

@@ -3,7 +3,11 @@ import { test, expect } from '@playwright/test';
 test.use({ video: 'retain-on-failure' });
 
 for (const entry of ['home', 'next'] as const) {
-  test(`${entry} card keeps every glyph settled after handover`, async ({ page }, testInfo) => {
+  test(`${entry} card keeps every glyph settled after handover`, async ({
+    page,
+    browserName,
+    isMobile,
+  }, testInfo) => {
     if (entry === 'home') {
       await page.goto('/');
       await expect(page.locator('#home-enter')).toHaveCount(0, { timeout: 20000 });
@@ -104,7 +108,10 @@ for (const entry of ['home', 'next'] as const) {
     const before = await glyph.evaluate(
       (node) => new DOMMatrix(getComputedStyle(node).transform).m42,
     );
-    await page.mouse.wheel(0, 180);
+    if (browserName === 'webkit' && isMobile) {
+      // Mobile WebKit does not implement Playwright's mouse.wheel API.
+      await page.evaluate(() => window.scrollBy(0, 180));
+    } else await page.mouse.wheel(0, 180);
     await expect
       .poll(() => glyph.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m42))
       .toBeLessThan(before - 5);

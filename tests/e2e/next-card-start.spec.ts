@@ -79,11 +79,11 @@ test('next card starts expanding from its visible position before the page botto
   expect(errors).toEqual([]);
 });
 
-test('discovery theme follows the filtered page and clearing the search', async ({ page }) => {
+test('discovery theme stays stable while filtering and clearing the search', async ({ page }) => {
   await page.goto('/discover/?q=notion');
   const theme = page.locator('meta[name="theme-color"]');
   await expect(theme).toHaveCount(1);
-  await expect(theme).toHaveAttribute('content', '#5D8BBA');
+  await expect(theme).toHaveAttribute('content', '#51B37C');
   await page.getByRole('button', { name: '清除搜索', exact: true }).click();
   await expect(theme).toHaveAttribute('content', '#51B37C');
 });

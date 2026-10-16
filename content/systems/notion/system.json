@@ -10,5 +10,6 @@
     "image": "/atlas/posters/notion.webp",
     "background": "#0785f6",
     "foreground": "#ffffff"
-  }
+  },
+  "logo": "/atlas/logos/notion.svg"
 }

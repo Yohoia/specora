@@ -8,6 +8,7 @@ import { useGSAP } from '@gsap/react';
 import SplitText from 'gsap/SplitText';
 import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
+import { ArrowUpRight } from 'lucide-react';
 import { useCursor } from './CursorProvider';
 import { useEvent } from '@/hooks/atlas/use-event';
 import { usePreviousPath } from '@/lib/atlas/store';
@@ -99,6 +100,47 @@ function NavLink({ children, className, ...a }: TransitionLinkProps) {
   );
 }
 
+function GitHubSourceLink() {
+  const link = useRef<HTMLAnchorElement>(null);
+  const { setCursor } = useCursor();
+  const enter = () => {
+    const { top, right, height } = link.current!.getBoundingClientRect();
+    setCursor({ x: right, y: top + height / 2, indications: [] });
+  };
+  const leave = () => {
+    setCursor({ x: null, y: null });
+  };
+
+  return (
+    <a
+      ref={link}
+      className="reference-header-action reference-github-ticket relative inline-block cursor-pointer ml-body leading-none p-4"
+      href="https://github.com/Yohoia/yoho-speckit"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="在 GitHub 打开 yoho-speckit"
+      title="打开 GitHub · yoho-speckit"
+      onMouseEnter={enter}
+      onMouseLeave={leave}
+      onFocus={enter}
+      onBlur={leave}
+    >
+      <span className="reference-github-content">
+        <svg className="reference-github-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M12 .5A11.5 11.5 0 0 0 8.36 23c.58.11.79-.25.79-.56v-2.2c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.58-.3-5.29-1.29-5.29-5.76 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19A11.1 11.1 0 0 1 12 5.9c.99 0 1.98.13 2.91.4 2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.48-2.72 5.45-5.31 5.74.42.36.78 1.08.78 2.18v3.21c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"
+          />
+        </svg>
+        <span className="reference-github-copy">
+          <span>speckit</span>
+          <ArrowUpRight className="reference-github-arrow" aria-hidden="true" />
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const isDetail = pathname?.startsWith('/systems/');
@@ -174,10 +216,11 @@ export function Header() {
               />
             </Link>
           </li>
-          <li className="text-right overflow-hidden pr-2">
-            <NavLink scroll={false} href="/discover">
+          <li className="reference-header-links text-right overflow-hidden pr-2">
+            <NavLink scroll={false} href="/discover" className="reference-header-action">
               All brands
             </NavLink>
+            <GitHubSourceLink />
           </li>
         </ul>
       </nav>

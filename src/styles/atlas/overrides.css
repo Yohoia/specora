@@ -32,6 +32,97 @@ html:has(.lessinia-site) {
   align-items: center;
   justify-content: space-between;
 }
+.reference-header-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.lessinia-site .reference-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.lessinia-site .reference-header-action > div {
+  display: flex;
+  align-items: center;
+}
+.reference-github-ticket {
+  white-space: nowrap;
+}
+.reference-github-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding-right: 1.05em;
+  line-height: 1;
+}
+.reference-github-mark {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+.lessinia-site .reference-github-copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.reference-github-copy::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -0.3em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+.lessinia-site .reference-github-arrow {
+  position: absolute;
+  left: calc(100% + 0.2em);
+  width: 0.85em;
+  height: 0.85em;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition:
+    opacity 220ms ease-out,
+    transform 220ms ease-out;
+}
+.reference-github-ticket:is(:hover, :focus-visible) .reference-github-copy::after {
+  transform: scaleX(1);
+}
+.reference-github-ticket:is(:hover, :focus-visible) .reference-github-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-github-copy::after,
+  .reference-github-arrow {
+    transition: none;
+  }
+}
+@media (max-width: 1023px) {
+  .reference-header-links {
+    gap: 0.25rem;
+  }
+  .reference-github-ticket {
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 360px) {
+  .reference-github-ticket {
+    padding-inline: 0.5rem;
+  }
+}
 .reference-home-stage {
   position: absolute;
   inset: 0;
